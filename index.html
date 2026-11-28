@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>田尾方舟・產業政策島｜以國家植物園為核心的花鄉升級生態系</title>
-  <meta name="description" content="以國家植物園為核心的田尾產業政策島：15座六角政策島、88項細項、24條協作線，探索行政法人、前店後廠、ESG黃金三角與OECM保育共生地。" />
+  <title>田尾方舟-國家植物園計畫｜以國家植物園為核心的花鄉升級生態系</title>
+  <meta name="description" content="田尾方舟-國家植物園計畫：15大核心主題、88項具體規劃、24條協作線，探索行政法人、前店後廠、ESG黃金三角與OECM保育共生地。" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="田尾方舟・國家植物園產業政策島｜FLORA 政策生態系" />
-  <meta property="og:description" content="15座浮空六角島 × 88項政策細項 × 24條協作線：從「賣花木」典範移轉到「以利用帶動保育」的永續花鄉！快來逛島、測分類帽、打造角色上島漫步。" />
+  <meta property="og:title" content="田尾方舟-國家植物園計畫｜FLORA 永續藍圖" />
+  <meta property="og:description" content="15大核心主題 × 88項具體規劃 × 24條跨領域協作線：從「賣花木」典範移轉到「以利用帶動保育」的永續花鄉！快來探索園區、測分類帽並分享給朋友。" />
   <meta property="og:url" content="https://shujaychang-code.github.io/tianwei-ark-island/" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌿</text></svg>" />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -158,14 +158,14 @@
       </div>
       <div class="min-w-0">
         <div class="flex items-center gap-1.5 flex-wrap">
-          <span class="text-xs font-bold tracking-wider uppercase px-1.5 py-0.5 rounded ui-badge-emerald">FLORA 政策島</span>
+          <span class="text-xs font-bold tracking-wider uppercase px-1.5 py-0.5 rounded ui-badge-emerald">FLORA 永續藍圖</span>
           <span class="text-xs ui-muted hidden sm:inline font-medium">以利用帶動保育・花鄉典範移轉</span>
         </div>
-        <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight truncate mt-0.5">田尾方舟・國家植物園產業政策島</h1>
+        <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight truncate mt-0.5">田尾方舟-國家植物園計畫</h1>
       </div>
     </div>
 
-    <!-- QUICK NAV BAR (Inspired by HEART Policy Island top pills) -->
+    <!-- QUICK NAV BAR -->
     <div class="flex items-center gap-1.5 flex-wrap pointer-events-auto">
       <button onclick="resetCamera()" class="glass-pill text-xs font-bold px-2.5 py-1.5 rounded-xl transition flex items-center gap-1" title="回到全景視角">
         <span>🗺️</span><span>全景</span>
@@ -173,7 +173,7 @@
       <button onclick="openModal('quizModal')" class="glass-pill text-xs font-bold px-2.5 py-1.5 rounded-xl transition flex items-center gap-1" title="5題找到你的田尾產業角色">
         <span>🧭</span><span>分類帽</span>
       </button>
-      <button onclick="openModal('charModal')" class="glass-pill text-xs font-bold px-2.5 py-1.5 rounded-xl transition flex items-center gap-1" title="打造你的島上漫步角色">
+      <button onclick="openModal('charModal')" class="glass-pill text-xs font-bold px-2.5 py-1.5 rounded-xl transition flex items-center gap-1" title="打造你的園區漫步角色">
         <span>☺</span><span>角色</span>
       </button>
       <button onclick="toggleDrawer()" id="btnDrawerToggle" class="glass-pill text-xs font-bold px-2.5 py-1.5 rounded-xl transition flex items-center gap-1">
@@ -181,6 +181,9 @@
       </button>
       <button onclick="openModal('logModal')" class="glass-pill text-xs font-bold px-2.5 py-1.5 rounded-xl transition flex items-center gap-1">
         <span class="w-2 h-2 rounded-full bg-emerald-500 live-dot inline-block"></span><span>日誌</span>
+      </button>
+      <button onclick="openModal('shareModal')" class="text-xs font-bold px-2.5 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white shadow-md transition flex items-center gap-1" title="分享到臉書與 Threads">
+        <span>📤</span><span>分享</span>
       </button>
       <button onclick="startOnboarding()" class="glass-pill text-xs font-bold w-7 h-7 rounded-xl transition flex items-center justify-center" title="使用導覽">?</button>
     </div>
@@ -191,7 +194,7 @@
     <button onclick="toggleLabels()" id="btnLabels" class="pill-active glass-pill text-xs font-bold px-2.5 py-1.5 rounded-xl transition">名牌</button>
     <button onclick="toggleSynergies()" id="btnSynergies" class="pill-active glass-pill text-xs font-bold px-2.5 py-1.5 rounded-xl transition">協作線</button>
     <button onclick="togglePause()" id="btnPause" class="glass-pill text-xs font-bold px-2.5 py-1.5 rounded-xl transition">暫停</button>
-    <button onclick="takeSnapshot()" class="glass-pill text-xs font-bold px-2.5 py-1.5 rounded-xl transition" title="匯出政策島明信片">📸 拍照</button>
+    <button onclick="takeSnapshot()" class="glass-pill text-xs font-bold px-2.5 py-1.5 rounded-xl transition" title="匯出田尾方舟藍圖明信片">📸 拍照</button>
     <div class="glass-pill rounded-xl flex items-center overflow-hidden">
       <button onclick="zoomBy(1.18)" class="px-2.5 py-1.5 text-xs font-extrabold hover:bg-emerald-600/15 transition" title="放大">＋</button>
       <div class="w-px h-4 ui-divider"></div>
@@ -209,14 +212,14 @@
     <div id="ttMeta" class="text-xs ui-accent-emerald font-bold mt-1"></div>
   </div>
 
-  <!-- RIGHT DRAWER: THE POLICY INDEX (Desktop side panel / Mobile slide-over) -->
+  <!-- RIGHT DRAWER: THE ARK MASTERPLAN (Desktop side panel / Mobile slide-over) -->
   <aside id="policyDrawer" class="fixed top-0 right-0 z-30 h-full w-full sm:w-[390px] glass-panel border-l transform translate-x-full transition-transform duration-300 flex flex-col">
     <!-- Drawer Header -->
     <div class="px-4 pt-3.5 pb-3 border-b ui-border flex items-start justify-between gap-2 shrink-0">
       <div class="min-w-0">
-        <div class="text-xs font-mono font-bold tracking-widest ui-accent-emerald">THE POLICY INDEX</div>
+        <div class="text-xs font-mono font-bold tracking-widest ui-accent-emerald">THE ARK MASTERPLAN</div>
         <div class="text-base font-extrabold mt-0.5">把保育與產業，連起來。</div>
-        <div class="text-xs ui-muted mt-0.5 font-medium">15 項政策主題 ／ 88 個細項 ／ 24 條協作線</div>
+        <div class="text-xs ui-muted mt-0.5 font-medium">15 大核心主題 ／ 88 個細項 ／ 24 條協作線</div>
       </div>
       <button onclick="toggleDrawer(false)" class="ui-close-btn w-8 h-8 rounded-xl flex items-center justify-center text-sm font-bold shrink-0 transition">✕</button>
     </div>
@@ -235,12 +238,12 @@
     <!-- Search + Tabs -->
     <div class="px-4 pb-2.5 space-y-2 border-b ui-border shrink-0">
       <div class="relative">
-        <input id="searchInput" type="text" placeholder="搜尋政見、關鍵字（如 ESG、PVP、公墓、3-30-300）" oninput="renderDrawerContent()" class="ui-input w-full text-xs rounded-xl pl-8 pr-7 py-2 focus:outline-none focus:border-emerald-600" />
+        <input id="searchInput" type="text" placeholder="搜尋計畫、關鍵字（如 ESG、PVP、公墓、3-30-300）" oninput="renderDrawerContent()" class="ui-input w-full text-xs rounded-xl pl-8 pr-7 py-2 focus:outline-none focus:border-emerald-600" />
         <span class="absolute left-2.5 top-2 text-xs ui-muted">🔍</span>
         <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2 top-1.5 text-xs px-1 ui-muted font-bold">✕</button>
       </div>
       <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl ui-surface">
-        <button id="tabThemes" onclick="setDrawerTab('themes')" class="text-xs font-bold py-1.5 rounded-lg transition pill-active">政策主題 (15)</button>
+        <button id="tabThemes" onclick="setDrawerTab('themes')" class="text-xs font-bold py-1.5 rounded-lg transition pill-active">計畫主題 (15)</button>
         <button id="tabSynergies" onclick="setDrawerTab('synergies')" class="text-xs font-bold py-1.5 rounded-lg transition ui-muted">協作關係 (24)</button>
       </div>
     </div>
@@ -267,8 +270,8 @@
           <button onclick="setBottomMode('flora')" id="modeFlora" class="ui-btn text-xs font-bold px-2.5 py-1 rounded-lg transition">03 FLORA 價值</button>
         </div>
         <div id="telemetryStrip" class="text-xs ui-muted font-mono hidden md:flex items-center gap-2 font-semibold">
-          <span>15島</span><span>·</span><span>88細項</span><span>·</span><span>24協作</span><span>·</span>
-          <span id="walkerCountLabel" class="ui-accent-emerald font-bold">49人在島上</span>
+          <span>15園區</span><span>·</span><span>88細項</span><span>·</span><span>24協作</span><span>·</span>
+          <span id="walkerCountLabel" class="ui-accent-emerald font-bold">49人在園區</span>
         </div>
       </div>
 
@@ -296,7 +299,7 @@
           <button onclick="setPhaseFilter(3)" id="phase3" class="ui-btn text-xs font-bold px-2.5 py-1 rounded-lg">第二期・展示試營運 (4–5年)</button>
           <button onclick="setPhaseFilter(4)" id="phase4" class="ui-btn text-xs font-bold px-2.5 py-1 rounded-lg">第三期・國際開幕 (第6年+)</button>
         </div>
-        <div id="phaseDesc" class="text-xs ui-muted truncate font-medium">全區 15 座政策島完整運作：以國家植物園為核心，翻轉田尾 1002 公頃花鄉生態經濟圈。</div>
+        <div id="phaseDesc" class="text-xs ui-muted truncate font-medium">全區 15 大主題園區完整運作：以國家植物園為核心，翻轉田尾 1,002 公頃花鄉生態經濟圈。</div>
       </div>
 
       <!-- MODE 03: FLORA VALUE PROPOSITION MULTI-FILTER -->
@@ -309,7 +312,7 @@
           <button onclick="toggleFlora('R')" id="floraR" class="ui-btn text-xs font-bold px-2.5 py-1 rounded-lg">R 產業升級</button>
           <button onclick="toggleFlora('A')" id="floraA" class="ui-btn text-xs font-bold px-2.5 py-1 rounded-lg">A 體驗共榮</button>
         </div>
-        <div id="floraDesc" class="text-xs ui-muted truncate font-medium">可複選 FLORA 價值字母，查看每個政策島如何從「賣花木」典範移轉到「永續生態系」。</div>
+        <div id="floraDesc" class="text-xs ui-muted truncate font-medium">可複選 FLORA 價值字母，查看每個主題園區如何從「賣花木」典範移轉到「永續生態系」。</div>
       </div>
     </div>
   </div>
@@ -334,7 +337,7 @@
       <div class="px-5 py-3.5 border-b ui-border flex items-center justify-between">
         <div>
           <div class="text-xs font-mono font-bold ui-accent-emerald tracking-wider">MY CHARACTER</div>
-          <h2 class="text-base font-extrabold mt-0.5">打造你的田尾政策島角色</h2>
+          <h2 class="text-base font-extrabold mt-0.5">打造你的田尾方舟漫步角色</h2>
         </div>
         <button onclick="closeModal('charModal')" class="ui-close-btn w-8 h-8 rounded-xl font-bold flex items-center justify-center transition">✕</button>
       </div>
@@ -376,7 +379,7 @@
 
         <div class="flex items-center justify-between gap-2 pt-2 border-t ui-border">
           <button onclick="randomizeChar()" class="ui-btn text-xs font-bold px-3 py-2 rounded-xl">🎲 隨機造型</button>
-          <button onclick="spawnCustomChar()" class="text-xs font-bold px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white shadow-md transition">✨ 放上田尾政策島漫步</button>
+          <button onclick="spawnCustomChar()" class="text-xs font-bold px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white shadow-md transition">✨ 放上田尾方舟園區漫步</button>
         </div>
       </div>
     </div>
@@ -448,15 +451,59 @@
     </div>
   </div>
 
-  <!-- ONBOARDING OVERLAY (Inspired by HELLO, TAIPEI / 01) -->
+  <!-- MODAL 4: SHARE MODAL (臉書、Threads、LINE、複製連結) -->
+  <div id="shareModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/65 backdrop-blur-sm p-3">
+    <div class="solid-modal rounded-2xl w-full max-w-md overflow-hidden flex flex-col max-h-[88vh]">
+      <div class="px-5 py-3.5 border-b ui-border flex items-center justify-between">
+        <div>
+          <div class="text-xs font-mono font-bold ui-accent-emerald tracking-wider">SHARE TIANWEI ARK</div>
+          <h2 class="text-base font-extrabold mt-0.5">分享《田尾方舟-國家植物園計畫》</h2>
+        </div>
+        <button onclick="closeModal('shareModal')" class="ui-close-btn w-8 h-8 rounded-xl font-bold flex items-center justify-center transition">✕</button>
+      </div>
+      <div class="p-5 overflow-y-auto custom-scroll space-y-4">
+        <div class="space-y-1.5">
+          <label class="text-xs font-bold ui-muted block">分享推薦文案（可自由編輯）</label>
+          <textarea id="shareTextInput" rows="3" class="ui-input w-full text-xs rounded-xl p-3 leading-relaxed focus:outline-none focus:border-emerald-600 select-text"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button onclick="shareToFacebook()" class="w-full py-3 px-4 rounded-xl font-extrabold text-xs text-white shadow-md transition flex items-center justify-center gap-2 hover:opacity-90" style="background-color:#1877F2">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.99 3.66 9.13 8.44 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99C18.34 21.13 22 16.99 22 12z"/></svg>
+            <span>分享到 Facebook 臉書</span>
+          </button>
+          <button onclick="shareToThreads()" class="w-full py-3 px-4 rounded-xl font-extrabold text-xs text-white shadow-md transition flex items-center justify-center gap-2 hover:opacity-90" style="background-color:#111827">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg>
+            <span>分享到 Threads</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button onclick="shareToLine()" class="w-full py-2.5 px-3 rounded-xl font-bold text-xs text-white shadow-sm transition flex items-center justify-center gap-1.5 hover:opacity-90" style="background-color:#06C755">
+            <span>💬</span><span>分享到 LINE</span>
+          </button>
+          <button onclick="copyShareLink()" class="ui-btn w-full py-2.5 px-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5">
+            <span>📋</span><span>複製連結與文案</span>
+          </button>
+        </div>
+
+        <div class="rounded-xl p-3 ui-surface space-y-1">
+          <div class="text-xs font-bold ui-muted">分享網址</div>
+          <div id="shareUrlPreview" class="text-xs font-mono break-all ui-accent-emerald font-bold select-text"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ONBOARDING OVERLAY -->
   <div id="onboardingCard" class="fixed bottom-28 sm:bottom-24 left-1/2 -translate-x-1/2 z-40 w-[calc(100vw-28px)] max-w-md solid-modal rounded-2xl p-4 border-emerald-600/50">
     <div class="flex items-center justify-between">
       <span id="obStepLabel" class="text-xs font-mono font-bold ui-accent-emerald">HELLO, TIANWEI / 01</span>
       <button onclick="dismissOnboarding()" class="text-xs ui-muted hover:underline font-bold">略過</button>
     </div>
-    <h3 id="obTitle" class="text-sm font-extrabold mt-1">每塊六角島，都是一座相連的田尾產業解方</h3>
+    <h3 id="obTitle" class="text-sm font-extrabold mt-1">每塊六角園區，都是一座相連的田尾產業解方</h3>
     <p id="obBody" class="text-xs ui-muted mt-1 leading-relaxed">
-      15 座浮空六角島以「01 方舟核心・國家植物園」為心臟，串聯行政法人、前店後廠分區認養、ESG 黃金三角、OECM 生態給付與 3-30-300 都市林。點選任一島嶼或開啟右側清單即可探索 88 項細節。
+      15 座六角主題園區以「01 方舟核心・國家植物園」為心臟，串聯行政法人、前店後廠分區認養、ESG 黃金三角、OECM 生態給付與 3-30-300 都市林。點選任一園區或開啟右側清單即可探索 88 項細節。
     </p>
     <div class="flex items-center justify-between mt-3">
       <div class="flex gap-1" id="obDots">
@@ -473,7 +520,7 @@
 
 <script>
 // ============================================================================
-// 1. POLICY DATA: 15 HEX ISLANDS, 88 SUB-ITEMS, 24 SYNERGY LINES, FLORA, BGCI
+// 1. MASTERPLAN DATA: 15 HEX ZONES, 88 SUB-ITEMS, 24 SYNERGY LINES, FLORA, BGCI
 // ============================================================================
 const FLORA_META = {
   F: { name: 'F 制度基盤', full: 'Foundation 制度基盤', color: '#2563eb', desc: '行政法人、自治條例、董事會共治與公有地整備，解除公務與採購僵化。' },
@@ -484,7 +531,7 @@ const FLORA_META = {
 };
 
 const PHASE_META = {
-  0: { label: '全部願景', desc: '全區 15 座政策島完整運作：以國家植物園為核心，翻轉田尾 1,002 公頃花鄉生態經濟圈。' },
+  0: { label: '全部願景', desc: '全區 15 大主題園區完整運作：以國家植物園為核心，翻轉田尾 1,002 公頃花鄉生態經濟圈。' },
   1: { label: '籌備立法 (115–116年)', desc: '召開公聽會、爭取跨部會指導小組、通過《彰化縣田尾方舟植物園設置自治條例》、整備第六公墓 11.2 公頃公有地。' },
   2: { label: '第一期・核心建設 (1–3年)', desc: '土地變更與環評、國家種子庫與組培實驗室動工、首批原生受脅物種蒐集、啟動木質循環與都市林綠蔭計畫。' },
   3: { label: '第二期・展示試營運 (4–5年)', desc: '活體展示溫室與感官花園完工、在地苗圃分區認養進駐、上線 ESG/OECM 媒合與智慧導覽試營運。' },
@@ -816,7 +863,7 @@ const QUIZ_QUESTIONS = [
     ]
   },
   {
-    q: '週末下午四點，你在田尾政策島最理想的行程是？',
+    q: '週末下午四點，你在田尾方舟園區最理想的行程是？',
     opts: [
       { text: '帶小孩與長輩做多肉組盆 DIY、走進感官花園感受自然療癒', p: 'family' },
       { text: '騎電輔車穿越 3-30-300 綠蔭廊道，傍晚聽一場草地音樂會', p: 'traveler' },
@@ -1830,7 +1877,7 @@ function selectIsland(id) {
 }
 
 // ============================================================================
-// 10. RIGHT DRAWER UI (THE POLICY INDEX + DETAIL VIEW + SYNERGIES)
+// 10. RIGHT DRAWER UI (THE ARK MASTERPLAN + DETAIL VIEW + SYNERGIES)
 // ============================================================================
 function toggleDrawer(force) {
   state.drawerOpen = typeof force === 'boolean' ? force : !state.drawerOpen;
@@ -1879,7 +1926,7 @@ function renderDrawerContent() {
   const q = document.getElementById('searchInput').value.trim().toLowerCase();
   document.getElementById('clearSearchBtn').classList.toggle('hidden', !q);
 
-  // If a specific island is selected (and not searching), show rich Detail View!
+  // If a specific zone is selected (and not searching), show rich Detail View!
   if (state.drawerTab === 'themes' && state.selectedId && !q) {
     const isl = islandMap[state.selectedId];
     const relSyns = SYNERGIES.filter(s => s.from === isl.id || s.to === isl.id);
@@ -1887,10 +1934,10 @@ function renderDrawerContent() {
 
     body.innerHTML = `
       <div class="space-y-3">
-        <button onclick="state.selectedId=null;state.activeSynergyId=null;renderDrawerContent();" class="text-xs font-extrabold ui-accent-emerald hover:underline flex items-center gap-1">← 返回全部 15 座政策島</button>
+        <button onclick="state.selectedId=null;state.activeSynergyId=null;renderDrawerContent();" class="text-xs font-extrabold ui-accent-emerald hover:underline flex items-center gap-1">← 返回全部 15 大核心主題</button>
         <div class="rounded-2xl p-3.5 ui-surface space-y-2">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-mono font-bold px-2 py-0.5 rounded-lg text-white" style="background:${isl.sideL}">${isl.num} 政策島</span>
+            <span class="text-xs font-mono font-bold px-2 py-0.5 rounded-lg text-white" style="background:${isl.sideL}">${isl.num} 主題區</span>
             <span class="text-xs px-2 py-0.5 rounded-lg ui-badge-emerald font-bold">${PHASE_META[isl.phase].label}</span>
           </div>
           <h3 class="text-base font-extrabold leading-snug">${isl.name}</h3>
@@ -1902,7 +1949,7 @@ function renderDrawerContent() {
         </div>
 
         <div class="space-y-1.5">
-          <div class="text-xs font-extrabold px-1">政策細項（共 ${isl.items.length} 項）</div>
+          <div class="text-xs font-extrabold px-1">計畫細項（共 ${isl.items.length} 項）</div>
           ${isl.items.map((it, idx) => `
             <div class="rounded-xl p-2.5 ui-surface text-xs leading-relaxed flex gap-2">
               <span class="font-extrabold ui-accent-emerald shrink-0">${circled[idx] || (idx+1)}</span>
@@ -2073,20 +2120,20 @@ function toggleFlora(key) {
     document.getElementById('flora' + k).classList.toggle('pill-active', state.floraFilter.has(k));
   });
   if (state.floraFilter.size === 0) {
-    document.getElementById('floraDesc').textContent = '可複選 FLORA 價值字母，查看每個政策島如何從「賣花木」典範移轉到「永續生態系」。';
+    document.getElementById('floraDesc').textContent = '可複選 FLORA 價值字母，查看每個主題園區如何從「賣花木」典範移轉到「永續生態系」。';
   } else if (state.floraFilter.size === 1) {
     const only = [...state.floraFilter][0];
     document.getElementById('floraDesc').textContent = `${FLORA_META[only].full}：${FLORA_META[only].desc}`;
   } else {
     const list = [...state.floraFilter].map(k => FLORA_META[k].name).join(' ＋ ');
     const cnt = ISLANDS.filter(isIslandHighlighted).length;
-    document.getElementById('floraDesc').textContent = `已複選【${list}】，共點亮 ${cnt} 座相關政策島！`;
+    document.getElementById('floraDesc').textContent = `已複選【${list}】，共點亮 ${cnt} 大相關主題區！`;
   }
   renderDrawerContent();
 }
 
 // ============================================================================
-// 12. TOP TOOLS (LABELS, SYNERGIES, PAUSE, SNAPSHOT)
+// 12. TOP TOOLS (LABELS, SYNERGIES, PAUSE, SNAPSHOT, SOCIAL SHARE)
 // ============================================================================
 function toggleLabels() {
   state.showLabels = !state.showLabels;
@@ -2109,20 +2156,95 @@ function takeSnapshot() {
   const octx = out.getContext('2d');
   octx.drawImage(canvas, 0, 0);
   // Watermark banner
-  octx.fillStyle = 'rgba(15, 23, 42, 0.78)';
+  octx.fillStyle = 'rgba(15, 23, 42, 0.82)';
   octx.fillRect(24 * DPR, out.height - 62 * DPR, 360 * DPR, 42 * DPR);
   octx.fillStyle = '#ffffff';
   octx.font = `bold ${15 * DPR}px sans-serif`;
-  octx.fillText('🌿 田尾方舟・國家植物園產業政策島 (FLORA)', 38 * DPR, out.height - 36 * DPR);
+  octx.fillText('🌿 田尾方舟-國家植物園計畫 (FLORA)', 38 * DPR, out.height - 36 * DPR);
   const link = document.createElement('a');
-  link.download = '田尾方舟-產業政策島.png';
+  link.download = '田尾方舟-國家植物園計畫.png';
   link.href = out.toDataURL('image/png');
   link.click();
-  showToast('📸 已匯出《田尾方舟・產業政策島》明信片！');
+  showToast('📸 已匯出《田尾方舟-國家植物園計畫》明信片！');
+}
+
+// --- SOCIAL SHARE (Facebook, Threads, LINE, Copy) ---
+const DEFAULT_PUBLIC_URL = 'https://shujaychang-code.github.io/tianwei-ark-island/';
+let lastPersonaTitle = '';
+
+function getShareUrl() {
+  const href = window.location.href || '';
+  if (href.startsWith('http://') || href.startsWith('https://')) {
+    return href.split('#')[0];
+  }
+  return DEFAULT_PUBLIC_URL;
+}
+
+function initShareModal() {
+  const url = getShareUrl();
+  const baseText = lastPersonaTitle
+    ? `🌿 我在《田尾方舟-國家植物園計畫》測出我的專屬角色是「${lastPersonaTitle}」！15 大核心主題 × 88 項具體藍圖 × 24 條跨領域協作線，一起看見花鄉田尾走向國家級植物園的典範移轉！#田尾方舟 #國家植物園`
+    : '🌿 一起探索《田尾方舟-國家植物園計畫》！15 大核心主題 × 88 項具體規劃 × 24 條跨領域協作線，從「賣花木」典範移轉到「以利用帶動保育」的永續花鄉！#田尾方舟 #國家植物園';
+  const input = document.getElementById('shareTextInput');
+  if (input) input.value = baseText;
+  const preview = document.getElementById('shareUrlPreview');
+  if (preview) preview.textContent = url;
+}
+
+function getShareText() {
+  const input = document.getElementById('shareTextInput');
+  return (input && input.value.trim()) ? input.value.trim() : '🌿 一起探索《田尾方舟-國家植物園計畫》！#田尾方舟 #國家植物園';
+}
+
+function shareToFacebook() {
+  const url = getShareUrl();
+  const text = getShareText();
+  const fbUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}&quote=${encodeURIComponent(text)}`;
+  window.open(fbUrl, '_blank', 'noopener,noreferrer,width=640,height=600');
+  showToast('📘 已開啟 Facebook 臉書分享視窗！');
+}
+
+function shareToThreads() {
+  const url = getShareUrl();
+  const text = `${getShareText()}\n${url}`;
+  const threadsUrl = `https://www.threads.net/intent/post?text=${encodeURIComponent(text)}`;
+  window.open(threadsUrl, '_blank', 'noopener,noreferrer,width=640,height=640');
+  showToast('🧵 已開啟 Threads 發文視窗！');
+}
+
+function shareToLine() {
+  const url = getShareUrl();
+  const text = getShareText();
+  const lineUrl = `https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`;
+  window.open(lineUrl, '_blank', 'noopener,noreferrer,width=600,height=560');
+  showToast('💬 已開啟 LINE 分享視窗！');
+}
+
+function copyShareLink() {
+  const full = `${getShareText()}\n${getShareUrl()}`;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(full).then(() => {
+      showToast('📋 已複製分享文案與網址！');
+    }).catch(() => fallbackCopy(full));
+  } else {
+    fallbackCopy(full);
+  }
+}
+
+function fallbackCopy(str) {
+  const ta = document.createElement('textarea');
+  ta.value = str;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); showToast('📋 已複製分享文案與網址！'); }
+  catch { showToast('請直接長按選取上方網址複製'); }
+  document.body.removeChild(ta);
 }
 
 // ============================================================================
-// 13. MODALS: QUIZ, CHARACTER BUILDER, ARK LOG, ONBOARDING
+// 13. MODALS: QUIZ, CHARACTER BUILDER, ARK LOG, SHARE, ONBOARDING
 // ============================================================================
 function openModal(id) {
   const el = document.getElementById(id);
@@ -2131,6 +2253,7 @@ function openModal(id) {
   if (id === 'quizModal') startQuiz();
   if (id === 'charModal') initCharBuilder();
   if (id === 'logModal') renderLiveLogs();
+  if (id === 'shareModal') initShareModal();
 }
 function closeModal(id) {
   const el = document.getElementById(id);
@@ -2167,6 +2290,7 @@ function renderQuiz() {
   } else {
     const topKey = Object.entries(quizScores).sort((a, b) => b[1] - a[1])[0]?.[0] || 'nursery';
     const p = PERSONAS[topKey];
+    lastPersonaTitle = p.title;
     body.innerHTML = `
       <div class="text-center space-y-2">
         <div class="text-4xl">${p.emoji}</div>
@@ -2175,7 +2299,7 @@ function renderQuiz() {
         <p class="text-xs leading-relaxed text-left ui-surface p-3.5 rounded-xl font-medium">${p.desc}</p>
       </div>
       <div class="space-y-1.5">
-        <div class="text-xs font-extrabold">為你推薦優先探索的 4 座核心政策島：</div>
+        <div class="text-xs font-extrabold">為你推薦優先探索的 4 大核心主題區：</div>
         <div class="grid grid-cols-2 gap-2">
           ${p.islands.map(id => {
             const isl = islandMap[id];
@@ -2186,9 +2310,12 @@ function renderQuiz() {
           }).join('')}
         </div>
       </div>
-      <div class="flex items-center justify-between gap-2 pt-2">
-        <button onclick="startQuiz()" class="ui-btn text-xs font-bold px-3 py-2 rounded-xl">重新測驗</button>
-        <button onclick="applyPersona('${topKey}')" class="text-xs font-bold px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white shadow-md">✨ 在島上點亮我的路線並化身出發</button>
+      <div class="flex items-center justify-between gap-2 pt-2 flex-wrap">
+        <div class="flex items-center gap-1.5">
+          <button onclick="startQuiz()" class="ui-btn text-xs font-bold px-3 py-2 rounded-xl">重新測驗</button>
+          <button onclick="closeModal('quizModal');openModal('shareModal')" class="ui-btn text-xs font-bold px-3 py-2 rounded-xl">📤 分享結果</button>
+        </div>
+        <button onclick="applyPersona('${topKey}')" class="text-xs font-bold px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white shadow-md">✨ 在園區點亮路線並出發</button>
       </div>
     `;
   }
@@ -2200,6 +2327,7 @@ function answerQuiz(personaKey) {
 }
 function applyPersona(key) {
   const p = PERSONAS[key];
+  lastPersonaTitle = p.title;
   state.highlightedIds = new Set(p.islands);
   state.bottomMode = 'day';
   setBottomMode('day');
@@ -2208,7 +2336,7 @@ function applyPersona(key) {
   closeModal('quizModal');
   focusIsland(p.islands[0], 1.15);
   renderDrawerContent();
-  showToast(`🧭 已點亮【${p.title}】專屬 4 座政策島！`);
+  showToast(`🧭 已點亮【${p.title}】專屬 4 大主題園區！`);
 }
 
 // --- CHARACTER BUILDER ---
@@ -2310,11 +2438,11 @@ function spawnCustomChar(shouldClose = true) {
     hat: customCharConfig.hat, item: customCharConfig.item
   };
   if (idx >= 0) walkers[idx] = meObj; else walkers.push(meObj);
-  document.getElementById('walkerCountLabel').textContent = `${walkers.length}人在島上`;
+  document.getElementById('walkerCountLabel').textContent = `${walkers.length}人在園區`;
   if (shouldClose) {
     closeModal('charModal');
     focusIsland('ark-core', 1.15);
-    showToast(`☺ 「${nameVal}」已登上田尾方舟政策島漫步！`);
+    showToast(`☺ 「${nameVal}」已進入田尾方舟園區漫步！`);
   }
 }
 
@@ -2335,18 +2463,18 @@ function renderLiveLogs() {
 const OB_STEPS = [
   {
     label: 'HELLO, TIANWEI / 01',
-    title: '每塊六角島，都是一座相連的田尾產業解方',
-    body: '15 座浮空六角島以「01 方舟核心・國家植物園」為心臟，串聯行政法人、前店後廠分區認養、ESG 黃金三角、OECM 生態給付與 3-30-300 都市林。點擊任一島嶼即可探索 88 項細節。'
+    title: '每塊六角園區，都是一座相連的田尾產業解方',
+    body: '15 座六角主題園區以「01 方舟核心・國家植物園」為心臟，串聯行政法人、前店後廠分區認養、ESG 黃金三角、OECM 生態給付與 3-30-300 都市林。點擊任一園區即可探索 88 項細節。'
   },
   {
     label: 'SYNERGY LINES / 02',
     title: '24 條發光協作線，看見「以利用帶動保育」如何運轉',
-    body: '跳脫單打獨鬥的傳統框架！點擊任一政策島或右側「協作關係」分頁，就能看見 PVP 品種權、企業 ESG 資金、OECM 認證與木質生物炭如何跨領域串成永續生態系。'
+    body: '跳脫單打獨鬥的傳統框架！點擊任一主題園區或右側「協作關係」分頁，就能看見 PVP 品種權、企業 ESG 資金、OECM 認證與木質生物炭如何跨領域串成永續生態系。'
   },
   {
     label: 'DAY × TIMELINE × FLORA / 03',
     title: '切換日夜光影、BGCI 四期進程與 FLORA 價值主張',
-    body: '試著拖動底部時間軸感受田尾從清晨澆灌到夜間溫室光雕的 24 小時，或玩玩「🧭 分類帽」與「☺ 角色」打造專屬紙娃娃上島散步！'
+    body: '試著拖動底部時間軸感受田尾從清晨澆灌到夜間溫室光雕的 24 小時，或玩玩「🧭 分類帽」、「☺ 角色」並點選「📤 分享」轉發給親友！'
   }
 ];
 
@@ -2424,7 +2552,7 @@ handleResize();
 resetCamera();
 updateClockUI();
 renderDrawerContent();
-document.getElementById('walkerCountLabel').textContent = `${walkers.length}人在島上`;
+document.getElementById('walkerCountLabel').textContent = `${walkers.length}人在園區`;
 requestAnimationFrame(render);
 </script>
 </body>
