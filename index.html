@@ -993,7 +993,7 @@ const ROLE_COLORS = ['#0f766e', '#e11d48', '#2563eb', '#d97706', '#7c3aed', '#05
 
 function initWalkers() {
   walkers.length = 0;
-  // Special Easter Egg: 田尾大叔 (like Puma's iconic avatar!)
+  // Special Easter Egg: 田尾大叔領航員
   walkers.push({
     id: 'uncle', name: '田尾大叔', isSpecial: true,
     fromIdx: 0, toIdx: 3, t: 0.25, speed: 0.14,
@@ -2169,15 +2169,20 @@ function takeSnapshot() {
 }
 
 // --- SOCIAL SHARE (Facebook, Threads, LINE, Copy) ---
-const DEFAULT_PUBLIC_URL = 'https://shujaychang-code.github.io/tianwei-ark-island/';
+const CANONICAL_PUBLIC_URL = 'https://shujaychang-code.github.io/tianwei-ark-island/';
+const SHORT_SHARE_URL = 'https://is.gd/tianweiark';
 let lastPersonaTitle = '';
 
 function getShareUrl() {
+  return SHORT_SHARE_URL;
+}
+
+function getCanonicalUrl() {
   const href = window.location.href || '';
   if (href.startsWith('http://') || href.startsWith('https://')) {
-    return href.split('#')[0];
+    return href.split('?')[0].split('#')[0];
   }
-  return DEFAULT_PUBLIC_URL;
+  return CANONICAL_PUBLIC_URL;
 }
 
 function initShareModal() {
@@ -2197,7 +2202,7 @@ function getShareText() {
 }
 
 function shareToFacebook() {
-  const url = getShareUrl();
+  const url = getCanonicalUrl();
   const text = getShareText();
   const fbUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}&quote=${encodeURIComponent(text)}`;
   window.open(fbUrl, '_blank', 'noopener,noreferrer,width=640,height=600');
@@ -2214,8 +2219,8 @@ function shareToThreads() {
 
 function shareToLine() {
   const url = getShareUrl();
-  const text = getShareText();
-  const lineUrl = `https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`;
+  const text = `${getShareText()}\n${url}`;
+  const lineUrl = `https://line.me/R/share?text=${encodeURIComponent(text)}`;
   window.open(lineUrl, '_blank', 'noopener,noreferrer,width=600,height=560');
   showToast('💬 已開啟 LINE 分享視窗！');
 }
