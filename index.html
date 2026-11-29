@@ -9,6 +9,15 @@
   <meta property="og:title" content="田尾方舟-國家植物園計畫｜FLORA 永續藍圖" />
   <meta property="og:description" content="15大核心主題 × 88項具體規劃 × 24條跨領域協作線：從「賣花木」典範移轉到「以利用帶動保育」的永續花鄉！快來探索園區、測分類帽並分享給朋友。" />
   <meta property="og:url" content="https://shujaychang-code.github.io/tianwei-ark-island/" />
+  <meta property="og:image" content="https://shujaychang-code.github.io/tianwei-ark-island/og-cover.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="田尾方舟-國家植物園計畫互動立體園區地圖" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="田尾方舟-國家植物園計畫｜FLORA 永續藍圖" />
+  <meta name="twitter:description" content="15大核心主題 × 88項具體規劃 × 24條跨領域協作線：一起探索田尾方舟-國家植物園計畫！" />
+  <meta name="twitter:image" content="https://shujaychang-code.github.io/tianwei-ark-island/og-cover.jpg" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌿</text></svg>" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
@@ -260,7 +269,33 @@
   </aside>
 
   <!-- BOTTOM FLOATING DOCK (01 田尾人的一天 / 02 推動期程軸 / 03 FLORA 價值主張) -->
-  <div id="bottomDock" class="fixed bottom-3 left-1/2 -translate-x-1/2 z-20 w-[calc(100vw-20px)] max-w-2xl transition-all duration-300">
+  <div id="bottomDock" class="fixed bottom-3 left-1/2 -translate-x-1/2 z-20 w-[calc(100vw-20px)] max-w-2xl transition-all duration-300 space-y-2">
+    <!-- EXPANDABLE DAY STORY CARD (Shows concrete real-world impact for current hour & chosen Tianwei role) -->
+    <div id="dayStoryCard" class="hidden glass-panel rounded-2xl p-3 sm:p-3.5 space-y-2.5 border-emerald-600/45">
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <div class="flex items-center gap-1 overflow-x-auto whitespace-nowrap">
+          <button onclick="setDayRole('farmer')" id="dayRole_farmer" class="pill-active text-xs font-bold px-2 py-1 rounded-lg border border-transparent transition">🧑‍🌾 在地花農</button>
+          <button onclick="setDayRole('traveler')" id="dayRole_traveler" class="ui-btn text-xs font-bold px-2 py-1 rounded-lg transition">👨‍👩‍👧 觀光旅人</button>
+          <button onclick="setDayRole('esg')" id="dayRole_esg" class="ui-btn text-xs font-bold px-2 py-1 rounded-lg transition">🏢 ESG企業</button>
+          <button onclick="setDayRole('researcher')" id="dayRole_researcher" class="ui-btn text-xs font-bold px-2 py-1 rounded-lg transition">🔬 保種研究</button>
+        </div>
+        <button onclick="toggleDayStory(false)" class="ui-close-btn text-xs font-bold px-2 py-1 rounded-lg shrink-0" title="收合實況卡">收合 ▾</button>
+      </div>
+
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div id="dayStoryTitle" class="text-xs sm:text-sm font-extrabold ui-accent-emerald"></div>
+          <div id="dayStoryMetrics" class="flex items-center gap-1 flex-wrap"></div>
+        </div>
+        <p id="dayStoryText" class="text-xs leading-relaxed font-medium"></p>
+      </div>
+
+      <div class="flex items-center justify-between gap-2 flex-wrap pt-1.5 border-t ui-border">
+        <div class="flex items-center gap-1.5 flex-wrap" id="dayStoryZones"></div>
+        <span class="text-xs ui-muted font-medium hidden sm:inline">點擊園區直達細節 ↗</span>
+      </div>
+    </div>
+
     <div class="glass-panel rounded-2xl px-3.5 py-2.5 space-y-2">
       <!-- Mode Selector + Live Telemetry -->
       <div class="flex items-center justify-between gap-2 flex-wrap">
@@ -275,17 +310,28 @@
         </div>
       </div>
 
-      <!-- MODE 01: 24-HOUR DAY/NIGHT CYCLE -->
-      <div id="panelDay" class="flex items-center gap-2.5">
-        <button onclick="toggleTimePlay()" id="btnTimePlay" class="w-7 h-7 rounded-lg bg-emerald-700 text-white text-xs font-bold flex items-center justify-center shrink-0 hover:bg-emerald-800 transition" title="播放/暫停日夜循環">▶</button>
-        <div class="shrink-0 min-w-[78px]">
-          <div id="clockDisplay" class="text-xs font-mono font-extrabold tabular-nums">10:30 上午</div>
-          <div id="clockScene" class="text-xs ui-muted truncate max-w-[115px] sm:max-w-none font-medium">前店策展與科研</div>
+      <!-- MODE 01: 24-HOUR DAY/NIGHT LIVING BLUEPRINT -->
+      <div id="panelDay" class="space-y-2">
+        <!-- 6 Real-world Time Chapter Quick Buttons + Story/Spotlight Toggles -->
+        <div class="flex items-center justify-between gap-1.5">
+          <div id="dayChapterBar" class="flex items-center gap-1 overflow-x-auto whitespace-nowrap pb-0.5 flex-1"></div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button onclick="toggleDaySpotlight()" id="btnDaySpotlight" class="ui-btn text-xs font-bold px-2 py-1 rounded-lg whitespace-nowrap" title="只高亮此時段最活躍的園區">🎯 連動</button>
+            <button onclick="toggleDayStory()" id="btnDayStory" class="text-xs font-bold px-2 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white whitespace-nowrap transition" title="展開/收合四種田尾角色此時段實況">📖 實況</button>
+          </div>
         </div>
-        <div class="flex-1 flex flex-col gap-0.5 min-w-0">
-          <input id="timeSlider" type="range" min="0" max="1439" value="630" oninput="onTimeSlider(this.value)" class="time-slider w-full" />
-          <div class="flex justify-between text-xs ui-muted font-mono leading-none pt-0.5 font-medium">
-            <span>00:00</span><span class="hidden sm:inline">06:00 晨灌</span><span>12:00</span><span class="hidden sm:inline">18:00 夕陽</span><span>24:00</span>
+        <!-- Play + Clock + 24h Slider -->
+        <div class="flex items-center gap-2.5">
+          <button onclick="toggleTimePlay()" id="btnTimePlay" class="w-7 h-7 rounded-lg bg-emerald-700 text-white text-xs font-bold flex items-center justify-center shrink-0 hover:bg-emerald-800 transition" title="播放/暫停日夜循環">▶</button>
+          <div class="shrink-0 min-w-[78px]">
+            <div id="clockDisplay" class="text-xs font-mono font-extrabold tabular-nums">10:30 上午</div>
+            <div id="clockScene" class="text-xs ui-muted truncate max-w-[115px] sm:max-w-none font-medium">前店策展與科研</div>
+          </div>
+          <div class="flex-1 flex flex-col gap-0.5 min-w-0">
+            <input id="timeSlider" type="range" min="0" max="1439" value="630" oninput="onTimeSlider(this.value)" class="time-slider w-full" />
+            <div class="flex justify-between text-xs ui-muted font-mono leading-none pt-0.5 font-medium">
+              <span>00:00</span><span class="hidden sm:inline">06:00 晨灌</span><span>12:00</span><span class="hidden sm:inline">18:00 夕陽</span><span>24:00</span>
+            </div>
           </div>
         </div>
       </div>
@@ -487,8 +533,12 @@
           </button>
         </div>
 
+        <a href="tianwei-ark-animated.gif" download="田尾方舟-國家植物園計畫動態圖.gif" class="ui-btn w-full py-2.5 px-3 rounded-xl font-extrabold text-xs flex items-center justify-center gap-1.5 no-underline">
+          <span>🎞️</span><span>下載動態園區圖 (GIF) 搭配貼文分享</span>
+        </a>
+
         <div class="rounded-xl p-3 ui-surface space-y-1">
-          <div class="text-xs font-bold ui-muted">分享網址</div>
+          <div class="text-xs font-bold ui-muted">分享短網址</div>
           <div id="shareUrlPreview" class="text-xs font-mono break-all ui-accent-emerald font-bold select-text"></div>
         </div>
       </div>
@@ -958,6 +1008,10 @@ let state = {
   bottomMode: 'day', // 'day' | 'timeline' | 'flora'
   timeMinutes: 630, // 10:30 AM
   timePlaying: false,
+  daySpotlight: false,
+  dayStoryOpen: false,
+  dayRole: 'farmer', // 'farmer' | 'traveler' | 'esg' | 'researcher'
+  lastDayChapterId: null,
   phaseFilter: 0,
   floraFilter: new Set(), // empty means ALL
   activeSynergyId: null,
@@ -1087,6 +1141,10 @@ function getLighting(mins) {
 // 6. FILTERING LOGIC (Timeline / FLORA / Quiz Highlight)
 // ============================================================================
 function isIslandHighlighted(isl) {
+  if (state.bottomMode === 'day' && state.daySpotlight) {
+    const ch = getCurrentDayChapter(state.timeMinutes);
+    return ch ? ch.zones.includes(isl.id) : true;
+  }
   if (state.bottomMode === 'timeline' && state.phaseFilter > 0) {
     return isl.phase <= state.phaseFilter;
   }
@@ -1852,9 +1910,11 @@ function resetCamera() {
   state.selectedId = null;
   state.activeSynergyId = null;
   state.highlightedIds = null;
+  state.daySpotlight = false;
   cam.tx = 0;
   cam.ty = 12;
   cam.tzoom = W < 640 ? 0.62 : (W < 1024 ? 0.85 : 0.98);
+  renderDayStoryCard();
   renderDrawerContent();
 }
 
@@ -2061,8 +2121,191 @@ function focusSynergy(synId, targetIslandId) {
 }
 
 // ============================================================================
-// 11. BOTTOM DOCK MODES (DAY / TIMELINE / FLORA)
+// 11. BOTTOM DOCK MODES (DAY LIVING BLUEPRINT / TIMELINE / FLORA)
 // ============================================================================
+const DAY_CHAPTERS = [
+  {
+    id: 'dawn', label: '06:00 清晨採收', start: 270, end: 509, jumpMin: 360,
+    scene: 'AI 智慧滴灌與 OECM 友善農田',
+    zones: ['smart-agri', 'oecm-pes', 'wood-cycle', 'seed-vault'],
+    metrics: ['💧 AI 滴灌節水 35%', '🌿 無除草劑里山農田', '♻️ 枝條炭化回饋土壤'],
+    stories: {
+      farmer: { title: '🧑‍🌾 告別「看天吃飯」與紅海焦慮', text: '打開手機確認 AI 環控溫室已完成清晨自動滴灌與 IPM 無農藥監測；巡視合作保種的原生苗圃（風箱樹、欖李），修剪枝條送往 09 木質循環工坊換取生物炭改良土壤。' },
+      traveler: { title: '👨‍👩‍👧 晨光花田深呼吸・里山慢活醒來', text: '住在田尾 26 家合法民宿的旅人清晨醒來，沿著無化學農藥的 OECM 友善花田散步，看見白鷺鷥停棲在生態跳島濕地，體驗都會區找不到的純淨花鄉晨間空氣。' },
+      esg: { title: '🏢 自然資本 24 小時科學監測上線', text: '企業認養的 OECM 保育共生地感測器自動回傳土壤有機碳與生物多樣性數據，作為 115 年證交所 ESG 評鑑 E14／E15 的防漂綠科學憑證。' },
+      researcher: { title: '🔬 國家種子庫恆溫巡檢與組培作業', text: '確認恆溫恆濕種子庫（4°C / 35%RH）穩定運作，檢視透過行政法人採購鬆綁引進的蘭科與蕨類無菌播種組培苗，守護台灣 989 種受脅植物命脈。' }
+    }
+  },
+  {
+    id: 'morning', label: '09:30 開園科研', start: 510, end: 689, jumpMin: 570,
+    scene: '方舟溫室開館與 PVP 技轉授權',
+    zones: ['ark-core', 'admin-corp', 'seed-vault', 'global-alliance'],
+    metrics: ['🏛️ 行政法人高效治理', '🧬 植物數位身分證', '🌐 BGCI 國際連線'],
+    stories: {
+      farmer: { title: '🧑‍🌾 頂級植株進駐國家植物園 Showroom', text: '把自家最精良的蕨類與殼斗科盆栽送進 04 認養展區佈置換展，不花大錢買廣告，直接借鏡荷蘭庫肯霍夫模式，站上向全球買家曝光的國家級舞台。' },
+      traveler: { title: '👨‍👩‍👧 國道 650m 聯外便道順暢入園', text: '下國道經三豐路－中正路新設聯外便道直達智慧停車場，轉乘低碳接駁微巴走進 01 方舟玻璃溫室，掃描每株原生植物的「數位身分證」聽生態故事。' },
+      esg: { title: '🏢 冠名方舟溫室・簽署棲地認養合約', text: '與行政法人專業團隊對接「方舟溫室冠名」與 0.5 公頃以上造林碳匯專案；依自治條例第 4 條捐贈視同對政府捐贈，全額列支費用兼顧抵稅與綠色融資加分。' },
+      researcher: { title: '🔬 跨國種源交換與 PVP 品種權授權', text: '與農業部林試所及英國邱園 (Kew) 連線交流，將完成「園藝化」馴化的耐候台灣原生樹種透過《植物品種權》(PVP) 優先授權田尾苗圃合法量產。' }
+    }
+  },
+  {
+    id: 'noon', label: '12:30 酷暑降溫', start: 690, end: 839, jumpMin: 750,
+    scene: '3-30-300 都市林實測降溫 2–8°C',
+    zones: ['urban-forest', 'ark-core', 'mobility', 'healing-edu'],
+    metrics: ['🌡️ 林蔭降溫 -7.2°C', '🌳 樹冠覆蓋率 30%+', '🚶 6分鐘綠蔭生活圈'],
+    stories: {
+      farmer: { title: '🧑‍🌾 樹蔭下作業免中暑・接全台綠蔭大單', text: '3-30-300 都市林示範區大幅降低花鄉酷暑體感溫度，同時讓田尾成為環境部國土綠蔭「適地適種」種原樞紐，承接全台城鎮台灣欒樹、楓香、樟樹訂單。' },
+      traveler: { title: '👨‍👩‍👧 正午豔陽也能舒服逛花鄉！', text: '打破過去夏天中午公路花園太曬留不住客的痛點！沿著 6 分鐘步行可達的濃密綠蔭廊道吹自然涼風，順路品嚐田尾洋香瓜、蓬萊米與農村廚房在地風味餐。' },
+      esg: { title: '🏢 NbS 氣候調適實景驗證與顧問諮詢', text: '企業永續長實地檢視光達熱區盤點與樹木數位孿生系統，導入田尾方舟的 NbS 自然為本解方，協助自家廠區降溫抗極端降雨（TNFD LEAP 知識變現顧問）。' },
+      researcher: { title: '🔬 極端高溫氣候韌性生理觀測', text: '記錄氣候變遷花園中各台灣原生樹種於正午高溫下的蒸散降溫效益與抗旱數據，建立全台公共工程修剪與適地適種養護 SOP 科學標準。' }
+    }
+  },
+  {
+    id: 'afternoon', label: '15:00 導購療癒', start: 840, end: 1004, jumpMin: 900,
+    scene: 'Showroom 掃碼導購與園藝療癒',
+    zones: ['showroom-ppp', 'healing-edu', 'esg-hub', 'golden-triangle'],
+    metrics: ['📱 掃碼直購田尾苗圃', '💛 感官園藝療癒', '💰 黃金三角自籌進帳'],
+    stories: {
+      farmer: { title: '🧑‍🌾 遊客掃 QR Code 下單・訂單直達後廠！', text: '台北景觀設計買家與遊客在 04 認養展區看中原生植栽造景，現場掃碼直接下單，由認養苗圃出貨、園方僅抽平台分潤費，讓花農賺取高品牌溢價！' },
+      traveler: { title: '👨‍👩‍👧 從免費逛花街升級為深度身心療癒', text: '親子家庭參加多肉組盆、拔蔥食農 DIY 與小小植物學家營隊；銀髮長輩在無障礙「感官花園」體驗高單價園藝療癒處方，停留消費倍增。' },
+      esg: { title: '🏢 企業志工走入農田・見證生態給付', text: '帶領企業志工走訪合作友善苗圃，親眼見證企業代付的「生態服務給付 (PES)」如何讓農民安心保種，並取得官方防漂綠 NPI（淨正面影響）成果報告。' },
+      researcher: { title: '🔬 職人認證學院開課・專業知識變現', text: '於綠色教室教授「原生植物栽培與樹藝認證」，並由受薪志工管理專員依 VIVA 價值審計調度導覽志工，強化財務黃金三角的自籌造血動能。' }
+    }
+  },
+  {
+    id: 'sunset', label: '17:30 夕陽漫遊', start: 1005, end: 1154, jumpMin: 1050,
+    scene: '公路花園 20km 綠廊與青農市集',
+    zones: ['highway-garden', 'mobility', 'talent-volunteer', 'urban-forest'],
+    metrics: ['🚲 20km+ 電輔車綠廊', '👩‍🌾 雀兒喜學徒傳承', '🌸 五村休區全串聯'],
+    stories: {
+      farmer: { title: '🧑‍🌾 青農返鄉接班・老職人手把手傳承', text: '結束田間農務，資深花農化身英國雀兒喜式「園藝學徒制」業師，與返鄉青農交流植感設計、社群行銷與共同接單制度，正面破解花鄉接班斷層。' },
+      traveler: { title: '👨‍👩‍👧 乘著晚風電輔車漫遊 296.6 公頃花鄉', text: '騎乘電輔車沿著 20 公里林蔭自行車道，從植物園串聯打簾、溪畔、田尾、柳鳳、豐田五村 200+ 花店，順訪田尾公學校宿舍古蹟與 OPEN GARDEN 市集。' },
+      esg: { title: '🏢 支持地方創生・擴大社會共榮 (S) 指標', text: '企業團隊參與返鄉青年與社區發展協會主辦的「植感設計生活節」與農村晚宴，同步收穫 ESG 的環境永續 (E) 與農業地方創生 (S) 雙重口碑。' },
+      researcher: { title: '🔬 文化樹木路徑與民族植物夕陽導覽', text: '帶領民眾沿著文化部「百大文化樹木路徑」漫步，講述台灣老樹與田尾半世紀花農文化的民族植物故事，讓科學保育轉化為深層土地認同。' }
+    }
+  },
+  {
+    id: 'night', label: '20:30 夜間光雕', start: 1155, end: 269, jumpMin: 1230,
+    scene: '方舟溫室星光音樂會與民宿留宿',
+    zones: ['ark-core', 'highway-garden', 'golden-triangle', 'seed-vault'],
+    metrics: ['✨ 溫室光雕音樂會', '🏨 停留 2hr→2天1夜', '🛡️ 夜間生物安全哨兵'],
+    stories: {
+      farmer: { title: '🧑‍🌾 夜間經濟把過路客變成過夜客', text: '植物園夜間策展活絡田尾餐飲、26 家合法民宿與全鄉百工百業；在地鄉親更能透過「彰化縣民日」優惠，帶著全家飯後進園區散步享榮譽感。' },
+      traveler: { title: '👨‍👩‍👧 南非式草地音樂會 × 玻璃溫室星光夜', text: '借鏡南非 Kirstenbosch 植物園高自償典範，夜晚在發光的方舟溫室草坪聆聽星光音樂會，夜宿花田民宿，把「快閃買花」昇華成「二日療癒慢旅」！' },
+      esg: { title: '🏢 永續品牌之夜・免稅盈餘全數反哺保育', text: '冠名企業於方舟溫室舉辦年度永續影響力之夜；行政法人憑藉第 31 條法定免稅盾牌與盈餘跨年度留用，將門票與商營盈餘 100% 反哺隔年保種科研。' },
+      researcher: { title: '🔬 24 小時生物安全哨兵與節能環控守護', text: '入夜後溫室自動切換夜間微氣候節能模式，外來入侵種預警與國家種子庫全天候值守，安穩守護台灣原生植物的生命方舟直到天明。' }
+    }
+  }
+];
+
+function getCurrentDayChapter(mins) {
+  const m = ((Math.floor(mins) % 1440) + 1440) % 1440;
+  for (const ch of DAY_CHAPTERS) {
+    if (ch.start <= ch.end) {
+      if (m >= ch.start && m <= ch.end) return ch;
+    } else {
+      if (m >= ch.start || m <= ch.end) return ch;
+    }
+  }
+  return DAY_CHAPTERS[1];
+}
+
+function renderDayChapterBar() {
+  const bar = document.getElementById('dayChapterBar');
+  if (!bar) return;
+  const cur = getCurrentDayChapter(state.timeMinutes);
+  bar.innerHTML = DAY_CHAPTERS.map(ch => `
+    <button onclick="selectDayChapter('${ch.id}')" class="text-xs font-bold px-2 py-1 rounded-lg transition ${cur.id === ch.id ? 'pill-active border border-transparent' : 'ui-btn'}">
+      ${ch.label}
+    </button>
+  `).join('');
+}
+
+function renderDayStoryCard() {
+  const card = document.getElementById('dayStoryCard');
+  const btnStory = document.getElementById('btnDayStory');
+  const btnSpot = document.getElementById('btnDaySpotlight');
+  const show = state.bottomMode === 'day' && state.dayStoryOpen;
+  card.classList.toggle('hidden', !show);
+  if (btnStory) {
+    btnStory.textContent = state.dayStoryOpen ? '📖 實況中' : '📖 實況';
+    btnStory.className = state.dayStoryOpen
+      ? 'pill-active text-xs font-bold px-2 py-1 rounded-lg whitespace-nowrap transition'
+      : 'text-xs font-bold px-2 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white whitespace-nowrap transition';
+  }
+  if (btnSpot) {
+    btnSpot.classList.toggle('pill-active', state.daySpotlight);
+    btnSpot.textContent = state.daySpotlight ? '🎯 連動中' : '🎯 連動';
+  }
+  if (!show) return;
+
+  const ch = getCurrentDayChapter(state.timeMinutes);
+  const st = ch.stories[state.dayRole] || ch.stories.farmer;
+
+  ['farmer', 'traveler', 'esg', 'researcher'].forEach(r => {
+    const b = document.getElementById('dayRole_' + r);
+    if (!b) return;
+    b.className = r === state.dayRole
+      ? 'pill-active text-xs font-bold px-2 py-1 rounded-lg border border-transparent transition'
+      : 'ui-btn text-xs font-bold px-2 py-1 rounded-lg transition';
+  });
+
+  document.getElementById('dayStoryTitle').textContent = `${ch.label}｜${st.title}`;
+  document.getElementById('dayStoryText').textContent = st.text;
+  document.getElementById('dayStoryMetrics').innerHTML = ch.metrics.map(m =>
+    `<span class="text-xs font-bold px-2 py-0.5 rounded-md ui-badge-emerald">${m}</span>`
+  ).join('');
+  document.getElementById('dayStoryZones').innerHTML = ch.zones.map(id => {
+    const isl = islandMap[id];
+    return `<button onclick="selectIsland('${id}')" class="ui-btn text-xs font-bold px-2 py-1 rounded-lg flex items-center gap-1">
+      <span class="w-2 h-2 rounded-full inline-block" style="background:${isl.topColor}"></span>
+      <span>${isl.num} ${isl.short} ↗</span>
+    </button>`;
+  }).join('');
+}
+
+function selectDayChapter(chapterId) {
+  const ch = DAY_CHAPTERS.find(c => c.id === chapterId);
+  if (!ch) return;
+  state.timeMinutes = ch.jumpMin;
+  state.daySpotlight = true;
+  state.dayStoryOpen = true;
+  document.getElementById('timeSlider').value = ch.jumpMin;
+  dismissOnboarding();
+  updateClockUI();
+  renderDayChapterBar();
+  renderDayStoryCard();
+  renderDrawerContent();
+  showToast(`⏰ ${ch.label}：點亮 ${ch.zones.length} 大活躍園區`);
+}
+
+function setDayRole(role) {
+  state.dayRole = role;
+  renderDayStoryCard();
+}
+
+function toggleDaySpotlight(force) {
+  state.daySpotlight = typeof force === 'boolean' ? force : !state.daySpotlight;
+  renderDayStoryCard();
+  renderDrawerContent();
+  if (state.daySpotlight) {
+    const ch = getCurrentDayChapter(state.timeMinutes);
+    showToast(`🎯 已開啟時段連動高亮：${ch.label}`);
+  } else {
+    showToast('🗺️ 已恢復全部 15 大園區顯示');
+  }
+}
+
+function toggleDayStory(force) {
+  state.dayStoryOpen = typeof force === 'boolean' ? force : !state.dayStoryOpen;
+  if (state.dayStoryOpen) {
+    dismissOnboarding();
+    state.daySpotlight = true;
+  }
+  renderDayStoryCard();
+  renderDrawerContent();
+}
+
 function setBottomMode(mode) {
   state.bottomMode = mode;
   ['day', 'timeline', 'flora'].forEach(m => {
@@ -2076,6 +2319,7 @@ function setBottomMode(mode) {
       panel.classList.add('hidden');
     }
   });
+  renderDayStoryCard();
   renderDrawerContent();
 }
 
@@ -2087,6 +2331,12 @@ function onTimeSlider(val) {
 function toggleTimePlay() {
   state.timePlaying = !state.timePlaying;
   document.getElementById('btnTimePlay').textContent = state.timePlaying ? '❚❚' : '▶';
+  if (state.timePlaying) {
+    state.daySpotlight = true;
+    state.dayStoryOpen = true;
+    dismissOnboarding();
+    renderDayStoryCard();
+  }
 }
 
 function updateClockUI() {
@@ -2094,8 +2344,15 @@ function updateClockUI() {
   const hh = String(Math.floor(m / 60)).padStart(2, '0');
   const mm = String(m % 60).padStart(2, '0');
   const light = getLighting(m);
+  const ch = getCurrentDayChapter(m);
   document.getElementById('clockDisplay').textContent = `${hh}:${mm} ${light.periodName}`;
-  document.getElementById('clockScene').textContent = light.sceneText;
+  document.getElementById('clockScene').textContent = ch.scene;
+  if (state.lastDayChapterId !== ch.id) {
+    state.lastDayChapterId = ch.id;
+    renderDayChapterBar();
+    renderDayStoryCard();
+    if (state.daySpotlight) renderDrawerContent();
+  }
 }
 
 function setPhaseFilter(p) {
