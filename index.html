@@ -2,2820 +2,467 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>田尾方舟-國家植物園計畫｜以國家植物園為核心的花鄉升級生態系</title>
-  <meta name="description" content="田尾方舟-國家植物園計畫：15大核心主題、88項具體規劃、24條協作線，探索行政法人、前店後廠、ESG黃金三角與OECM保育共生地。" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>田尾方舟-國家植物園計畫｜3 分鐘互動讀懂：為何它不是再蓋一座大公園？</title>
+  <meta name="description" content="給意見領袖與創作者的互動式導覽：3 分鐘破除 4 大迷思、親手模擬「行政法人 × 財務黃金三角 × 前店後廠」，並提供 6 大領域 KOL 創作切角與 88 項計畫細項查證庫。" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="田尾方舟-國家植物園計畫｜FLORA 永續藍圖" />
-  <meta property="og:description" content="15大核心主題 × 88項具體規劃 × 24條跨領域協作線：從「賣花木」典範移轉到「以利用帶動保育」的永續花鄉！快來探索園區、測分類帽並分享給朋友。" />
+  <meta property="og:title" content="田尾方舟-國家植物園計畫｜3 分鐘互動讀懂制度與商模革命" />
+  <meta property="og:description" content="不是再蓋一座大公園，而是用「國家植物園」翻轉田尾 1,002 公頃花鄉。透過 4 題破冰迷思、3 大互動沙盒與 6 種 KOL 切角彈藥庫，一次搞懂行政法人、前店後廠與 OECM。" />
   <meta property="og:url" content="https://shujaychang-code.github.io/tianwei-ark-island/" />
   <meta property="og:image" content="https://shujaychang-code.github.io/tianwei-ark-island/og-cover.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="田尾方舟-國家植物園計畫互動立體園區地圖" />
+  <meta property="og:image:alt" content="田尾方舟-國家植物園計畫互動專題" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="田尾方舟-國家植物園計畫｜FLORA 永續藍圖" />
-  <meta name="twitter:description" content="15大核心主題 × 88項具體規劃 × 24條跨領域協作線：一起探索田尾方舟-國家植物園計畫！" />
+  <meta name="twitter:title" content="田尾方舟-國家植物園計畫｜3 分鐘互動讀懂" />
+  <meta name="twitter:description" content="破除蚊子館與搶生意迷思，親手試算財務黃金三角，一鍵帶走 KOL 創作切角與 88 項查證細節。" />
   <meta name="twitter:image" content="https://shujaychang-code.github.io/tianwei-ark-island/og-cover.jpg" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌿</text></svg>" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html, body {
-      margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
-      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
-      user-select: none;
-      color: var(--foreground, #0f172a);
-    }
-    /* High-contrast opaque panels (100% legible over vivid 3D map in both light & dark themes) */
-    .glass-panel {
-      background-color: var(--card, #ffffff);
-      color: var(--foreground, #0f172a);
-      border: 1.5px solid var(--border, #cbd5e1);
-      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.24);
-    }
-    .solid-modal {
-      background-color: var(--card, #ffffff);
-      color: var(--foreground, #0f172a);
-      border: 1.5px solid var(--border, #cbd5e1);
-      box-shadow: 0 24px 60px rgba(2, 6, 23, 0.48);
-    }
-    .glass-pill {
-      background-color: var(--card, #ffffff);
-      color: var(--foreground, #0f172a);
-      border: 1.5px solid var(--border, #cbd5e1);
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
-    }
-    .glass-pill:hover {
-      border-color: #059669;
-    }
-    .ui-surface {
-      background-color: var(--content, #f1f5f9);
-      color: var(--foreground, #0f172a);
-      border: 1.5px solid var(--border, #cbd5e1);
-    }
-    .ui-btn {
-      background-color: var(--content, #f8fafc);
-      color: var(--foreground, #0f172a);
-      border: 1.5px solid var(--border, #cbd5e1);
-      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
-    }
-    .ui-btn:hover {
-      border-color: #059669;
-      background-color: #ecfdf5;
-    }
-    html[data-ui-theme="dark"] .ui-btn:hover {
-      background-color: rgba(16, 185, 129, 0.16);
-      border-color: #34d399;
-    }
-    .ui-input {
-      background-color: var(--content, #f8fafc);
-      color: var(--foreground, #0f172a);
-      border: 1.5px solid var(--border, #cbd5e1);
-    }
-    .ui-input::placeholder {
-      color: var(--muted-foreground, #64748b);
-    }
-    .ui-muted {
-      color: var(--muted-foreground, #475569);
-    }
-    .ui-border {
-      border-color: var(--border, #cbd5e1);
-    }
-    .ui-divider {
-      background-color: var(--border, #cbd5e1);
-    }
-    .ui-close-btn {
-      color: var(--foreground, #0f172a);
-      background-color: var(--content, #f1f5f9);
-      border: 1px solid var(--border, #cbd5e1);
-    }
-    .ui-close-btn:hover {
-      border-color: #059669;
-    }
-    .ui-accent-emerald { color: #047857; }
-    .ui-accent-amber { color: #b45309; }
-    .ui-accent-teal { color: #0f766e; }
-    .ui-accent-rose { color: #be123c; }
-    .ui-badge-emerald { background-color: #d1fae5; color: #065f46; }
-    .ui-banner-quiz {
-      background: linear-gradient(90deg, #ecfdf5 0%, #f0fdfa 55%, #fffbeb 100%);
-      border: 1.5px solid #6ee7b7;
-      color: #0f172a;
-    }
-    .ui-banner-quiz:hover { border-color: #059669; }
-    .ui-table-head { background-color: #ecfdf5; color: #065f46; }
-    .ui-tag-chip { background-color: #e2e8f0; color: #1e293b; }
-
-    /* Dark host theme overrides (auto-applied when injected --card is dark) */
-    html[data-ui-theme="dark"] .ui-accent-emerald { color: #34d399; }
-    html[data-ui-theme="dark"] .ui-accent-amber { color: #fbbf24; }
-    html[data-ui-theme="dark"] .ui-accent-teal { color: #2dd4bf; }
-    html[data-ui-theme="dark"] .ui-accent-rose { color: #fb7185; }
-    html[data-ui-theme="dark"] .ui-badge-emerald { background-color: rgba(16, 185, 129, 0.22); color: #6ee7b7; }
-    html[data-ui-theme="dark"] .ui-banner-quiz {
-      background: linear-gradient(90deg, rgba(16,185,129,0.2) 0%, rgba(20,184,166,0.16) 55%, rgba(245,158,11,0.18) 100%);
-      border: 1.5px solid rgba(52, 211, 153, 0.5);
-      color: var(--foreground, #f8fafc);
-    }
-    html[data-ui-theme="dark"] .ui-table-head { background-color: rgba(16, 185, 129, 0.22); color: #6ee7b7; }
-    html[data-ui-theme="dark"] .ui-tag-chip { background-color: rgba(255, 255, 255, 0.14); color: #f1f5f9; }
-    html[data-ui-theme="dark"] .ui-muted { color: var(--muted-foreground, #cbd5e1); }
-
-    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
-    .custom-scroll::-webkit-scrollbar-track { background: transparent; }
-    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.45); border-radius: 99px; }
-    .pill-active {
-      background-color: #0f766e !important;
-      color: #ffffff !important;
-      border-color: #0d9488 !important;
-      box-shadow: 0 2px 10px rgba(15, 118, 110, 0.35);
-    }
-    input[type="range"].time-slider {
-      -webkit-appearance: none; appearance: none; height: 6px; border-radius: 99px;
-      background: linear-gradient(90deg, #1e293b 0%, #f59e0b 25%, #38bdf8 50%, #f97316 75%, #1e293b 100%);
-      outline: none;
-    }
-    input[type="range"].time-slider::-webkit-slider-thumb {
-      -webkit-appearance: none; appearance: none; width: 16px; height: 16px; border-radius: 50%;
-      background: #ffffff; border: 2.5px solid #0f766e; cursor: pointer; box-shadow: 0 1px 6px rgba(0,0,0,0.35);
-    }
-    @keyframes pulseSoft {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.18); opacity: 0.75; }
-    }
-    .live-dot { animation: pulseSoft 2s infinite; }
-    .select-text { user-select: text; }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
-<body class="antialiased relative">
+<body>
 
-  <!-- FULLSCREEN 3D ISOMETRIC HEX WORLD CANVAS -->
-  <canvas id="worldCanvas" class="block w-full h-full cursor-grab active:cursor-grabbing"></canvas>
-
-  <!-- TOP-LEFT BRAND & STATUS HEADER -->
-  <header class="fixed top-3 left-3 z-20 flex flex-col gap-2 pointer-events-none max-w-[calc(100vw-24px)] sm:max-w-md">
-    <div class="glass-panel rounded-2xl px-3.5 py-2.5 pointer-events-auto flex items-center gap-3">
-      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white flex items-center justify-center shrink-0 shadow-md">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/>
-          <path d="M12 22V12"/>
-          <path d="M12 12c0-3 2.5-5 5-5 0 2.5-2 5-5 5z"/>
-          <path d="M12 12c0-3-2.5-5-5-5 0 2.5 2 5 5 5z"/>
-        </svg>
-      </div>
-      <div class="min-w-0">
-        <div class="flex items-center gap-1.5 flex-wrap">
-          <span class="text-xs font-bold tracking-wider uppercase px-1.5 py-0.5 rounded ui-badge-emerald">FLORA 永續藍圖</span>
-          <span class="text-xs ui-muted hidden sm:inline font-medium">以利用帶動保育・花鄉典範移轉</span>
+  <!-- STICKY TOP NAVIGATION + UNDERSTANDING PROGRESS -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand" aria-label="回到田尾方舟頁首">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/>
+            <path d="M12 22V12"/>
+            <path d="M12 12c0-3 2.5-5 5-5 0 2.5-2 5-5 5z"/>
+            <path d="M12 12c0-3-2.5-5-5-5 0 2.5 2 5 5 5z"/>
+          </svg>
         </div>
-        <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight truncate mt-0.5">田尾方舟-國家植物園計畫</h1>
+        <div class="brand-text">
+          <span class="brand-title">田尾方舟</span>
+          <span class="brand-sub">國家植物園計畫・互動導覽</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="章節導覽">
+        <a class="nav-link" href="#stage-myths">01 破迷思</a>
+        <a class="nav-link" href="#stage-compare">02 看痛點</a>
+        <a class="nav-link" href="#stage-sandboxes">03 玩機制</a>
+        <a class="nav-link" href="#stage-glossary">04 白話辭典</a>
+        <a class="nav-link" href="#stage-kol">05 KOL 彈藥庫</a>
+        <a class="nav-link" href="#stage-vault">查證庫 (88項)</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="progress-chip" title="透過互動逐步解鎖計畫核心概念">
+          <span>概念掌握</span>
+          <span class="progress-chip-bar" aria-hidden="true">
+            <span class="progress-chip-fill" id="progressChipFill"></span>
+          </span>
+          <span class="mono" id="progressPct">0%</span>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="btnOpenShare">📤 分享</button>
       </div>
     </div>
-
-    <!-- QUICK NAV BAR -->
-    <div class="flex items-center gap-1.5 flex-wrap pointer-events-auto">
-      <button onclick="resetCamera()" class="glass-pill text-xs font-bold px-2.5 py-1.5 rounded-xl transition flex items-center gap-1" title="回到全景視角">
-        <span>🗺️</span><span>全景</span>
-      </button>
-      <button onclick="openModal('quizModal')" class="glass-pill text-xs font-bold px-2.5 py-1.5 rounded-xl transition flex items-center gap-1" title="5題找到你的田尾產業角色">
-        <span>🧭</span><span>分類帽</span>
-      </button>
-      <button onclick="openModal('charModal')" class="glass-pill text-xs font-bold px-2.5 py-1.5 rounded-xl transition flex items-center gap-1" title="打造你的園區漫步角色">
-        <span>☺</span><span>角色</span>
-      </button>
-      <button onclick="toggleDrawer()" id="btnDrawerToggle" class="glass-pill text-xs font-bold px-2.5 py-1.5 rounded-xl transition flex items-center gap-1">
-        <span>☰</span><span>清單</span>
-      </button>
-      <button onclick="openModal('logModal')" class="glass-pill text-xs font-bold px-2.5 py-1.5 rounded-xl transition flex items-center gap-1">
-        <span class="w-2 h-2 rounded-full bg-emerald-500 live-dot inline-block"></span><span>日誌</span>
-      </button>
-      <button onclick="openModal('shareModal')" class="text-xs font-bold px-2.5 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white shadow-md transition flex items-center gap-1" title="分享到臉書與 Threads">
-        <span>📤</span><span>分享</span>
-      </button>
-      <button onclick="startOnboarding()" class="glass-pill text-xs font-bold w-7 h-7 rounded-xl transition flex items-center justify-center" title="使用導覽">?</button>
+    <div class="topbar-progress-track" aria-hidden="true">
+      <div class="topbar-progress-fill" id="topProgressFill"></div>
     </div>
   </header>
 
-  <!-- TOP-RIGHT FLOATING VIEW CONTROLS -->
-  <div id="mapTools" class="fixed top-3 right-3 z-20 hidden sm:flex items-center gap-1.5 transition-all duration-300">
-    <button onclick="toggleLabels()" id="btnLabels" class="pill-active glass-pill text-xs font-bold px-2.5 py-1.5 rounded-xl transition">名牌</button>
-    <button onclick="toggleSynergies()" id="btnSynergies" class="pill-active glass-pill text-xs font-bold px-2.5 py-1.5 rounded-xl transition">協作線</button>
-    <button onclick="togglePause()" id="btnPause" class="glass-pill text-xs font-bold px-2.5 py-1.5 rounded-xl transition">暫停</button>
-    <button onclick="takeSnapshot()" class="glass-pill text-xs font-bold px-2.5 py-1.5 rounded-xl transition" title="匯出田尾方舟藍圖明信片">📸 拍照</button>
-    <div class="glass-pill rounded-xl flex items-center overflow-hidden">
-      <button onclick="zoomBy(1.18)" class="px-2.5 py-1.5 text-xs font-extrabold hover:bg-emerald-600/15 transition" title="放大">＋</button>
-      <div class="w-px h-4 ui-divider"></div>
-      <button onclick="zoomBy(0.84)" class="px-2.5 py-1.5 text-xs font-extrabold hover:bg-emerald-600/15 transition" title="縮小">－</button>
-    </div>
-  </div>
+  <main id="top">
 
-  <!-- LIVE FLOATING HOVER TOOLTIP -->
-  <div id="hoverTooltip" class="fixed z-30 pointer-events-none hidden glass-panel rounded-xl px-3.5 py-2.5 max-w-[270px]">
-    <div class="flex items-center gap-1.5">
-      <span id="ttNum" class="text-xs font-mono font-bold px-1.5 py-0.5 rounded bg-emerald-700 text-white">01</span>
-      <span id="ttTitle" class="text-xs font-extrabold truncate"></span>
-    </div>
-    <p id="ttSub" class="text-xs ui-muted mt-1 leading-snug"></p>
-    <div id="ttMeta" class="text-xs ui-accent-emerald font-bold mt-1"></div>
-  </div>
-
-  <!-- RIGHT DRAWER: THE ARK MASTERPLAN (Desktop side panel / Mobile slide-over) -->
-  <aside id="policyDrawer" class="fixed top-0 right-0 z-30 h-full w-full sm:w-[390px] glass-panel border-l transform translate-x-full transition-transform duration-300 flex flex-col">
-    <!-- Drawer Header -->
-    <div class="px-4 pt-3.5 pb-3 border-b ui-border flex items-start justify-between gap-2 shrink-0">
-      <div class="min-w-0">
-        <div class="text-xs font-mono font-bold tracking-widest ui-accent-emerald">THE ARK MASTERPLAN</div>
-        <div class="text-base font-extrabold mt-0.5">把保育與產業，連起來。</div>
-        <div class="text-xs ui-muted mt-0.5 font-medium">15 大核心主題 ／ 88 個細項 ／ 24 條協作線</div>
-      </div>
-      <button onclick="toggleDrawer(false)" class="ui-close-btn w-8 h-8 rounded-xl flex items-center justify-center text-sm font-bold shrink-0 transition">✕</button>
-    </div>
-
-    <!-- Persona Quiz Banner -->
-    <div class="px-4 pt-2.5 pb-2 shrink-0">
-      <button onclick="openModal('quizModal')" class="w-full text-left rounded-xl px-3 py-2.5 ui-banner-quiz transition flex items-center justify-between gap-2">
-        <div class="min-w-0">
-          <div class="text-xs font-extrabold ui-accent-emerald">🧭 你是田尾的哪一種人？</div>
-          <div class="text-xs ui-muted truncate mt-0.5">五個問題，看看 FLORA 方舟怎麼接住你的產業與生活</div>
-        </div>
-        <span class="text-base font-extrabold ui-accent-emerald shrink-0">›</span>
-      </button>
-    </div>
-
-    <!-- Search + Tabs -->
-    <div class="px-4 pb-2.5 space-y-2 border-b ui-border shrink-0">
-      <div class="relative">
-        <input id="searchInput" type="text" placeholder="搜尋計畫、關鍵字（如 ESG、PVP、公墓、3-30-300）" oninput="renderDrawerContent()" class="ui-input w-full text-xs rounded-xl pl-8 pr-7 py-2 focus:outline-none focus:border-emerald-600" />
-        <span class="absolute left-2.5 top-2 text-xs ui-muted">🔍</span>
-        <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2 top-1.5 text-xs px-1 ui-muted font-bold">✕</button>
-      </div>
-      <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl ui-surface">
-        <button id="tabThemes" onclick="setDrawerTab('themes')" class="text-xs font-bold py-1.5 rounded-lg transition pill-active">計畫主題 (15)</button>
-        <button id="tabSynergies" onclick="setDrawerTab('synergies')" class="text-xs font-bold py-1.5 rounded-lg transition ui-muted">協作關係 (24)</button>
-      </div>
-    </div>
-
-    <!-- Drawer Scrollable Body -->
-    <div id="drawerBody" class="flex-1 overflow-y-auto custom-scroll p-3.5 space-y-2.5 select-text"></div>
-
-    <!-- Mobile Quick Map Toggles inside Drawer Footer -->
-    <div class="sm:hidden px-3 py-2 border-t ui-border flex items-center justify-between gap-1.5 shrink-0">
-      <button onclick="toggleLabels()" class="ui-btn text-xs font-bold px-2.5 py-1.5 rounded-lg">名牌開關</button>
-      <button onclick="toggleSynergies()" class="ui-btn text-xs font-bold px-2.5 py-1.5 rounded-lg">協作線開關</button>
-      <button onclick="takeSnapshot()" class="ui-btn text-xs font-bold px-2.5 py-1.5 rounded-lg">📸 拍照</button>
-    </div>
-  </aside>
-
-  <!-- BOTTOM FLOATING DOCK (01 田尾人的一天 / 02 推動期程軸 / 03 FLORA 價值主張) -->
-  <div id="bottomDock" class="fixed bottom-3 left-1/2 -translate-x-1/2 z-20 w-[calc(100vw-20px)] max-w-2xl transition-all duration-300 space-y-2">
-    <!-- EXPANDABLE DAY STORY CARD (Shows concrete real-world impact for current hour & chosen Tianwei role) -->
-    <div id="dayStoryCard" class="hidden glass-panel rounded-2xl p-3 sm:p-3.5 space-y-2.5 border-emerald-600/45">
-      <div class="flex items-center justify-between gap-2 flex-wrap">
-        <div class="flex items-center gap-1 overflow-x-auto whitespace-nowrap">
-          <button onclick="setDayRole('farmer')" id="dayRole_farmer" class="pill-active text-xs font-bold px-2 py-1 rounded-lg border border-transparent transition">🧑‍🌾 在地花農</button>
-          <button onclick="setDayRole('traveler')" id="dayRole_traveler" class="ui-btn text-xs font-bold px-2 py-1 rounded-lg transition">👨‍👩‍👧 觀光旅人</button>
-          <button onclick="setDayRole('esg')" id="dayRole_esg" class="ui-btn text-xs font-bold px-2 py-1 rounded-lg transition">🏢 ESG企業</button>
-          <button onclick="setDayRole('researcher')" id="dayRole_researcher" class="ui-btn text-xs font-bold px-2 py-1 rounded-lg transition">🔬 保種研究</button>
-        </div>
-        <button onclick="toggleDayStory(false)" class="ui-close-btn text-xs font-bold px-2 py-1 rounded-lg shrink-0" title="收合實況卡">收合 ▾</button>
-      </div>
-
-      <div class="space-y-1.5">
-        <div class="flex items-center justify-between gap-2 flex-wrap">
-          <div id="dayStoryTitle" class="text-xs sm:text-sm font-extrabold ui-accent-emerald"></div>
-          <div id="dayStoryMetrics" class="flex items-center gap-1 flex-wrap"></div>
-        </div>
-        <p id="dayStoryText" class="text-xs leading-relaxed font-medium"></p>
-      </div>
-
-      <div class="flex items-center justify-between gap-2 flex-wrap pt-1.5 border-t ui-border">
-        <div class="flex items-center gap-1.5 flex-wrap" id="dayStoryZones"></div>
-        <span class="text-xs ui-muted font-medium hidden sm:inline">點擊園區直達細節 ↗</span>
-      </div>
-    </div>
-
-    <div class="glass-panel rounded-2xl px-3.5 py-2.5 space-y-2">
-      <!-- Mode Selector + Live Telemetry -->
-      <div class="flex items-center justify-between gap-2 flex-wrap">
-        <div class="flex items-center gap-1 overflow-x-auto whitespace-nowrap">
-          <button onclick="setBottomMode('day')" id="modeDay" class="pill-active text-xs font-bold px-2.5 py-1 rounded-lg border border-transparent transition">01 田尾人的一天</button>
-          <button onclick="setBottomMode('timeline')" id="modeTimeline" class="ui-btn text-xs font-bold px-2.5 py-1 rounded-lg transition">02 推動期程軸</button>
-          <button onclick="setBottomMode('flora')" id="modeFlora" class="ui-btn text-xs font-bold px-2.5 py-1 rounded-lg transition">03 FLORA 價值</button>
-        </div>
-        <div id="telemetryStrip" class="text-xs ui-muted font-mono hidden md:flex items-center gap-2 font-semibold">
-          <span>15園區</span><span>·</span><span>88細項</span><span>·</span><span>24協作</span><span>·</span>
-          <span id="walkerCountLabel" class="ui-accent-emerald font-bold">49人在園區</span>
-        </div>
-      </div>
-
-      <!-- MODE 01: 24-HOUR DAY/NIGHT LIVING BLUEPRINT -->
-      <div id="panelDay" class="space-y-2">
-        <!-- 6 Real-world Time Chapter Quick Buttons + Story/Spotlight Toggles -->
-        <div class="flex items-center justify-between gap-1.5">
-          <div id="dayChapterBar" class="flex items-center gap-1 overflow-x-auto whitespace-nowrap pb-0.5 flex-1"></div>
-          <div class="flex items-center gap-1 shrink-0">
-            <button onclick="toggleDaySpotlight()" id="btnDaySpotlight" class="ui-btn text-xs font-bold px-2 py-1 rounded-lg whitespace-nowrap" title="只高亮此時段最活躍的園區">🎯 連動</button>
-            <button onclick="toggleDayStory()" id="btnDayStory" class="text-xs font-bold px-2 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white whitespace-nowrap transition" title="展開/收合四種田尾角色此時段實況">📖 實況</button>
-          </div>
-        </div>
-        <!-- Play + Clock + 24h Slider -->
-        <div class="flex items-center gap-2.5">
-          <button onclick="toggleTimePlay()" id="btnTimePlay" class="w-7 h-7 rounded-lg bg-emerald-700 text-white text-xs font-bold flex items-center justify-center shrink-0 hover:bg-emerald-800 transition" title="播放/暫停日夜循環">▶</button>
-          <div class="shrink-0 min-w-[78px]">
-            <div id="clockDisplay" class="text-xs font-mono font-extrabold tabular-nums">10:30 上午</div>
-            <div id="clockScene" class="text-xs ui-muted truncate max-w-[115px] sm:max-w-none font-medium">前店策展與科研</div>
-          </div>
-          <div class="flex-1 flex flex-col gap-0.5 min-w-0">
-            <input id="timeSlider" type="range" min="0" max="1439" value="630" oninput="onTimeSlider(this.value)" class="time-slider w-full" />
-            <div class="flex justify-between text-xs ui-muted font-mono leading-none pt-0.5 font-medium">
-              <span>00:00</span><span class="hidden sm:inline">06:00 晨灌</span><span>12:00</span><span class="hidden sm:inline">18:00 夕陽</span><span>24:00</span>
+    <!-- ====================================================================
+         STAGE 0: EDITORIAL HERO (Zero Jargon, Immediate Clarity)
+         ==================================================================== -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-kicker">TIANWEI ARK · INTERACTIVE BRIEFING FOR CREATORS &amp; KOLS</div>
+            <h1 class="hero-title">不是再蓋一座大公園，而是用「國家植物園」翻轉田尾 1,002 公頃花鄉。</h1>
+            <p class="hero-lead">
+              對「田尾方舟」還沒有概念，或擔心它只是又一座花錢的蚊子館？不用先啃 88 條政策白皮書——花 <strong>3 分鐘</strong> 透過互動翻牌、親手測試
+              <button type="button" class="term-link" data-term="admin-corp">行政法人</button>與
+              <button type="button" class="term-link" data-term="ppp">前店後廠</button>機制，從零看懂這套「以利用帶動保育」的永續藍圖。
+            </p>
+            <div class="hero-cta-row">
+              <a href="#stage-myths" class="btn btn-primary">開始 3 分鐘互動導覽 ↓</a>
+              <a href="#stage-kol" class="btn btn-secondary">直達 KOL 切角彈藥庫</a>
+              <a href="#stage-vault" class="btn btn-ghost">查證 88 項細項 ↗</a>
+            </div>
+            <div class="hero-note">
+              <span>⏱️ 預計 3–5 分鐘完成</span>
+              <span>📱 手機與桌機皆可流暢操作</span>
+              <span>🔍 每個結論皆附法源與數據查證</span>
             </div>
           </div>
+
+          <figure class="hero-figure">
+            <img src="hero-ark.jpg" alt="田尾方舟國家植物園願景插畫：現代玻璃溫室穹頂、林蔭自行車綠廊與在地花農苗圃共榮" loading="eager" />
+            <figcaption class="hero-caption">
+              <span>願景示意：第六公墓周邊 11.2 公頃公有地轉型為平地原生植物方舟</span>
+              <span class="mono">對標英國邱園 × 荷蘭庫肯霍夫</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- 4 Concrete Anchor Numbers -->
+        <div class="anchor-strip" aria-label="四大關鍵規模數據">
+          <div class="anchor-item">
+            <div class="anchor-num">11.2 公頃</div>
+            <div class="anchor-label">公有地華麗翻轉</div>
+            <div class="anchor-sub">第六公墓周邊整合（淨地 9.1 公頃），零民間徵收抗爭</div>
+          </div>
+          <div class="anchor-item">
+            <div class="anchor-num">989 種</div>
+            <div class="anchor-label">受脅原生植物方舟</div>
+            <div class="anchor-sub">平地活體蒐藏＋種子庫，每株配發數位基因身分證</div>
+          </div>
+          <div class="anchor-item">
+            <div class="anchor-num">300+ 苗圃</div>
+            <div class="anchor-label">在地花農「前店後廠」</div>
+            <div class="anchor-sub">植物園當免費頂級櫥窗，遊客掃碼直購田尾職人盆栽</div>
+          </div>
+          <div class="anchor-item">
+            <div class="anchor-num">降溫 2–8°C</div>
+            <div class="anchor-label">3-30-300 綠蔭生活圈</div>
+            <div class="anchor-sub">串聯 296.6 公頃公路花園與 20km 林蔭單車慢旅</div>
+          </div>
         </div>
       </div>
+    </section>
 
-      <!-- MODE 02: BGCI 4-PHASE TIMELINE -->
-      <div id="panelTimeline" class="hidden space-y-1.5">
-        <div class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-0.5">
-          <button onclick="setPhaseFilter(0)" id="phase0" class="pill-active ui-btn text-xs font-bold px-2.5 py-1 rounded-lg">全部願景</button>
-          <button onclick="setPhaseFilter(1)" id="phase1" class="ui-btn text-xs font-bold px-2.5 py-1 rounded-lg">籌備立法 (115–116年)</button>
-          <button onclick="setPhaseFilter(2)" id="phase2" class="ui-btn text-xs font-bold px-2.5 py-1 rounded-lg">第一期・核心建設 (1–3年)</button>
-          <button onclick="setPhaseFilter(3)" id="phase3" class="ui-btn text-xs font-bold px-2.5 py-1 rounded-lg">第二期・展示試營運 (4–5年)</button>
-          <button onclick="setPhaseFilter(4)" id="phase4" class="ui-btn text-xs font-bold px-2.5 py-1 rounded-lg">第三期・國際開幕 (第6年+)</button>
+    <!-- ====================================================================
+         STAGE 1: 4 MYTH-BUSTER CARDS (Predict-Observe-Explain)
+         ==================================================================== -->
+    <section class="section" id="stage-myths">
+      <div class="container">
+        <div class="section-header">
+          <div class="stage-eyebrow">STAGE 01 · 破除刻板印象 <span class="stage-time">約 30 秒</span></div>
+          <h2 class="section-title">先別急著看政策！猜猜這 4 個最多人質疑的問題</h2>
+          <p class="section-desc">
+            公墓旁邊誰敢去？會不會變 2002 花博翻版？會不會搶花農生意？點選你的直覺答案，立刻翻開計畫背後的真實設計。
+          </p>
         </div>
-        <div id="phaseDesc" class="text-xs ui-muted truncate font-medium">全區 15 大主題園區完整運作：以國家植物園為核心，翻轉田尾 1,002 公頃花鄉生態經濟圈。</div>
+
+        <div class="myth-progress">
+          <strong id="mythCount">已揭曉 0 / 4 個關鍵真相</strong>
+          <button type="button" class="btn btn-secondary btn-sm" id="btnRevealAllMyths">一次展開全部 4 題真相</button>
+        </div>
+
+        <div class="myth-grid" id="mythGrid"></div>
       </div>
+    </section>
 
-      <!-- MODE 03: FLORA VALUE PROPOSITION MULTI-FILTER -->
-      <div id="panelFlora" class="hidden space-y-1.5">
-        <div class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-0.5">
-          <button onclick="toggleFlora('ALL')" id="floraALL" class="pill-active ui-btn text-xs font-bold px-2.5 py-1 rounded-lg">全部</button>
-          <button onclick="toggleFlora('F')" id="floraF" class="ui-btn text-xs font-bold px-2.5 py-1 rounded-lg">F 制度基盤</button>
-          <button onclick="toggleFlora('L')" id="floraL" class="ui-btn text-xs font-bold px-2.5 py-1 rounded-lg">L 保種科研</button>
-          <button onclick="toggleFlora('O')" id="floraO" class="ui-btn text-xs font-bold px-2.5 py-1 rounded-lg">O 綠蔭韌性</button>
-          <button onclick="toggleFlora('R')" id="floraR" class="ui-btn text-xs font-bold px-2.5 py-1 rounded-lg">R 產業升級</button>
-          <button onclick="toggleFlora('A')" id="floraA" class="ui-btn text-xs font-bold px-2.5 py-1 rounded-lg">A 體驗共榮</button>
+    <!-- ====================================================================
+         STAGE 2: BEFORE VS AFTER PARADIGM SHIFT
+         ==================================================================== -->
+    <section class="section section--alt" id="stage-compare">
+      <div class="container">
+        <div class="section-header">
+          <div class="stage-eyebrow">STAGE 02 · 看懂為何非做不可 <span class="stage-time">約 45 秒</span></div>
+          <h2 class="section-title">為什麼台灣與田尾現在需要「田尾方舟」？</h2>
+          <p class="section-desc">
+            田尾早有全台最強的 1,002 公頃花卉聚落，卻面臨紅海削價、夏天太曬與缺工危機。切換下方開關，直觀對比「維持現況」與「導入方舟後」的四大翻轉。
+          </p>
         </div>
-        <div id="floraDesc" class="text-xs ui-muted truncate font-medium">可複選 FLORA 價值字母，查看每個主題園區如何從「賣花木」典範移轉到「永續生態系」。</div>
+
+        <div class="compare-toolbar">
+          <div class="segmented" role="group" aria-label="切換現況與解方">
+            <button type="button" class="seg-btn is-active" data-compare-global="before" data-mode="before">🔴 先看現況痛點（沒做會怎樣）</button>
+            <button type="button" class="seg-btn" data-compare-global="after" data-mode="after">🟢 切換田尾方舟解方（做了變怎樣）</button>
+          </div>
+          <span style="font-size:0.82rem;color:var(--ink-muted);">提示：也可單獨翻轉任一張卡片做對照</span>
+        </div>
+
+        <div class="compare-grid" id="compareGrid"></div>
       </div>
-    </div>
-  </div>
+    </section>
 
-  <!-- MODAL 1: PERSONA QUIZ ("分類帽") -->
-  <div id="quizModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/65 backdrop-blur-sm p-3">
-    <div class="solid-modal rounded-2xl w-full max-w-lg overflow-hidden flex flex-col max-h-[88vh]">
-      <div class="px-5 py-3.5 border-b ui-border flex items-center justify-between">
-        <div>
-          <div class="text-xs font-mono font-bold ui-accent-emerald tracking-wider">TIANWEI ARK COMPASS</div>
-          <h2 class="text-base font-extrabold mt-0.5">你是田尾方舟的哪一種人？</h2>
-        </div>
-        <button onclick="closeModal('quizModal')" class="ui-close-btn w-8 h-8 rounded-xl font-bold flex items-center justify-center transition">✕</button>
-      </div>
-      <div id="quizBody" class="p-5 overflow-y-auto custom-scroll space-y-4"></div>
-    </div>
-  </div>
-
-  <!-- MODAL 2: CUSTOM CHARACTER BUILDER ("我的角色") -->
-  <div id="charModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/65 backdrop-blur-sm p-3">
-    <div class="solid-modal rounded-2xl w-full max-w-lg overflow-hidden flex flex-col max-h-[90vh]">
-      <div class="px-5 py-3.5 border-b ui-border flex items-center justify-between">
-        <div>
-          <div class="text-xs font-mono font-bold ui-accent-emerald tracking-wider">MY CHARACTER</div>
-          <h2 class="text-base font-extrabold mt-0.5">打造你的田尾方舟漫步角色</h2>
-        </div>
-        <button onclick="closeModal('charModal')" class="ui-close-btn w-8 h-8 rounded-xl font-bold flex items-center justify-center transition">✕</button>
-      </div>
-      <div class="p-4 overflow-y-auto custom-scroll space-y-4">
-        <div class="flex flex-col sm:flex-row items-center gap-4">
-          <div class="w-32 h-36 rounded-2xl ui-surface flex items-center justify-center shrink-0">
-            <canvas id="charPreviewCanvas" width="128" height="144"></canvas>
-          </div>
-          <div class="flex-1 w-full space-y-2.5">
-            <div>
-              <label class="text-xs font-bold ui-muted block mb-1">角色名字</label>
-              <input id="charName" type="text" value="田尾探險家" maxlength="10" oninput="drawCharPreview()" class="ui-input w-full text-xs rounded-xl px-3 py-2 focus:outline-none focus:border-emerald-600" />
-            </div>
-            <div>
-              <label class="text-xs font-bold ui-muted block mb-1">切換身分（套用預設造型與漫步路線）</label>
-              <div id="rolePresets" class="flex flex-wrap gap-1.5"></div>
-            </div>
-          </div>
+    <!-- ====================================================================
+         STAGE 3: THREE INTERACTIVE MECHANISM SANDBOXES
+         ==================================================================== -->
+    <section class="section" id="stage-sandboxes">
+      <div class="container">
+        <div class="section-header">
+          <div class="stage-eyebrow">STAGE 03 · 親手玩懂三大運作引擎 <span class="stage-time">約 90 秒</span></div>
+          <h2 class="section-title">說這麼好聽，制度、錢和利益真的跑得通嗎？</h2>
+          <p class="section-desc">
+            不要只聽願景口號——親自操作下面三個互動沙盒，從<strong>治理體制</strong>、<strong>財務結構</strong>到<strong>五方利益流動</strong>，親眼驗證這套模型如何運作。
+          </p>
         </div>
 
-        <div class="grid grid-cols-2 gap-3 text-xs">
-          <div>
-            <label class="font-bold ui-muted block mb-1">帽飾配件</label>
-            <div id="hatPicker" class="flex flex-wrap gap-1"></div>
-          </div>
-          <div>
-            <label class="font-bold ui-muted block mb-1">手持物件</label>
-            <div id="itemPicker" class="flex flex-wrap gap-1"></div>
-          </div>
-          <div>
-            <label class="font-bold ui-muted block mb-1">上衣色系</label>
-            <div id="shirtPicker" class="flex flex-wrap gap-1.5"></div>
-          </div>
-          <div>
-            <label class="font-bold ui-muted block mb-1">髮型色系</label>
-            <div id="hairPicker" class="flex flex-wrap gap-1.5"></div>
-          </div>
-        </div>
-
-        <div class="flex items-center justify-between gap-2 pt-2 border-t ui-border">
-          <button onclick="randomizeChar()" class="ui-btn text-xs font-bold px-3 py-2 rounded-xl">🎲 隨機造型</button>
-          <button onclick="spawnCustomChar()" class="text-xs font-bold px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white shadow-md transition">✨ 放上田尾方舟園區漫步</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL 3: ARK CITY LOG ("方舟日誌與產業概況") -->
-  <div id="logModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/65 backdrop-blur-sm p-3">
-    <div class="solid-modal rounded-2xl w-full max-w-xl overflow-hidden flex flex-col max-h-[88vh]">
-      <div class="px-5 py-3.5 border-b ui-border flex items-center justify-between">
-        <div>
-          <div class="text-xs font-mono font-bold ui-accent-emerald tracking-wider">ARK LOG・方舟日誌</div>
-          <h2 class="text-base font-extrabold mt-0.5">田尾方舟運作概況與典範移轉對照</h2>
-        </div>
-        <button onclick="closeModal('logModal')" class="ui-close-btn w-8 h-8 rounded-xl font-bold flex items-center justify-center transition">✕</button>
-      </div>
-      <div class="p-4 overflow-y-auto custom-scroll space-y-4 text-xs select-text">
-        <!-- KPI Cards -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-          <div class="rounded-xl p-2.5 ui-surface">
-            <div class="ui-muted font-medium">基地公有地</div>
-            <div class="text-base font-extrabold ui-accent-emerald mt-0.5">11.2 公頃</div>
-            <div class="ui-muted">淨地 9.1 公頃</div>
-          </div>
-          <div class="rounded-xl p-2.5 ui-surface">
-            <div class="ui-muted font-medium">產業腹地聚落</div>
-            <div class="text-base font-extrabold ui-accent-teal mt-0.5">1,002 公頃</div>
-            <div class="ui-muted">300+ 花卉苗圃</div>
-          </div>
-          <div class="rounded-xl p-2.5 ui-surface">
-            <div class="ui-muted font-medium">保種與綠蔭</div>
-            <div class="text-base font-extrabold ui-accent-amber mt-0.5">989 受脅種</div>
-            <div class="ui-muted">林蔭降溫 2–8°C</div>
-          </div>
-          <div class="rounded-xl p-2.5 ui-surface">
-            <div class="ui-muted font-medium">休閒農業區</div>
-            <div class="text-base font-extrabold ui-accent-rose mt-0.5">296.6 公頃</div>
-            <div class="ui-muted">20km+ 自行車綠廊</div>
-          </div>
-        </div>
-
-        <!-- Paradigm Shift Comparison Table -->
-        <div class="rounded-xl border ui-border overflow-hidden">
-          <div class="px-3 py-2 ui-table-head font-extrabold">🌱 典範移轉：傳統批發模式 vs. 田尾方舟國家植物園模式</div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse">
-              <thead>
-                <tr class="border-b ui-border ui-surface">
-                  <th class="p-2 font-bold">構面</th>
-                  <th class="p-2 font-bold ui-muted">傳統花木模式</th>
-                  <th class="p-2 font-bold ui-accent-emerald">田尾方舟模式</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y ui-border">
-                <tr><td class="p-2 font-bold">產業價值</td><td class="p-2 ui-muted">按株計價、紅海削價</td><td class="p-2 font-medium">生態服務、PVP智財與品牌溢價</td></tr>
-                <tr><td class="p-2 font-bold">治理機制</td><td class="p-2 ui-muted">單打獨鬥、公務僵化</td><td class="p-2 font-medium">行政法人統籌＋前店後廠公私協力</td></tr>
-                <tr><td class="p-2 font-bold">財務金流</td><td class="p-2 ui-muted">買賣差價與零星補助</td><td class="p-2 font-medium">黃金三角（政府＋自營＋ESG認養）</td></tr>
-                <tr><td class="p-2 font-bold">保育利用</td><td class="p-2 ui-muted">保育與生計對立脫鉤</td><td class="p-2 font-medium">OECM 認證＋生態給付「以利用帶動保育」</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- Live Event Log -->
-        <div>
-          <div class="font-extrabold mb-1.5 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500 live-dot"></span> 即時方舟協作動態</div>
-          <div id="liveLogList" class="space-y-1.5"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL 4: SHARE MODAL (臉書、Threads、LINE、複製連結) -->
-  <div id="shareModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/65 backdrop-blur-sm p-3">
-    <div class="solid-modal rounded-2xl w-full max-w-md overflow-hidden flex flex-col max-h-[88vh]">
-      <div class="px-5 py-3.5 border-b ui-border flex items-center justify-between">
-        <div>
-          <div class="text-xs font-mono font-bold ui-accent-emerald tracking-wider">SHARE TIANWEI ARK</div>
-          <h2 class="text-base font-extrabold mt-0.5">分享《田尾方舟-國家植物園計畫》</h2>
-        </div>
-        <button onclick="closeModal('shareModal')" class="ui-close-btn w-8 h-8 rounded-xl font-bold flex items-center justify-center transition">✕</button>
-      </div>
-      <div class="p-5 overflow-y-auto custom-scroll space-y-4">
-        <div class="space-y-1.5">
-          <label class="text-xs font-bold ui-muted block">分享推薦文案（可自由編輯）</label>
-          <textarea id="shareTextInput" rows="3" class="ui-input w-full text-xs rounded-xl p-3 leading-relaxed focus:outline-none focus:border-emerald-600 select-text"></textarea>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <button onclick="shareToFacebook()" class="w-full py-3 px-4 rounded-xl font-extrabold text-xs text-white shadow-md transition flex items-center justify-center gap-2 hover:opacity-90" style="background-color:#1877F2">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.99 3.66 9.13 8.44 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99C18.34 21.13 22 16.99 22 12z"/></svg>
-            <span>分享到 Facebook 臉書</span>
+        <!-- 3 Sandbox Switcher Tabs -->
+        <div class="sandbox-tabs" role="tablist" aria-label="三大互動引擎切換">
+          <button type="button" class="sandbox-tab is-active" role="tab" aria-selected="true" data-sandbox-tab="gov">
+            <span class="sandbox-tab-kicker">引擎 A · 體制對決</span>
+            <span class="sandbox-tab-title">🏛️ 公務 vs. OT vs. 行政法人</span>
           </button>
-          <button onclick="shareToThreads()" class="w-full py-3 px-4 rounded-xl font-extrabold text-xs text-white shadow-md transition flex items-center justify-center gap-2 hover:opacity-90" style="background-color:#111827">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg>
-            <span>分享到 Threads</span>
+          <button type="button" class="sandbox-tab" role="tab" aria-selected="false" data-sandbox-tab="finance">
+            <span class="sandbox-tab-kicker">引擎 B · 財務試算</span>
+            <span class="sandbox-tab-title">💰 財務黃金三角模擬器</span>
+          </button>
+          <button type="button" class="sandbox-tab" role="tab" aria-selected="false" data-sandbox-tab="stakeholders">
+            <span class="sandbox-tab-kicker">引擎 C · 利益流動</span>
+            <span class="sandbox-tab-title">🔄 五方共榮價值互動圖</span>
           </button>
         </div>
 
-        <div class="grid grid-cols-2 gap-2.5">
-          <button onclick="shareToLine()" class="w-full py-2.5 px-3 rounded-xl font-bold text-xs text-white shadow-sm transition flex items-center justify-center gap-1.5 hover:opacity-90" style="background-color:#06C755">
-            <span>💬</span><span>分享到 LINE</span>
-          </button>
-          <button onclick="copyShareLink()" class="ui-btn w-full py-2.5 px-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5">
-            <span>📋</span><span>複製連結與文案</span>
-          </button>
+        <!-- SANDBOX A: Governance Stress Test -->
+        <div class="sandbox-panel is-active" data-sandbox-panel="gov" role="tabpanel">
+          <p class="sandbox-intro">
+            <strong>體制壓力測試：</strong>為什麼田尾方舟既不能交給傳統公務機關（會重演 6 大植物園僵化），也不能用純商業 OT 委外（會為賺錢放棄保種）？點選下方 4 個真實營運情境立刻見分曉：
+          </p>
+          <div class="scenario-pills" id="govScenarioPills"></div>
+          <div id="govResultStage"></div>
         </div>
 
-        <a href="tianwei-ark-animated.gif" download="田尾方舟-國家植物園計畫動態圖.gif" class="ui-btn w-full py-2.5 px-3 rounded-xl font-extrabold text-xs flex items-center justify-center gap-1.5 no-underline">
-          <span>🎞️</span><span>下載動態園區圖 (GIF) 搭配貼文分享</span>
-        </a>
-
-        <div class="rounded-xl p-3 ui-surface space-y-1">
-          <div class="text-xs font-bold ui-muted">分享短網址</div>
-          <div id="shareUrlPreview" class="text-xs font-mono break-all ui-accent-emerald font-bold select-text"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ONBOARDING OVERLAY -->
-  <div id="onboardingCard" class="fixed bottom-28 sm:bottom-24 left-1/2 -translate-x-1/2 z-40 w-[calc(100vw-28px)] max-w-md solid-modal rounded-2xl p-4 border-emerald-600/50">
-    <div class="flex items-center justify-between">
-      <span id="obStepLabel" class="text-xs font-mono font-bold ui-accent-emerald">HELLO, TIANWEI / 01</span>
-      <button onclick="dismissOnboarding()" class="text-xs ui-muted hover:underline font-bold">略過</button>
-    </div>
-    <h3 id="obTitle" class="text-sm font-extrabold mt-1">每塊六角園區，都是一座相連的田尾產業解方</h3>
-    <p id="obBody" class="text-xs ui-muted mt-1 leading-relaxed">
-      15 座六角主題園區以「01 方舟核心・國家植物園」為心臟，串聯行政法人、前店後廠分區認養、ESG 黃金三角、OECM 生態給付與 3-30-300 都市林。點選任一園區或開啟右側清單即可探索 88 項細節。
-    </p>
-    <div class="flex items-center justify-between mt-3">
-      <div class="flex gap-1" id="obDots">
-        <span class="w-4 h-1.5 rounded-full bg-emerald-600"></span>
-        <span class="w-1.5 h-1.5 rounded-full ui-divider"></span>
-        <span class="w-1.5 h-1.5 rounded-full ui-divider"></span>
-      </div>
-      <button onclick="nextOnboarding()" id="obNextBtn" class="text-xs font-bold px-3.5 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white transition">下一步 →</button>
-    </div>
-  </div>
-
-  <!-- TOAST NOTIFICATION -->
-  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden solid-modal rounded-xl px-4 py-2 text-xs font-extrabold border-emerald-600"></div>
-
-<script>
-// ============================================================================
-// 1. MASTERPLAN DATA: 15 HEX ZONES, 88 SUB-ITEMS, 24 SYNERGY LINES, FLORA, BGCI
-// ============================================================================
-const FLORA_META = {
-  F: { name: 'F 制度基盤', full: 'Foundation 制度基盤', color: '#2563eb', desc: '行政法人、自治條例、董事會共治與公有地整備，解除公務與採購僵化。' },
-  L: { name: 'L 保種科研', full: 'Living 保種科研', color: '#059669', desc: '989種台灣受脅原生植物遷地保育、國家種子庫、組培與 PVP 品種權研發。' },
-  O: { name: 'O 綠蔭韌性', full: 'Oasis 綠蔭韌性', color: '#0d9488', desc: '3-30-300 都市林示範區、降溫 2–8°C、OECM 保育共生地與木質生物炭循環。' },
-  R: { name: 'R 產業升級', full: 'Revenue 產業升級', color: '#d97706', desc: '前店後廠分區認養 Showroom、ESG 黃金三角財務、突破 K 型紅海削價。' },
-  A: { name: 'A 體驗共榮', full: 'Aesthetics 體驗共榮', color: '#e11d48', desc: '公路花園綠蔭生活圈、園藝療癒、食農教育、青農學徒制與國際花鄉品牌。' }
-};
-
-const PHASE_META = {
-  0: { label: '全部願景', desc: '全區 15 大主題園區完整運作：以國家植物園為核心，翻轉田尾 1,002 公頃花鄉生態經濟圈。' },
-  1: { label: '籌備立法 (115–116年)', desc: '召開公聽會、爭取跨部會指導小組、通過《彰化縣田尾方舟植物園設置自治條例》、整備第六公墓 11.2 公頃公有地。' },
-  2: { label: '第一期・核心建設 (1–3年)', desc: '土地變更與環評、國家種子庫與組培實驗室動工、首批原生受脅物種蒐集、啟動木質循環與都市林綠蔭計畫。' },
-  3: { label: '第二期・展示試營運 (4–5年)', desc: '活體展示溫室與感官花園完工、在地苗圃分區認養進駐、上線 ESG/OECM 媒合與智慧導覽試營運。' },
-  4: { label: '第三期・國際開幕 (第6年+)', desc: '全區正式開幕、加入 BGCI 國際植物園聯盟、串聯公路花園綠蔭經濟圈與田尾國際花卉展覽館。' }
-};
-
-const ISLANDS = [
-  {
-    id: 'ark-core', num: '01', name: '方舟核心・國家植物園', short: '方舟核心',
-    q: 0, r: 0, elev: 28,
-    topColor: '#22c55e', topAlt: '#16a34a', sideL: '#15803d', sideR: '#166534', accent: '#34d399',
-    landmark: 'glasshouse',
-    flora: ['L', 'O', 'F'], phase: 2,
-    tagline: '第六公墓周邊 11.2 公頃公有地華麗轉身，打造台版邱園與平地原生植物諾亞方舟。',
-    location: '田尾第六公墓周邊公有地（總計 11.2 公頃；扣除仁豐國小淨地 9.1 公頃）',
-    items: [
-      '國家級保種溫室穹頂與台灣原生植物活體蒐藏庫（風箱樹、欖李、瀕危特稀有種）',
-      '每株植物皆有「數位身分證」，詳實登錄來源、學名、基因與生長履歷',
-      '分區情境展館：台灣低海拔闊葉林、溪流濕地與氣候變遷韌性花園',
-      '公有地產權整合：鄉有地 7.45 公頃＋縣有地 3.05 公頃＋國有地 0.74 公頃',
-      '國家生物安全哨兵站：防堵外來種逃逸與基因污染監測防線',
-      '全面接軌 BGCI 國際植物園保育聯盟五大核心標準（科研、保育、展示、遊憩、文化）',
-      '串聯林試所全台六大國家植物園，補齊台灣平地與都會型保種最後一塊拼圖'
-    ]
-  },
-  {
-    id: 'admin-corp', num: '02', name: '行政法人・制度革新', short: '行政法人',
-    q: 0, r: -1, elev: 22,
-    topColor: '#60a5fa', topAlt: '#3b82f6', sideL: '#2563eb', sideR: '#1d4ed8', accent: '#93c5fd',
-    landmark: 'civic',
-    flora: ['F', 'R'], phase: 1,
-    tagline: '彰化首座行政法人，融合政府公益穩定與企業彈性效率，終結六大植物園僵化困境。',
-    location: '《彰化縣田尾方舟植物園設置自治條例（草案）》35 條法制骨架',
-    items: [
-      '依《行政法人法》第 2 條設立彰化縣第一個公法人，監督機關為彰化縣政府',
-      '專業共治董事會（11–15 人）：植物學者、ESG 專家與田尾在地協會代表須過半',
-      '第 30 條採購鬆綁：排除《政府採購法》僵化限制，靈活採購活體植物與國際策展',
-      '企業化人事與薪酬：不具公務員身分，市場行情延攬頂尖園長、策展人與植物學家',
-      '資訊公開與績效評鑑：年度財報委由會計師簽證，評鑑報告送彰化縣議會備查',
-      '政府退居幕後提供基地與監督，第一線交由專業團隊追求公共利益最大化'
-    ]
-  },
-  {
-    id: 'golden-triangle', num: '03', name: '財務黃金三角・永續金流', short: '財務黃金三角',
-    q: 1, r: -1, elev: 20,
-    topColor: '#fbbf24', topAlt: '#f59e0b', sideL: '#d97706', sideR: '#b45309', accent: '#fde68a',
-    landmark: 'pyramid',
-    flora: ['F', 'R'], phase: 1,
-    tagline: '政府安定預算 × 高自償營運 × ESG 企業資本，加上法定免稅盾牌，徹底擺脫虧損魔咒。',
-    location: '行政法人專屬帳戶與「方舟保育基金」財務防火牆',
-    items: [
-      '安定底座：政府經常門與資本門預算，守護核心科研與長期保種任務不斷炊',
-      '經營動能：親民門票、園藝治療課程、PVP 品種權權利金與線上導購分潤',
-      '韌性加持：上市櫃企業 ESG 專案贊助與冠名溫室，建構不受政治循環干擾資金池',
-      '法定免稅盾牌（第 31 條）：視同政府機關，依法免徵印花稅、地價稅與房屋稅',
-      '專屬帳戶與盈餘留用：自訂會計制度，結餘款跨年度投入保種，杜絕年底繳庫浪費',
-      '成立獨立「植物園基金會」與「田尾方舟之友」會員制，累積社會信任資本'
-    ]
-  },
-  {
-    id: 'showroom-ppp', num: '04', name: '前店後廠・分區認養', short: '前店後廠',
-    q: 1, r: 0, elev: 21,
-    topColor: '#f97316', topAlt: '#ea580c', sideL: '#c2410c', sideR: '#9a3412', accent: '#fdba74',
-    landmark: 'showroom',
-    flora: ['R', 'F'], phase: 3,
-    tagline: '借鏡荷蘭庫肯霍夫！植物園做頂級 Showroom，田尾 300+ 苗圃變身國家衛星保種基地。',
-    location: '公私協力 (PPP) 主題展區認養與導購分潤平台',
-    items: [
-      '「硬體公有、軟體私有」：政府蓋土地水電溫室骨架，民間精銳業者負責策展維運',
-      '分區認養專區：蕨類、殼斗科、藥用、食蟲、水生、益康花園開放田尾達人進駐',
-      '荷蘭庫肯霍夫模式：業者免費出精良植株與照護，換取全球買家眼前的最高級櫥窗',
-      '掃碼導購分潤：遊客與景觀買家掃 QR Code 直接向認養苗圃下單，園方僅收平台費',
-      '嚴格美學准入與汰換評鑑：以市場榮譽自動篩選最優質景觀，大幅省下政府維管費',
-      '「入選田尾方舟」成為國家級品質背書，化解與民爭利，實現產官雙贏'
-    ]
-  },
-  {
-    id: 'seed-vault', num: '05', name: '國家種子庫・PVP 育種智財', short: '種子庫與PVP',
-    q: -1, r: 0, elev: 21,
-    topColor: '#10b981', topAlt: '#059669', sideL: '#047857', sideR: '#065f46', accent: '#6ee7b7',
-    landmark: 'lab',
-    flora: ['L', 'R'], phase: 2,
-    tagline: '把台灣 989 種受脅原生植物「園藝化」，以植物品種權 (PVP) 授權農民跳脫草花紅海。',
-    location: '方舟核心科研區：恆溫恆濕種子庫、組培實驗室與不對外開放馴化苗圃',
-    items: [
-      '恆溫恆濕國家種子庫：長期備份台灣中低海拔稀有與瀕危原生植物基因',
-      '高科技組織培養與無菌播種實驗室：攻克蘭科、蕨類與原生木本繁殖瓶頸',
-      '「以利用帶動保育」：將瀕危原生種馴化為耐候、高美學的公共與居家景觀植栽',
-      '《植物品種權》(PVP) 優先授權在地認養苗圃合法量產，權利金反哺科研保種',
-      '建立「方舟數位資料庫」與原生植物身分認證中心，賦予台灣種苗權威溢價',
-      '攜手農業部林試所、特生中心與大專院校，建立活體交換與技術移轉網絡'
-    ]
-  },
-  {
-    id: 'esg-hub', num: '06', name: 'ESG・TNFD 企業媒合平台', short: 'ESG企業媒合',
-    q: 2, r: -1, elev: 17,
-    topColor: '#06b6d4', topAlt: '#0891b2', sideL: '#0e7490', sideR: '#155e75', accent: '#67e8f9',
-    landmark: 'esg',
-    flora: ['R', 'O'], phase: 3,
-    tagline: '緊扣 115 年證交所 ESG 評鑑 E14/E15 新制，讓上市櫃企業把永續資金注入田尾棲地。',
-    location: '對接林保署「自然碳匯與生物多樣性專案媒合平臺」',
-    items: [
-      '直擊企業剛需：對應證交所 115 年新增 E14 生物多樣性與 E15 自然碳匯揭露指標',
-      '企業棲地認養與「方舟溫室」冠名贊助，取得官方認證、零漂綠疑慮的 NPI 淨正面影響證明',
-      '提供企業 TNFD LEAP 氣候實體風險評估與 NbS 抗極端降雨景觀顧問服務（知識變現）',
-      '行政法人稅務優勢（第 4 條）：企業捐贈視同對政府捐贈，全額列支費用高度抵稅',
-      '整合 0.5 公頃以上造林碳匯專案，協助認養企業爭取綠色金融永續貸款與債券加分',
-      '企業資金直接轉化為在地保種農民的「企業版生態服務給付」，擴大民間活水'
-    ]
-  },
-  {
-    id: 'oecm-pes', num: '07', name: 'OECM 保育共生地・生態給付', short: 'OECM生態給付',
-    q: -1, r: 1, elev: 17,
-    topColor: '#84cc16', topAlt: '#65a30d', sideL: '#4d7c0f', sideR: '#3f6212', accent: '#bef264',
-    landmark: 'wetland',
-    flora: ['L', 'O', 'R'], phase: 3,
-    tagline: '認證 OECM 對接聯合國 30x30 目標，讓田尾農民「藏種於民、守護生態有價」。',
-    location: '植物園核心＋周邊合作友善苗圃里山網絡',
-    items: [
-      '申請認證「保育共生地 (OECM)」，將田尾民間保種面積正式計入國家 2030「30x30」保育貢獻',
-      '藏種於民「原生保種服務給付 (PES)」：補助合作苗圃撥地試種受脅植物，分擔前期風險',
-      '縫合里山「友善耕作給付」：不用除草劑、保留生物跳島與移除外來種即可領取生態給付',
-      '建立「生態系服務價值 (ESV)」科學評估，承接周邊開發案生態補償資金形成專款水庫',
-      '無償授權使用林保署「保育共生地標誌」，為田尾花木注入國際級綠色品牌價值',
-      '契合里山倡議，讓商業繁衍與銷售被正式認可為保育貢獻，徹底消弭保護區對立'
-    ]
-  },
-  {
-    id: 'urban-forest', num: '08', name: '3-30-300 都市林・綠蔭示範區', short: '都市林3-30-300',
-    q: 0, r: 1, elev: 19,
-    topColor: '#14b8a6', topAlt: '#0d9488', sideL: '#0f766e', sideR: '#115e59', accent: '#5eead4',
-    landmark: 'forest',
-    flora: ['O', 'F', 'A'], phase: 2,
-    tagline: '爭取納入環境部「國土綠蔭氣候調適計畫」首選示範區，6 分鐘步行享 8°C 林蔭降溫。',
-    location: '植物園連結東側公路花園之馬賽克綠蔭生活圈',
-    items: [
-      '落實國際「3-30-300」準則：每戶見 3 棵樹、社區樹冠覆蓋 30%、300 公尺內達綠地',
-      '打造 6 分鐘步行可達綠蔭生活圈，運用自然為本解方 (NbS) 實測體感降溫 2–8°C',
-      '導入光達熱區盤點與「樹木數位孿生身分證」，終結斷頭修剪與不良樹穴亂象',
-      '成為全台都市林「適地適種」種原樞紐，供應抗旱耐高溫台灣原生樹種（欒樹/楓香/樟樹）',
-      '推動立法「樹木認養者免責條款」與「綠葉獎 (Green Leaf)」，激勵全民與企業護樹',
-      '串聯文化部「百大文化樹木路徑」與「台灣綠點 100」，把零星點狀綠地縫合成生態綠網'
-    ]
-  },
-  {
-    id: 'wood-cycle', num: '09', name: '木質循環・生物炭零廢園區', short: '木質循環生物炭',
-    q: -1, r: -1, elev: 16,
-    topColor: '#a16207', topAlt: '#854d0e', sideL: '#713f12', sideR: '#57300d', accent: '#fcd34d',
-    landmark: 'biochar',
-    flora: ['O', 'R'], phase: 2,
-    tagline: '田尾每日龐大修剪枝條不再進焚化爐！轉化為封碳 200 年的生物炭，落實「森林養森林」。',
-    location: '對接環境部資源循環署《資源循環促進法》實驗沙盒',
-    items: [
-      '建立田尾花鄉枝葉在地破碎與分級回收中心，減輕地方垃圾清運與焚化負擔',
-      '小徑木與修剪枝條炭化製成「生物炭 (Biochar)」，長期封存二氧化碳逾 200 年',
-      '生物炭與有機堆肥回歸在地苗圃土壤改良與保水，實踐「森林養森林」循環農業',
-      '大徑倒木優先轉化為園區木構家具、文創商品與建材，餘料再做再生能源',
-      '申請《資源循環促進法》木質再生「實驗沙盒」，成為全國農業循環經濟標竿示範'
-    ]
-  },
-  {
-    id: 'smart-agri', num: '10', name: '破除 K 型分化・智慧農業升級', short: '智慧農業升級',
-    q: 2, r: 0, elev: 17,
-    topColor: '#8b5cf6', topAlt: '#7c3aed', sideL: '#6d28d9', sideR: '#5b21b6', accent: '#c4b5fd',
-    landmark: 'smartfarm',
-    flora: ['R', 'L'], phase: 3,
-    tagline: '直面田尾產業 K 型化分水嶺：以 AI 環控、設施農業與高值品種，拉升花農整體產值。',
-    location: '田尾 1,002 公頃花卉生產腹地、300+ 業者與 10+ 花卉產銷班',
-    items: [
-      '導入智慧灌溉、環控溫室與 AI 雲端栽培管理，告別紙本與「露天看天吃飯」',
-      '全區示範 IPM（綜合害蟲管理），禁用化學農藥，接軌高單價永續綠植市場',
-      '對抗 K 型分化：協助中小花農從「拚低價紅海草花」轉向「賣情緒價值與創新寡占新品種」',
-      '建立區域共同品牌、共同接單與線上導流分潤制度，打破單點各自為政困境',
-      '建置全區統一智慧導覽電子地圖與數位行銷平台，串聯 B2B 景觀工程與 B2C 消費端',
-      '整合農會、田尾休閒農業協會與公路花園協會六大農業後盾，發揮母雞帶小雞效應'
-    ]
-  },
-  {
-    id: 'highway-garden', num: '11', name: '公路花園・綠蔭商圈與觀光', short: '公路花園觀光',
-    q: 1, r: 1, elev: 18,
-    topColor: '#ec4899', topAlt: '#db2777', sideL: '#be185d', sideR: '#9d174d', accent: '#f9a8d4',
-    landmark: 'garden',
-    flora: ['A', 'R'], phase: 3,
-    tagline: '串聯 296.6 公頃五村休閒農業區與百萬觀光人潮，打造食宿行遊購娛育美綠色生活圈。',
-    location: '打簾、溪畔、田尾、柳鳳、豐田五村休閒農業區（20km+ 綠廊、26 家合法民宿）',
-    items: [
-      '深度串聯公路花園 200+ 花店與 296.6 公頃休區，推出「方舟－田尾」二日深度套裝遊程',
-      '優化超過 20 公里自行車綠廊，結合「花間跑騎定向解謎」與 OPEN GARDEN 同樂會',
-      '整合四大年度萬人品牌慶典：元宵彩繪燈籠、春日萬人健行、植感設計生活節、花鄉迎賓祭',
-      '串聯 26 家合法民宿、怡心園與特色景觀餐飲，拉長遊客停留時間、創造夜間經濟',
-      '借鏡南非 Kirstenbosch 夏季草地音樂會與英國格林威治美學策展，提升國際觀光魅力',
-      '帶動「食、宿、行、遊、購、娛、育、美」全齡在地就業，成就大型農業地方創生典範'
-    ]
-  },
-  {
-    id: 'healing-edu', num: '12', name: '園藝療癒・食農與環境教育', short: '園藝療癒食農',
-    q: 0, r: 2, elev: 16,
-    topColor: '#f43f5e', topAlt: '#e11d48', sideL: '#be123c', sideR: '#9f1239', accent: '#fda4af',
-    landmark: 'sensory',
-    flora: ['A', 'L'], phase: 3,
-    tagline: '從「買花賞花」升級為「學習療癒的綠色教室」，發展高單價園藝治療與食農教育。',
-    location: '無障礙感官花園、綠色教室、田尾公學校宿舍古蹟與農村廚房',
-    items: [
-      '建置無障礙「感官花園」與益康花園，推出高齡綠色照護與上班族園藝療癒處方',
-      '深化校園與農村食農教育：串聯洋香瓜、蓬萊米、拔蔥 DIY、多肉組盆與農村廚房場域',
-      '常態開辦節氣導覽、小小植物學家夏令營與專業攀樹體驗課，打造全國環教旗艦',
-      '保存台灣民族植物學文化遺產，活化「田尾公學校宿舍」歷史古蹟為文化藝文據點',
-      '設立「彰化縣民日」入園優惠與免費導覽，讓在地鄉親共享國家級植物園光榮與福祉',
-      '開設「原生植物栽培與職人認證學院」，將花鄉累積半世紀的綠手指技藝知識變現'
-    ]
-  },
-  {
-    id: 'mobility', num: '13', name: '聯外交通・低碳漫遊路網', short: '聯外交通路網',
-    q: -2, r: 1, elev: 15,
-    topColor: '#38bdf8', topAlt: '#0284c7', sideL: '#0369a1', sideR: '#075985', accent: '#bae6fd',
-    landmark: 'transit',
-    flora: ['O', 'A'], phase: 2,
-    tagline: '打通國道三豐路 650 公尺聯外便道，搭配林蔭電輔車與接駁微巴，人車分流好漫遊。',
-    location: '中正路貫穿、北側光復路、鄰三豐路與國道聯外通道',
-    items: [
-      '協調縣府評估新建「國道高速公路聯外便道（三豐路－中正路段，長 650 公尺）」',
-      '同步檢討明道大學段聯外通道，整合中正路、光復路、三豐路立體分流車潮',
-      '開闢「田尾方舟—公路花園—溪州公園」低碳電動接駁微巴，串聯南彰化觀光軸帶',
-      '建置遮蔭自行車道與電輔車驛站，無縫銜接 20 公里鄉間花田小路漫遊網',
-      '整合園區外圍智慧停車與人車分流步道，解決假日塞車與行人爭道痛點'
-    ]
-  },
-  {
-    id: 'talent-volunteer', num: '14', name: '專業志工・青農返鄉學苑', short: '志工青農人才',
-    q: -2, r: 0, elev: 16,
-    topColor: '#eab308', topAlt: '#ca8a04', sideL: '#a16207', sideR: '#854d0e', accent: '#fef08a',
-    landmark: 'academy',
-    flora: ['A', 'F'], phase: 3,
-    tagline: '導入英國雀兒喜「園藝學徒制」與 VIVA 志工審計，串聯返鄉青農破解農村接班斷層。',
-    location: '園區志工營運中心、青農創生基地與專業培訓教室',
-    items: [
-      '設置專職受薪「志工管理專員」並導入 VIVA 價值審計，最大化志工投入之公益與服務品質',
-      '借鏡英國雀兒喜藥用植物園「學徒制」，由田尾資深花木職人師徒傳承高階育種與修剪技藝',
-      '深耕地方創生：攜手彰化縣城鄉創生協會、永靖共好協會與返鄉青年團隊共創農村新商模',
-      '培育綠領新職業：樹藝師、植物策展人、園藝治療師、多語生態導覽員與 ESG 專案經理',
-      '透過穩定職涯與品牌榮譽，吸引青年返鄉接棒，正面破解花鄉無人接班與勞工斷層危機'
-    ]
-  },
-  {
-    id: 'global-alliance', num: '15', name: '國際結盟・世界級植物園外交', short: '國際結盟外交',
-    q: 1, r: -2, elev: 18,
-    topColor: '#6366f1', topAlt: '#4f46e5', sideL: '#4338ca', sideR: '#3730a3', accent: '#a5b4fc',
-    landmark: 'lighthouse',
-    flora: ['L', 'A', 'F'], phase: 4,
-    tagline: '汲取 2002 國家花卉園區前車之鑑，對標英國邱園與新加坡植物園，讓世界看見田尾！',
-    location: 'BGCI 國際網絡、跨部會指導小組與田尾國際花卉展覽館',
-    items: [
-      '正式加入 BGCI 國際植物園保育聯盟，展開跨國種源交換、標本互訪與氣候研究合作',
-      '吸收全球六大標竿養分：邱園制度種源、庫肯霍夫策展、雀兒喜學徒、密蘇里科研、新加坡品牌、南非高自償',
-      '銘記 2002 國家花卉園區遭監察院糾正教訓：落實量化成本效益、資源整合與高自償率',
-      '串聯農業部、環境部、文化部、國發會成立中央級指導小組 (Steering Group) 共同推動',
-      '籌劃「田尾國際花卉展覽館」與國際園藝展會，爭取 AIPH 級國際能見度與海外買家',
-      '建立「旗艦國家植物園領航、母雞帶小雞」格局，讓台灣原生植物與田尾綠實力躍上國際舞台'
-    ]
-  }
-];
-
-const SYNERGIES = [
-  { id: 'S01', from: 'admin-corp', to: 'golden-triangle', title: '行政法人免稅盾牌與盈餘留用，撐起財務黃金三角', tag: '制度→財務', detail: '依自治條例第31條視同政府機關免徵房地稅與印花稅，且第4條開放專屬帳戶與跨年度留用，根除財務黑洞。' },
-  { id: 'S02', from: 'admin-corp', to: 'ark-core', title: '排除政府採購法僵化，高效率打造國家級活體蒐藏', tag: '制度→核心', detail: '自治條例第30條鬆綁活體植物採購與跨國交換，並以市場薪資延攬頂尖策展人與植物分類學家。' },
-  { id: 'S03', from: 'admin-corp', to: 'showroom-ppp', title: '專業董事會納在地協會過半，確保前店後廠互信共治', tag: '制度→產業', detail: '農會、休閒農業協會、公路花園協會代表進入董事會，將「分區認養」合約法制化，杜絕與民爭利。' },
-  { id: 'S04', from: 'ark-core', to: 'seed-vault', title: '活體蒐藏庫與國家種子庫雙重備份 989 種受脅植物', tag: '核心↔科研', detail: '方舟核心展示與不對外開放之組培馴化苗圃互為備援，每株皆配發數位基因身分證。' },
-  { id: 'S05', from: 'seed-vault', to: 'showroom-ppp', title: 'PVP 植物品種權優先授權認養苗圃，落實以利用帶動保育', tag: '科研→產業', detail: '前店研發瀕危原生種園藝化繁殖技術，合法技轉後廠量產，讓花農賺取專利紅海突破財，權利金反哺科研。' },
-  { id: 'S06', from: 'showroom-ppp', to: 'golden-triangle', title: '頂級 Showroom 免費維運＋掃碼導購平台抽成，雙向創收節流', tag: '產業→財務', detail: '業者自發將認養專區照顧到最美（省下大筆公帑維管費），遊客掃 QR Code 下單，園方抽成挹注自籌財源。' },
-  { id: 'S07', from: 'esg-hub', to: 'golden-triangle', title: '企業 ESG 冠名溫室與棲地認養，注入不受政治干擾的活水', tag: 'ESG→財務', detail: '對應 115 年證交所 E14/E15 指標與捐贈抵稅紅利，建立龐大的上市櫃企業資金蓄水池。' },
-  { id: 'S08', from: 'oecm-pes', to: 'esg-hub', title: 'OECM 認證化身防漂綠憑證，成為吸納企業 TNFD 資金磁鐵', tag: 'OECM→ESG', detail: '透過林保署媒合平台，讓企業出資認養 OECM 場域取得官方支持證明與 NPI 淨正面影響績效。' },
-  { id: 'S09', from: 'esg-hub', to: 'oecm-pes', title: '企業代付生態服務給付 (PES)，直接回饋友善耕作與保種花農', tag: 'ESG→農民', detail: '將生態給付財源從單一政府補貼擴展至企業綠色投資，農民不用除草劑、藏種於民即可獲得穩定報酬。' },
-  { id: 'S10', from: 'ark-core', to: 'oecm-pes', title: '核心園區延伸至私有苗圃，共組對接聯合國 30x30 里山綠網', tag: '核心→OECM', detail: '把田尾民間保種與友善苗圃面積正式計入國家 2030 生物多樣性保育成就，大幅拉升戰略高度。' },
-  { id: 'S11', from: 'ark-core', to: 'urban-forest', title: '植物園領銜成為環境部「國土綠蔭 3-30-300」首選示範區', tag: '核心→都市林', detail: '從植物園向東開出多條濃密遮蔭廊道，打造 6 分鐘步行可達、體感降溫 2–8°C 的綠蔭生活圈。' },
-  { id: 'S12', from: 'seed-vault', to: 'urban-forest', title: '適地適種原生樹種供應鏈，支援全台城鎮抗高溫綠化升級', tag: '科研→都市林', detail: '篩選台灣欒樹、楓香、樟樹等耐高溫抗旱優良原生樹種與養護 SOP，讓田尾成為全國都市林技術顧問。' },
-  { id: 'S13', from: 'urban-forest', to: 'wood-cycle', title: '都市林與花鄉修剪枝條轉化生物炭，落實「森林養森林」', tag: '都市林→循環', detail: '龐大修剪枝條在地破碎炭化，長期封存 CO₂ 逾 200 年並回歸土壤改良，減輕焚化爐壓力。' },
-  { id: 'S14', from: 'wood-cycle', to: 'oecm-pes', title: '生物炭土壤改良＋生態補償水庫，加值友善農田碳匯效益', tag: '循環→生態', detail: '透過 ESV 生態系服務價值計量，將開發案補償資金專款回饋投入木質循環與土壤復育的在地業者。' },
-  { id: 'S15', from: 'showroom-ppp', to: 'smart-agri', title: 'Showroom 訂單與品牌門檻，驅動 300+ 苗圃邁向智慧設施農業', tag: '前店→智農', detail: '為了入選國家植物園認養展區與承接企業景觀訂單，加速田尾從露天看天吃飯升級為 AI 環控與 IPM 無農藥栽培。' },
-  { id: 'S16', from: 'smart-agri', to: 'highway-garden', title: '共同接單與智慧導覽電子地圖，縫合 296.6 公頃休閒農業區', tag: '智農→商圈', detail: '打破單點農場各自為政，讓遊客一機暢遊植物園、200+ 花店與 26 家合法民宿，拉長停留消費。' },
-  { id: 'S17', from: 'urban-forest', to: 'highway-garden', title: '林蔭自行車綠廊串聯植物園與公路花園，帶動八大產業就業', tag: '綠蔭→觀光', detail: '沿途串起 20 公里自行車道與四大萬人節慶，全面活絡食、宿、行、遊、購、娛、育、美經濟圈。' },
-  { id: 'S18', from: 'highway-garden', to: 'healing-edu', title: '觀光人潮導入感官花園與農村廚房，升級高單價療癒體驗經濟', tag: '觀光→療癒', detail: '結合多肉、洋香瓜、蓬萊米食農 DIY 與無障礙園藝治療，讓田尾從「免費逛花街」躍升為「付費學美學」。' },
-  { id: 'S19', from: 'ark-core', to: 'healing-edu', title: '活體博物館轉化全國環教基地與職人認證學院，實現知識變現', tag: '核心→教育', detail: '結合民族植物學、小小植物學家營隊與彰化縣民日，兼顧社會公益與專業課程自籌收入。' },
-  { id: 'S20', from: 'mobility', to: 'ark-core', title: '國道三豐路 650m 聯外便道＋低碳微巴，暢通國際級園區動線', tag: '交通→核心', detail: '打通國道下閘道至中正/光復/三豐路核心動脈，並以電動接駁車串聯公路花園與溪州公園。' },
-  { id: 'S21', from: 'mobility', to: 'urban-forest', title: '林蔭步行道與電輔車驛站，實踐 6 分鐘低碳綠色移動生活圈', tag: '交通→綠蔭', detail: '人車分流搭配道路補植遮蔭樹冠，讓酷暑也能舒適騎行穿梭於植物園與田園花海。' },
-  { id: 'S22', from: 'talent-volunteer', to: 'ark-core', title: '受薪志工專員＋VIVA 審計，建構高水準導覽與科研支援戰力', tag: '人才→核心', detail: '專業培訓第一線解說與蒐藏維護志工，降低人事硬成本同時維持國際級服務體驗。' },
-  { id: 'S23', from: 'talent-volunteer', to: 'smart-agri', title: '雀兒喜學徒制結合返鄉青農，化解花鄉世代接班斷層', tag: '人才→智農', detail: '老職人技藝傳承＋青年數位行銷與 AI 栽培管理，讓園藝成為高尊榮、高收入的綠領新興職涯。' },
-  { id: 'S24', from: 'global-alliance', to: 'ark-core', title: '加入 BGCI 國際聯盟與跨部會指導小組，借鏡全球六大標竿', tag: '國際→核心', detail: '汲取 2002 花博教訓，對標邱園、庫肯霍夫與新加坡植物園，搭配國際花卉展覽館把田尾推向世界。' }
-];
-
-const LIVE_LOGS = [
-  { time: '剛剛', badge: '保種技轉', color: 'emerald', text: '05 國家種子庫完成「風箱樹、欖李」組織培養馴化，優先透過 PVP 授權 04 分區認養苗圃合法量產。' },
-  { time: '2 分鐘前', badge: 'ESG 媒合', color: 'cyan', text: '上市科技企業透過 06 ESG 平台認養 07 OECM 保育共生地 3 公頃，取得 115 年 E14/E15 防漂綠證明。' },
-  { time: '5 分鐘前', badge: '綠蔭降溫', color: 'teal', text: '08 都市林 3-30-300 廊道實測數據：植物園往公路花園步行綠廊體感溫度較柏油路降溫 6.4°C！' },
-  { time: '9 分鐘前', badge: '導購分潤', color: 'amber', text: '台北景觀設計買家於 04 蕨類認養 Showroom 掃描 QR Code 下單 400 株台灣原生蕨，訂單直達田尾花農。' },
-  { time: '14 分鐘前', badge: '循環零廢', color: 'orange', text: '09 木質循環工坊完成本週 12 噸修剪枝條炭化，產出高孔隙生物炭回饋在地友善苗圃改良土壤。' },
-  { time: '21 分鐘前', badge: '國際交流', color: 'indigo', text: '15 國際結盟團隊與英國邱園 (Kew) 及 BGCI 專家進行線上種源交換會議，確認田尾方舟平地保育定位。' },
-  { time: '28 分鐘前', badge: '療癒食農', color: 'rose', text: '12 感官花園今日接待 3 梯次國小食農教育與長輩園藝療癒團體，滿意度達 98%。' }
-];
-
-// ============================================================================
-// 2. QUIZ DATA ("你是田尾方舟的哪一種人？")
-// ============================================================================
-const QUIZ_QUESTIONS = [
-  {
-    q: '走進未來的田尾，你第一眼最想停下來看什麼？',
-    opts: [
-      { text: '宏偉的玻璃溫室穹頂與台灣罕見原生植物（如風箱樹、欖李）', p: 'researcher' },
-      { text: '像荷蘭庫肯霍夫一樣美到屏息的花農主題 Showroom', p: 'nursery' },
-      { text: '降溫 8°C 的濃密林蔭自行車道與花鄉特色咖啡民宿', p: 'traveler' },
-      { text: '能直接認養棲地、計算生物多樣性與自然碳匯的 ESG 展板', p: 'esg' }
-    ]
-  },
-  {
-    q: '面對田尾花鄉目前最大的挑戰，你最有感的是？',
-    opts: [
-      { text: '外來草花同質化削價競爭，辛苦種花卻陷入 K 型紅海', p: 'nursery' },
-      { text: '缺工、沒人接班，年輕人不知道回來花鄉可以做什麼高值工作', p: 'youth' },
-      { text: '夏天逛公路花園太曬太熱，停留時間短、缺少深度體驗', p: 'traveler' },
-      { text: '台灣 989 種受脅原生植物棲地消失，且傳統植物園預算僵化', p: 'researcher' }
-    ]
-  },
-  {
-    q: '如果給你一筆預算支持「田尾方舟」，你會優先投在哪一格？',
-    opts: [
-      { text: '成立彰化首座「行政法人」＋財務黃金三角，把體制打穩', p: 'esg' },
-      { text: '建置國家種子庫、PVP 品種權授權與 AI 智慧溫室', p: 'nursery' },
-      { text: '無障礙感官花園、園藝療癒課程與親子食農教育教室', p: 'family' },
-      { text: '青農園藝學徒制、木質生物炭循環與地方創生共好據點', p: 'youth' }
-    ]
-  },
-  {
-    q: '週末下午四點，你在田尾方舟園區最理想的行程是？',
-    opts: [
-      { text: '帶小孩與長輩做多肉組盆 DIY、走進感官花園感受自然療癒', p: 'family' },
-      { text: '騎電輔車穿越 3-30-300 綠蔭廊道，傍晚聽一場草地音樂會', p: 'traveler' },
-      { text: '帶企業夥伴實地訪視 OECM 保育共生地與冠名方舟溫室', p: 'esg' },
-      { text: '跟志工與返鄉夥伴討論下個月「植感設計生活節」策展', p: 'youth' }
-    ]
-  },
-  {
-    q: '你心目中「成功的田尾國家植物園」最重要的是？',
-    opts: [
-      { text: '「以利用帶動保育」，讓農民賺到尊榮與品牌溢價', p: 'nursery' },
-      { text: '成為 BGCI 國際認證的台灣原生植物基因諾亞方舟', p: 'researcher' },
-      { text: '政府省錢、企業得分、生態保種、大眾療癒的多贏永續模型', p: 'esg' },
-      { text: '讓下一代願意留在家鄉、讓全世界旅人專程來田尾住一晚', p: 'family' }
-    ]
-  }
-];
-
-const PERSONAS = {
-  nursery: {
-    title: '花鄉升級・職人園藝家',
-    emoji: '🌱',
-    desc: '你是田尾深厚園藝實力的代表！田尾方舟透過「前店後廠分區認養」、「PVP 品種權授權」與「OECM 生態服務給付」，讓你不再陷入紅海削價，而是把自家苗圃推上國際級 Showroom 舞台。',
-    islands: ['showroom-ppp', 'seed-vault', 'smart-agri', 'oecm-pes'],
-    preset: { role: '在地花農', shirt: '#16a34a', hat: 'straw', item: 'plant' }
-  },
-  esg: {
-    title: '永續資本・ESG 領航者',
-    emoji: '🏢',
-    desc: '你深知制度與資本是永續的關鍵！田尾方舟以「行政法人免稅盾牌」、「財務黃金三角」與「OECM / TNFD 媒合平台」，讓企業每一分 ESG 投入都能精準對應 E14/E15 指標並免於漂綠。',
-    islands: ['esg-hub', 'golden-triangle', 'admin-corp', 'oecm-pes'],
-    preset: { role: 'ESG代表', shirt: '#0284c7', hat: 'none', item: 'tablet' }
-  },
-  researcher: {
-    title: '原生守護・方舟植物學家',
-    emoji: '🔬',
-    desc: '你心繫台灣 989 種受脅原生植物的未來！透過「方舟核心溫室」、「國家種子庫」、「BGCI 國際結盟」與「行政法人採購鬆綁」，讓台灣平地保種研究真正擁有彈性與世界級規格。',
-    islands: ['ark-core', 'seed-vault', 'global-alliance', 'admin-corp'],
-    preset: { role: '植物研究員', shirt: '#0d9488', hat: 'cap', item: 'magnifier' }
-  },
-  traveler: {
-    title: '綠蔭慢旅・花鄉生活家',
-    emoji: '🚲',
-    desc: '你嚮往一座走進自然就不想離開的花城！透過「3-30-300 都市林降溫 8°C」、「公路花園 20 公里綠廊」、「國道聯外便道＋電輔車」，讓田尾成為台灣最迷人的國際綠蔭慢旅目的地。',
-    islands: ['urban-forest', 'highway-garden', 'mobility', 'ark-core'],
-    preset: { role: '綠蔭旅人', shirt: '#ec4899', hat: 'sunhat', item: 'coffee' }
-  },
-  family: {
-    title: '感官共學・療癒生活探索家',
-    emoji: '🌻',
-    desc: '你重視家庭陪伴、食農教育與身心福祉！田尾方舟的「無障礙感官花園」、「園藝療癒處方」、「小小植物學家營隊」與「彰化縣民日」，將讓各世代都在花香樹蔭中獲得療癒。',
-    islands: ['healing-edu', 'highway-garden', 'urban-forest', 'ark-core'],
-    preset: { role: '親子遊客', shirt: '#f43f5e', hat: 'sunhat', item: 'flower' }
-  },
-  youth: {
-    title: '地方創生・返鄉綠領先鋒',
-    emoji: '🔥',
-    desc: '你看見農村的無限可能！透過「英國雀兒喜園藝學徒制」、「VIVA 專業志工」、「木質生物炭循環沙盒」與「AI 智慧農業」，田尾將誕生策展人、樹藝師與綠領創業家的夢想舞台。',
-    islands: ['talent-volunteer', 'wood-cycle', 'smart-agri', 'global-alliance'],
-    preset: { role: '返鄉青農', shirt: '#d97706', hat: 'cap', item: 'plant' }
-  }
-};
-
-// ============================================================================
-// 3. STATE & CAMERA ENGINE
-// ============================================================================
-const canvas = document.getElementById('worldCanvas');
-const ctx = canvas.getContext('2d');
-let W = window.innerWidth, H = window.innerHeight, DPR = Math.min(window.devicePixelRatio || 1, 2);
-
-const HEX_SIZE = 74; // base hex radius
-const ISO_Y = 0.56;  // isometric vertical compression
-
-// Camera state with smooth lerping
-const cam = {
-  x: 0, y: 12, zoom: 1.0,
-  tx: 0, ty: 12, tzoom: 1.0,
-  dragging: false, dragMoved: false,
-  lastX: 0, lastY: 0
-};
-
-// Interactive state
-let state = {
-  selectedId: null,
-  hoveredId: null,
-  highlightedIds: null, // Set of IDs when quiz result or search highlights
-  showLabels: true,
-  showSynergies: true,
-  paused: false,
-  drawerOpen: window.innerWidth >= 1024,
-  drawerTab: 'themes',
-  bottomMode: 'day', // 'day' | 'timeline' | 'flora'
-  timeMinutes: 630, // 10:30 AM
-  timePlaying: false,
-  daySpotlight: false,
-  dayStoryOpen: false,
-  dayRole: 'farmer', // 'farmer' | 'traveler' | 'esg' | 'researcher'
-  lastDayChapterId: null,
-  phaseFilter: 0,
-  floraFilter: new Set(), // empty means ALL
-  activeSynergyId: null,
-  obStep: 0,
-  animTime: 0
-};
-
-// Compute 2D isometric center for each island (flat-top hex axial coordinates)
-function hexToWorld(q, r) {
-  const gap = 1.09; // subtle water channels between floating islands
-  const wx = HEX_SIZE * gap * (Math.sqrt(3) * (q + r / 2));
-  const wy = HEX_SIZE * gap * (1.5 * r) * ISO_Y;
-  return { x: wx, y: wy };
-}
-
-const islandMap = {};
-ISLANDS.forEach((isl, idx) => {
-  const pos = hexToWorld(isl.q, isl.r);
-  isl.wx = pos.x;
-  isl.wy = pos.y;
-  isl.bobOffset = idx * 0.73;
-  islandMap[isl.id] = isl;
-});
-
-// Sort islands back-to-front by wy for proper 3D painter's algorithm
-const sortedIslands = [...ISLANDS].sort((a, b) => a.wy - b.wy);
-
-// ============================================================================
-// 4. WALKING CHARACTERS (Including Easter Egg "田尾大叔" & User Custom Avatar)
-// ============================================================================
-const walkers = [];
-const ROLE_COLORS = ['#0f766e', '#e11d48', '#2563eb', '#d97706', '#7c3aed', '#059669', '#ea580c', '#0284c7'];
-
-function initWalkers() {
-  walkers.length = 0;
-  // Special Easter Egg: 田尾大叔領航員
-  walkers.push({
-    id: 'uncle', name: '田尾大叔', isSpecial: true,
-    fromIdx: 0, toIdx: 3, t: 0.25, speed: 0.14,
-    shirt: '#0f766e', hair: '#27272a', hat: 'straw', item: 'plant',
-    quotes: ['以利用帶動保育！', '來逛前店後廠 Showroom！', '3-30-300 降溫 8°C！', '行政法人解開僵化鎖鏈！', '藏種於民・OECM 30x30！'],
-    quoteIdx: 0, quoteTimer: 0
-  });
-  // 48 lively villagers / farmers / researchers / visitors
-  for (let i = 0; i < 48; i++) {
-    const a = i % ISLANDS.length;
-    const b = (i * 5 + 3) % ISLANDS.length;
-    walkers.push({
-      id: 'npc_' + i, name: '', isSpecial: false,
-      fromIdx: a, toIdx: b === a ? (a + 1) % ISLANDS.length : b,
-      t: Math.random(), speed: 0.08 + Math.random() * 0.09,
-      ox: (Math.random() - 0.5) * 34, oy: (Math.random() - 0.5) * 18,
-      shirt: ROLE_COLORS[i % ROLE_COLORS.length],
-      hair: i % 4 === 0 ? '#92400e' : '#18181b',
-      hat: i % 5 === 0 ? 'straw' : (i % 7 === 0 ? 'cap' : 'none'),
-      item: i % 6 === 0 ? 'plant' : 'none'
-    });
-  }
-}
-initWalkers();
-
-let customCharConfig = {
-  name: '田尾探險家',
-  role: '在地花農',
-  shirt: '#16a34a',
-  hair: '#1f2937',
-  hat: 'straw',
-  item: 'plant'
-};
-
-// ============================================================================
-// 5. COLOR & DAY/NIGHT SKY UTILITIES
-// ============================================================================
-function lerp(a, b, t) { return a + (b - a) * t; }
-function hexToRgb(h) {
-  const n = parseInt(h.slice(1), 16);
-  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-}
-function lerpColor(c1, c2, t) {
-  const a = hexToRgb(c1), b = hexToRgb(c2);
-  const r = Math.round(lerp(a[0], b[0], t));
-  const g = Math.round(lerp(a[1], b[1], t));
-  const bl = Math.round(lerp(a[2], b[2], t));
-  return `rgb(${r},${g},${bl})`;
-}
-
-function getLighting(mins) {
-  const h = mins / 60;
-  // Keyframes: 0:night, 5.5:dawn, 9:morning, 13:day, 17.5:sunset, 20:dusk, 24:night
-  let skyTop, skyBot, waterTop, waterBot, nightFactor, warmTint, periodName, sceneText;
-  if (h < 5) {
-    skyTop = '#091526'; skyBot = '#122640'; waterTop = '#0c1f38'; waterBot = '#081529';
-    nightFactor = 0.92; warmTint = 0; periodName = '深夜'; sceneText = '種子庫恆溫監測中';
-  } else if (h < 7.5) {
-    const t = (h - 5) / 2.5;
-    skyTop = lerpColor('#091526', '#60a5fa', t); skyBot = lerpColor('#122640', '#fde68a', t);
-    waterTop = lerpColor('#0c1f38', '#38bdf8', t); waterBot = lerpColor('#081529', '#0284c7', t);
-    nightFactor = lerp(0.92, 0.1, t); warmTint = Math.sin(t * Math.PI) * 0.35;
-    periodName = '清晨'; sceneText = '苗圃晨間智慧澆灌';
-  } else if (h < 16) {
-    const t = Math.min(1, (h - 7.5) / 2.5);
-    skyTop = lerpColor('#60a5fa', '#7dd3fc', t); skyBot = lerpColor('#fde68a', '#e0f2fe', t);
-    waterTop = '#5ec8e8'; waterBot = '#1b8db8';
-    nightFactor = 0; warmTint = 0;
-    periodName = h < 11.5 ? '上午' : (h < 14 ? '正午' : '午後');
-    sceneText = h < 11.5 ? '前店策展與科研保種' : (h < 14 ? '3-30-300 林蔭降溫 8°C' : '食農教育與園藝療癒');
-  } else if (h < 19.2) {
-    const t = (h - 16) / 3.2;
-    skyTop = lerpColor('#7dd3fc', '#312e81', t); skyBot = lerpColor('#e0f2fe', '#fb923c', t);
-    waterTop = lerpColor('#5ec8e8', '#7c3f58', t); waterBot = lerpColor('#1b8db8', '#1e293b', t);
-    nightFactor = lerp(0, 0.55, t); warmTint = Math.sin(t * Math.PI) * 0.45;
-    periodName = '黃昏'; sceneText = '公路花園夕陽單車綠廊';
-  } else if (h < 21.5) {
-    const t = (h - 19.2) / 2.3;
-    skyTop = lerpColor('#312e81', '#091526', t); skyBot = lerpColor('#fb923c', '#122640', t);
-    waterTop = lerpColor('#7c3f58', '#0c1f38', t); waterBot = lerpColor('#1e293b', '#081529', t);
-    nightFactor = lerp(0.55, 0.92, t); warmTint = lerp(0.2, 0, t);
-    periodName = '夜晚'; sceneText = '方舟溫室光雕與草地音樂會';
-  } else {
-    skyTop = '#091526'; skyBot = '#122640'; waterTop = '#0c1f38'; waterBot = '#081529';
-    nightFactor = 0.92; warmTint = 0; periodName = '深夜'; sceneText = '環控溫室與夜間生態哨兵';
-  }
-  return { skyTop, skyBot, waterTop, waterBot, nightFactor, warmTint, periodName, sceneText };
-}
-
-// ============================================================================
-// 6. FILTERING LOGIC (Timeline / FLORA / Quiz Highlight)
-// ============================================================================
-function isIslandHighlighted(isl) {
-  if (state.bottomMode === 'day' && state.daySpotlight) {
-    const ch = getCurrentDayChapter(state.timeMinutes);
-    return ch ? ch.zones.includes(isl.id) : true;
-  }
-  if (state.bottomMode === 'timeline' && state.phaseFilter > 0) {
-    return isl.phase <= state.phaseFilter;
-  }
-  if (state.bottomMode === 'flora' && state.floraFilter.size > 0) {
-    for (const f of state.floraFilter) {
-      if (isl.flora.includes(f)) return true;
-    }
-    return false;
-  }
-  if (state.highlightedIds && state.highlightedIds.size > 0) {
-    return state.highlightedIds.has(isl.id);
-  }
-  return true;
-}
-
-// ============================================================================
-// 7. 3D ISOMETRIC HEX & LANDMARK RENDERER
-// ============================================================================
-function hexCorners(cx, cy, r) {
-  const pts = [];
-  for (let i = 0; i < 6; i++) {
-    const angle = (Math.PI / 180) * (60 * i - 30);
-    pts.push({
-      x: cx + r * Math.cos(angle),
-      y: cy + r * Math.sin(angle) * ISO_Y
-    });
-  }
-  return pts;
-}
-
-function drawIsoBox(cx, cy, w, d, h, topC, leftC, rightC) {
-  const hw = w * 0.5, hd = d * 0.5 * ISO_Y;
-  // Top face
-  ctx.beginPath();
-  ctx.moveTo(cx, cy - h - hd);
-  ctx.lineTo(cx + hw, cy - h);
-  ctx.lineTo(cx, cy - h + hd);
-  ctx.lineTo(cx - hw, cy - h);
-  ctx.closePath();
-  ctx.fillStyle = topC; ctx.fill();
-  // Left face
-  ctx.beginPath();
-  ctx.moveTo(cx - hw, cy - h);
-  ctx.lineTo(cx, cy - h + hd);
-  ctx.lineTo(cx, cy + hd);
-  ctx.lineTo(cx - hw, cy);
-  ctx.closePath();
-  ctx.fillStyle = leftC; ctx.fill();
-  // Right face
-  ctx.beginPath();
-  ctx.moveTo(cx + hw, cy - h);
-  ctx.lineTo(cx, cy - h + hd);
-  ctx.lineTo(cx, cy + hd);
-  ctx.lineTo(cx + hw, cy);
-  ctx.closePath();
-  ctx.fillStyle = rightC; ctx.fill();
-}
-
-function drawTree(x, y, scale, c1, c2) {
-  ctx.fillStyle = '#78350f';
-  ctx.fillRect(x - 1.5 * scale, y - 5 * scale, 3 * scale, 6 * scale);
-  ctx.beginPath();
-  ctx.arc(x, y - 9 * scale, 6.5 * scale, 0, Math.PI * 2);
-  ctx.fillStyle = c1; ctx.fill();
-  ctx.beginPath();
-  ctx.arc(x - 2 * scale, y - 11 * scale, 4 * scale, 0, Math.PI * 2);
-  ctx.fillStyle = c2; ctx.fill();
-}
-
-function drawLandmark(isl, cx, cy, light) {
-  const glow = light.nightFactor > 0.35;
-  const winGlow = glow ? '#fef08a' : '#e0f2fe';
-  const t = state.animTime;
-
-  switch (isl.landmark) {
-    case 'glasshouse': {
-      // Iconic Kew-inspired Crystal Botanical Dome + Native 風箱樹/欖李 canopy
-      // Base stone terrace
-      drawIsoBox(cx, cy + 2, 54, 42, 6, '#e2e8f0', '#cbd5e1', '#94a3b8');
-      // Main crystal dome
-      ctx.save();
-      const grad = ctx.createRadialGradient(cx - 7, cy - 26, 3, cx, cy - 14, 28);
-      if (glow) {
-        grad.addColorStop(0, '#fef9c3');
-        grad.addColorStop(0.5, 'rgba(52,211,153,0.85)');
-        grad.addColorStop(1, 'rgba(13,148,136,0.92)');
-      } else {
-        grad.addColorStop(0, '#ffffff');
-        grad.addColorStop(0.45, 'rgba(186,230,253,0.88)');
-        grad.addColorStop(1, 'rgba(16,185,129,0.78)');
-      }
-      ctx.beginPath();
-      ctx.ellipse(cx, cy - 5, 24, 11, 0, 0, Math.PI);
-      ctx.arc(cx, cy - 5, 24, Math.PI, 0, false);
-      ctx.closePath();
-      ctx.fillStyle = grad;
-      ctx.fill();
-      ctx.strokeStyle = glow ? '#a7f3d0' : '#ffffff';
-      ctx.lineWidth = 1.4;
-      ctx.stroke();
-      // Glass dome ribs
-      for (const rx of [-12, 0, 12]) {
-        ctx.beginPath();
-        ctx.moveTo(cx, cy - 29);
-        ctx.quadraticCurveTo(cx + rx * 1.15, cy - 17, cx + rx, cy - 2);
-        ctx.strokeStyle = 'rgba(255,255,255,0.65)';
-        ctx.lineWidth = 1;
-        ctx.stroke();
-      }
-      // Crown spire
-      ctx.beginPath();
-      ctx.moveTo(cx, cy - 29); ctx.lineTo(cx, cy - 37);
-      ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2; ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(cx, cy - 38, 2.6, 0, Math.PI * 2);
-      ctx.fillStyle = '#fde047'; ctx.fill();
-      ctx.restore();
-      // Native trees around dome
-      drawTree(cx - 28, cy + 4, 1.0, '#15803d', '#4ade80');
-      drawTree(cx + 28, cy + 2, 1.05, '#047857', '#34d399');
-      drawTree(cx - 18, cy + 16, 0.85, '#166534', '#86efac');
-      drawTree(cx + 20, cy + 15, 0.85, '#15803d', '#4ade80');
-      break;
-    }
-    case 'civic': {
-      drawIsoBox(cx, cy + 4, 42, 34, 18, '#eff6ff', '#bfdbfe', '#93c5fd');
-      drawIsoBox(cx, cy - 12, 26, 20, 12, '#dbeafe', '#60a5fa', '#3b82f6');
-      // Columns & illuminated windows
-      for (let i = -1; i <= 1; i++) {
-        ctx.fillStyle = winGlow;
-        ctx.fillRect(cx + i * 7 - 2, cy - 8, 4, 6);
-      }
-      // Golden beacon on roof
-      ctx.beginPath();
-      ctx.arc(cx, cy - 28, 4, 0, Math.PI * 2);
-      ctx.fillStyle = '#fbbf24'; ctx.fill();
-      drawTree(cx - 26, cy + 10, 0.8, '#15803d', '#4ade80');
-      break;
-    }
-    case 'pyramid': {
-      // Golden Triangle Financial Monument
-      const h = 34;
-      ctx.beginPath();
-      ctx.moveTo(cx, cy - h); ctx.lineTo(cx - 22, cy + 6); ctx.lineTo(cx, cy + 14); ctx.closePath();
-      ctx.fillStyle = '#fcd34d'; ctx.fill();
-      ctx.beginPath();
-      ctx.moveTo(cx, cy - h); ctx.lineTo(cx + 22, cy + 6); ctx.lineTo(cx, cy + 14); ctx.closePath();
-      ctx.fillStyle = '#d97706'; ctx.fill();
-      // Floating ring
-      ctx.beginPath();
-      ctx.ellipse(cx, cy - 22 + Math.sin(t * 3) * 2, 12, 5, 0, 0, Math.PI * 2);
-      ctx.strokeStyle = glow ? '#fef08a' : '#ffffff'; ctx.lineWidth = 1.6; ctx.stroke();
-      drawIsoBox(cx - 22, cy + 12, 12, 10, 8, '#fef3c7', '#f59e0b', '#b45309');
-      drawIsoBox(cx + 22, cy + 10, 12, 10, 8, '#fef3c7', '#f59e0b', '#b45309');
-      break;
-    }
-    case 'showroom': {
-      // Twin Greenhouse Showroom + Colorful Nursery Beds
-      drawIsoBox(cx - 12, cy - 2, 26, 20, 14, '#fff7ed', '#fed7aa', '#fb923c');
-      drawIsoBox(cx + 14, cy + 6, 24, 18, 12, '#fef2f2', '#fecaca', '#f97316');
-      // Colorful nursery strips
-      const cols = ['#ec4899', '#facc15', '#22c55e', '#a855f7'];
-      cols.forEach((c, idx) => {
-        drawIsoBox(cx - 20 + idx * 12, cy + 17, 8, 8, 3, c, c, '#14532d');
-      });
-      if (glow) {
-        ctx.fillStyle = '#fef08a';
-        ctx.fillRect(cx - 16, cy - 9, 8, 5);
-        ctx.fillRect(cx + 10, cy - 1, 8, 5);
-      }
-      break;
-    }
-    case 'lab': {
-      // Seed Vault Cylinder + Bio Lab
-      drawIsoBox(cx - 10, cy + 4, 28, 22, 15, '#ecfdf5', '#a7f3d0', '#10b981');
-      // Silver cryo vault dome
-      ctx.beginPath();
-      ctx.arc(cx + 12, cy - 2, 13, Math.PI, 0);
-      ctx.lineTo(cx + 25, cy + 8);
-      ctx.ellipse(cx + 12, cy + 8, 13, 6, 0, 0, Math.PI);
-      ctx.closePath();
-      ctx.fillStyle = glow ? '#6ee7b7' : '#d1fae5'; ctx.fill();
-      ctx.strokeStyle = '#047857'; ctx.lineWidth = 1; ctx.stroke();
-      // Glowing leaf pulse
-      ctx.beginPath();
-      ctx.arc(cx + 12, cy - 16, 3.5 + Math.sin(t * 4) * 0.8, 0, Math.PI * 2);
-      ctx.fillStyle = '#34d399'; ctx.fill();
-      break;
-    }
-    case 'esg': {
-      // Eco Corporate Tower + Solar Canopy
-      drawIsoBox(cx - 8, cy + 4, 22, 20, 30, '#ecfeff', '#67e8f9', '#0891b2');
-      drawIsoBox(cx + 16, cy + 8, 20, 16, 16, '#cffafe', '#22d3ee', '#0e7490');
-      // Windows
-      for (let r = 0; r < 3; r++) {
-        ctx.fillStyle = winGlow;
-        ctx.fillRect(cx - 14, cy - 20 + r * 7, 4, 4);
-        ctx.fillRect(cx - 6, cy - 20 + r * 7, 4, 4);
-      }
-      drawTree(cx + 16, cy - 7, 0.75, '#059669', '#6ee7b7'); // rooftop forest!
-      break;
-    }
-    case 'wetland': {
-      // OECM Terraced Wetland Pond + Wildflowers
-      ctx.beginPath();
-      ctx.ellipse(cx, cy + 4, 28, 14, 0, 0, Math.PI * 2);
-      ctx.fillStyle = '#38bdf8'; ctx.fill();
-      ctx.beginPath();
-      ctx.ellipse(cx - 3, cy + 3, 21, 10, 0, 0, Math.PI * 2);
-      ctx.fillStyle = '#7dd3fc'; ctx.fill();
-      // Lily pads & stepping island
-      ctx.beginPath();
-      ctx.ellipse(cx + 4, cy + 4, 9, 4.5, 0, 0, Math.PI * 2);
-      ctx.fillStyle = '#4ade80'; ctx.fill();
-      drawTree(cx - 22, cy - 4, 0.9, '#4d7c0f', '#a3e635');
-      drawTree(cx + 22, cy - 6, 0.95, '#3f6212', '#bef264');
-      // Wildflower dots
-      [[-12, 14, '#f43f5e'], [14, 15, '#facc15'], [2, 17, '#f97316']].forEach(([dx, dy, c]) => {
-        ctx.beginPath(); ctx.arc(cx + dx, cy + dy, 2.5, 0, Math.PI * 2); ctx.fillStyle = c; ctx.fill();
-      });
-      break;
-    }
-    case 'forest': {
-      // 3-30-300 Dense Canopy Park + Shade Pavilion
-      drawIsoBox(cx, cy + 6, 20, 16, 10, '#fef3c7', '#d97706', '#92400e');
-      const trees = [[-22,-4,1.15],[-8,-12,1.25],[14,-10,1.2],[24,2,1.1],[-18,12,1.0],[16,14,1.05],[0,16,0.95]];
-      trees.forEach(([dx, dy, sc]) => drawTree(cx + dx, cy + dy, sc, '#0f766e', '#2dd4bf'));
-      break;
-    }
-    case 'biochar': {
-      // Biochar Kiln Dome + Timber Stack
-      drawIsoBox(cx - 16, cy + 8, 18, 14, 10, '#fde68a', '#d97706', '#92400e');
-      // Kiln dome
-      ctx.beginPath();
-      ctx.arc(cx + 12, cy + 4, 15, Math.PI, 0);
-      ctx.closePath();
-      ctx.fillStyle = '#44403c'; ctx.fill();
-      ctx.strokeStyle = '#fb923c'; ctx.lineWidth = 1.2; ctx.stroke();
-      // Rising eco-steam puff
-      const py = (t * 14) % 16;
-      ctx.beginPath();
-      ctx.arc(cx + 12, cy - 12 - py, 3.5 + py * 0.12, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(255,255,255,${Math.max(0, 0.65 - py / 22)})`; ctx.fill();
-      break;
-    }
-    case 'smartfarm': {
-      // Precision Arch Greenhouses + AI Sensor Tower
-      for (const oy of [-8, 6]) {
-        ctx.beginPath();
-        ctx.roundRect(cx - 26, cy + oy - 6, 32, 11, 5);
-        ctx.fillStyle = glow ? 'rgba(196,181,253,0.9)' : 'rgba(245,243,255,0.92)';
-        ctx.fill();
-        ctx.strokeStyle = '#7c3aed'; ctx.lineWidth = 1.2; ctx.stroke();
-      }
-      // AI Mast
-      drawIsoBox(cx + 18, cy + 8, 12, 10, 24, '#ddd6fe', '#8b5cf6', '#5b21b6');
-      ctx.beginPath();
-      ctx.arc(cx + 18, cy - 19, 3 + Math.sin(t * 5) * 1, 0, Math.PI * 2);
-      ctx.fillStyle = '#38bdf8'; ctx.fill();
-      break;
-    }
-    case 'garden': {
-      // Tianwei Highway Garden Floral Arch + Rainbow Flower Strips
-      const strips = ['#f43f5e', '#fb923c', '#facc15', '#ec4899'];
-      strips.forEach((c, i) => {
-        drawIsoBox(cx - 18 + i * 12, cy + 12, 9, 14, 3, c, c, '#831843');
-      });
-      // Iconic Arch Gate
-      ctx.beginPath();
-      ctx.arc(cx, cy - 2, 18, Math.PI, 0);
-      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4.5; ctx.stroke();
-      ctx.strokeStyle = '#ec4899'; ctx.lineWidth = 2; ctx.stroke();
-      drawTree(cx - 26, cy + 2, 0.85, '#15803d', '#4ade80');
-      drawTree(cx + 26, cy + 2, 0.85, '#15803d', '#4ade80');
-      break;
-    }
-    case 'sensory': {
-      // Spiral Sensory Garden + Wooden Classroom
-      drawIsoBox(cx - 14, cy, 24, 18, 12, '#fff1f2', '#fda4af', '#e11d48');
-      // Spiral flower bed
-      ctx.beginPath();
-      ctx.ellipse(cx + 14, cy + 8, 16, 9, 0, 0, Math.PI * 2);
-      ctx.fillStyle = '#fecdd3'; ctx.fill();
-      ctx.beginPath();
-      ctx.ellipse(cx + 14, cy + 8, 9, 5, 0, 0, Math.PI * 2);
-      ctx.fillStyle = '#fb7185'; ctx.fill();
-      drawTree(cx + 14, cy + 7, 0.85, '#16a34a', '#86efac');
-      break;
-    }
-    case 'transit': {
-      // Highway Connector Ramp + Eco Shuttle Hub
-      ctx.beginPath();
-      ctx.moveTo(cx - 32, cy + 10);
-      ctx.quadraticCurveTo(cx, cy - 12, cx + 32, cy + 6);
-      ctx.strokeStyle = '#64748b'; ctx.lineWidth = 9; ctx.lineCap = 'round'; ctx.stroke();
-      ctx.strokeStyle = '#f8fafc'; ctx.lineWidth = 1.5; ctx.setLineDash([4, 4]); ctx.stroke(); ctx.setLineDash([]);
-      // Green e-shuttle moving on road
-      const bx = cx - 14 + Math.sin(t * 2) * 14;
-      drawIsoBox(bx, cy + 1, 12, 7, 6, '#34d399', '#10b981', '#047857');
-      drawIsoBox(cx - 12, cy + 15, 18, 12, 8, '#e0f2fe', '#38bdf8', '#0284c7');
-      break;
-    }
-    case 'academy': {
-      // Timber Apprentice Workshop + Community Greenhouse
-      drawIsoBox(cx, cy + 4, 34, 24, 15, '#fef9c3', '#facc15', '#ca8a04');
-      // Pitched roof
-      ctx.beginPath();
-      ctx.moveTo(cx - 19, cy - 11); ctx.lineTo(cx, cy - 25); ctx.lineTo(cx + 19, cy - 11); ctx.closePath();
-      ctx.fillStyle = '#b45309'; ctx.fill();
-      if (glow) { ctx.fillStyle = '#fef08a'; ctx.fillRect(cx - 8, cy - 5, 16, 6); }
-      drawTree(cx + 24, cy + 10, 0.9, '#15803d', '#4ade80');
-      break;
-    }
-    case 'lighthouse': {
-      // BGCI International Lighthouse + Expo Pavilion
-      drawIsoBox(cx - 12, cy + 8, 24, 18, 12, '#eef2ff', '#a5b4fc', '#4f46e5');
-      // Lighthouse tower
-      ctx.beginPath();
-      ctx.moveTo(cx + 10, cy + 8); ctx.lineTo(cx + 14, cy - 28); ctx.lineTo(cx + 22, cy - 28); ctx.lineTo(cx + 26, cy + 8);
-      ctx.closePath();
-      ctx.fillStyle = '#f8fafc'; ctx.fill();
-      ctx.fillStyle = '#4f46e5'; ctx.fillRect(cx + 13, cy - 18, 10, 5);
-      // Rotating lighthouse beam
-      ctx.beginPath();
-      ctx.arc(cx + 18, cy - 31, 4.5, 0, Math.PI * 2);
-      ctx.fillStyle = '#fde047'; ctx.fill();
-      if (glow || true) {
-        const ang = t * 1.4;
-        ctx.save();
-        ctx.translate(cx + 18, cy - 31);
-        ctx.rotate(ang);
-        const beam = ctx.createLinearGradient(0, 0, 44, 0);
-        beam.addColorStop(0, glow ? 'rgba(253,224,71,0.55)' : 'rgba(253,224,71,0.22)');
-        beam.addColorStop(1, 'rgba(253,224,71,0)');
-        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(44, -10); ctx.lineTo(44, 10); ctx.closePath();
-        ctx.fillStyle = beam; ctx.fill();
-        ctx.restore();
-      }
-      break;
-    }
-  }
-}
-
-function drawMiniCharacter(x, y, w, isMe) {
-  const bob = Math.abs(Math.sin(state.animTime * 8 + (w.t || 0) * 10)) * 2;
-  const sc = (w.isSpecial || isMe) ? 1.35 : 0.92;
-  ctx.save();
-  ctx.translate(x, y - bob);
-  // Shadow
-  ctx.beginPath(); ctx.ellipse(0, 2 + bob, 4.5 * sc, 2 * sc, 0, 0, Math.PI * 2);
-  ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.fill();
-  // Body
-  ctx.beginPath(); ctx.roundRect(-3.2 * sc, -9 * sc, 6.4 * sc, 8.5 * sc, 2.5 * sc);
-  ctx.fillStyle = w.shirt; ctx.fill();
-  // Head
-  ctx.beginPath(); ctx.arc(0, -12.5 * sc, 4.2 * sc, 0, Math.PI * 2);
-  ctx.fillStyle = '#fde6d2'; ctx.fill();
-  // Hair
-  ctx.beginPath(); ctx.arc(0, -13.5 * sc, 4.3 * sc, Math.PI, 0);
-  ctx.fillStyle = w.hair || '#18181b'; ctx.fill();
-  // Hat
-  if (w.hat === 'straw') {
-    ctx.beginPath(); ctx.ellipse(0, -15.5 * sc, 7 * sc, 2.2 * sc, 0, 0, Math.PI * 2);
-    ctx.fillStyle = '#facc15'; ctx.fill();
-    ctx.beginPath(); ctx.arc(0, -16 * sc, 3.6 * sc, Math.PI, 0);
-    ctx.fillStyle = '#eab308'; ctx.fill();
-  } else if (w.hat === 'cap') {
-    ctx.beginPath(); ctx.arc(0, -15 * sc, 4.2 * sc, Math.PI, 0);
-    ctx.fillStyle = '#0284c7'; ctx.fill();
-    ctx.fillRect(0, -15.5 * sc, 6 * sc, 1.5 * sc);
-  } else if (w.hat === 'sunhat') {
-    ctx.beginPath(); ctx.ellipse(0, -15.5 * sc, 7.5 * sc, 2.5 * sc, 0, 0, Math.PI * 2);
-    ctx.fillStyle = '#f472b6'; ctx.fill();
-  }
-  // Held item
-  if (w.item === 'plant' || w.item === 'flower') {
-    ctx.beginPath(); ctx.arc(4.8 * sc, -6.5 * sc, 2.4 * sc, 0, Math.PI * 2);
-    ctx.fillStyle = w.item === 'flower' ? '#f43f5e' : '#22c55e'; ctx.fill();
-  } else if (w.item === 'coffee') {
-    ctx.fillStyle = '#ffffff'; ctx.fillRect(3.8 * sc, -7.5 * sc, 2.4 * sc, 3.5 * sc);
-  }
-  // Name tag & speech bubble for special / user avatar
-  if (w.isSpecial || isMe) {
-    const label = isMe ? `★ ${w.name}` : `🌿 ${w.name}`;
-    ctx.font = 'bold 11px sans-serif';
-    const tw = ctx.measureText(label).width;
-    ctx.fillStyle = isMe ? 'rgba(225,29,72,0.92)' : 'rgba(15,118,110,0.92)';
-    ctx.beginPath(); ctx.roundRect(-tw / 2 - 5, -31 * sc, tw + 10, 16, 6); ctx.fill();
-    ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center';
-    ctx.fillText(label, 0, -20 * sc);
-    if (w.isSpecial && w.quoteTimer < 4.2) {
-      const q = w.quotes[w.quoteIdx];
-      ctx.font = '11px sans-serif';
-      const qw = ctx.measureText(q).width;
-      ctx.fillStyle = 'rgba(255,255,255,0.95)';
-      ctx.beginPath(); ctx.roundRect(-qw / 2 - 7, -50 * sc, qw + 14, 18, 8); ctx.fill();
-      ctx.strokeStyle = '#0f766e'; ctx.lineWidth = 1; ctx.stroke();
-      ctx.fillStyle = '#0f172a';
-      ctx.fillText(q, 0, -38 * sc);
-    }
-  }
-  ctx.restore();
-}
-
-// ============================================================================
-// 8. MAIN RENDER LOOP
-// ============================================================================
-let lastTs = 0;
-
-function render(ts) {
-  const dt = Math.min(0.05, (ts - lastTs) / 1000 || 0.016);
-  lastTs = ts;
-
-  if (!state.paused) {
-    state.animTime += dt;
-    if (state.timePlaying) {
-      state.timeMinutes = (state.timeMinutes + dt * 52) % 1440;
-      document.getElementById('timeSlider').value = Math.floor(state.timeMinutes);
-      updateClockUI();
-    }
-    // Update walkers
-    walkers.forEach(w => {
-      w.t += dt * w.speed;
-      if (w.t >= 1) {
-        w.t = 0;
-        w.fromIdx = w.toIdx;
-        // Pick an adjacent or random island
-        const cur = ISLANDS[w.fromIdx];
-        const neighbors = ISLANDS.map((isl, i) => ({ i, d: Math.hypot(isl.wx - cur.wx, isl.wy - cur.wy) }))
-          .filter(n => n.i !== w.fromIdx && n.d < HEX_SIZE * 2.5);
-        w.toIdx = neighbors.length ? neighbors[Math.floor(Math.random() * neighbors.length)].i : (w.fromIdx + 1) % ISLANDS.length;
-      }
-      if (w.isSpecial) {
-        w.quoteTimer += dt;
-        if (w.quoteTimer > 7.5) {
-          w.quoteTimer = 0;
-          w.quoteIdx = (w.quoteIdx + 1) % w.quotes.length;
-        }
-      }
-    });
-  }
-
-  // Smooth camera lerp
-  cam.x = lerp(cam.x, cam.tx, 0.12);
-  cam.y = lerp(cam.y, cam.ty, 0.12);
-  cam.zoom = lerp(cam.zoom, cam.tzoom, 0.12);
-
-  const light = getLighting(state.timeMinutes);
-
-  // 1. Background Ocean / Sky Gradient
-  const bg = ctx.createLinearGradient(0, 0, 0, H);
-  bg.addColorStop(0, light.waterTop);
-  bg.addColorStop(1, light.waterBot);
-  ctx.fillStyle = bg;
-  ctx.fillRect(0, 0, W, H);
-
-  // Subtle ambient water wave lines
-  ctx.save();
-  ctx.strokeStyle = light.nightFactor > 0.5 ? 'rgba(148,163,184,0.09)' : 'rgba(255,255,255,0.16)';
-  ctx.lineWidth = 1.2;
-  const waveShift = (state.animTime * 14) % 90;
-  for (let y = 40; y < H; y += 54) {
-    ctx.beginPath();
-    for (let x = -90 + waveShift; x < W + 90; x += 90) {
-      ctx.moveTo(x, y);
-      ctx.quadraticCurveTo(x + 22, y - 4, x + 44, y);
-    }
-    ctx.stroke();
-  }
-  // Stars / fireflies at night
-  if (light.nightFactor > 0.45) {
-    ctx.fillStyle = `rgba(254, 249, 195, ${(light.nightFactor - 0.4) * 0.9})`;
-    for (let i = 0; i < 36; i++) {
-      const sx = ((i * 197) % W);
-      const sy = ((i * 89) % (H * 0.65));
-      const sr = 1 + Math.sin(state.animTime * 2 + i) * 0.7;
-      ctx.beginPath(); ctx.arc(sx, sy, Math.max(0.4, sr), 0, Math.PI * 2); ctx.fill();
-    }
-  }
-  ctx.restore();
-
-  // Compute viewport center offset (shift left slightly on desktop when right drawer is open)
-  const drawerOffset = (state.drawerOpen && W >= 1024) ? -175 : 0;
-  const centerX = W / 2 + drawerOffset;
-  const centerY = H / 2 - 10;
-
-  ctx.save();
-  ctx.translate(centerX, centerY);
-  ctx.scale(cam.zoom, cam.zoom);
-  ctx.translate(-cam.x, -cam.y);
-
-  // 2. Draw Hex Islands back-to-front
-  sortedIslands.forEach(isl => {
-    const active = isIslandHighlighted(isl);
-    const isSel = state.selectedId === isl.id;
-    const isHov = state.hoveredId === isl.id;
-    const bob = Math.sin(state.animTime * 1.45 + isl.bobOffset) * 2.4;
-    const lift = (isSel ? 12 : (isHov ? 7 : 0)) + bob;
-    const elev = isl.elev;
-    const cx = isl.wx, cy = isl.wy;
-
-    ctx.save();
-    if (!active && !isSel) ctx.globalAlpha = 0.28;
-
-    // Water shadow ripple beneath island
-    const waterPts = hexCorners(cx, cy + 16, HEX_SIZE * 1.03);
-    ctx.beginPath();
-    waterPts.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
-    ctx.closePath();
-    ctx.fillStyle = 'rgba(2, 24, 43, 0.28)';
-    ctx.fill();
-
-    // Foam ring
-    const foamPts = hexCorners(cx, cy + 12, HEX_SIZE * (1.02 + Math.sin(state.animTime * 2 + isl.bobOffset) * 0.018));
-    ctx.beginPath();
-    foamPts.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
-    ctx.closePath();
-    ctx.strokeStyle = light.nightFactor > 0.5 ? 'rgba(56,189,248,0.22)' : 'rgba(255,255,255,0.45)';
-    ctx.lineWidth = 2;
-    ctx.stroke();
-
-    // Top & Bottom prism vertices
-    const topPts = hexCorners(cx, cy - elev - lift, HEX_SIZE);
-    const botPts = hexCorners(cx, cy + 6 - lift, HEX_SIZE);
-
-    // Draw visible front 3 extruded sides (indices 0->1, 1->2, 2->3)
-    const sideColors = [isl.sideR, isl.sideL, isl.sideR];
-    for (let s = 0; s < 3; s++) {
-      const i1 = s, i2 = (s + 1) % 6;
-      ctx.beginPath();
-      ctx.moveTo(topPts[i1].x, topPts[i1].y);
-      ctx.lineTo(topPts[i2].x, topPts[i2].y);
-      ctx.lineTo(botPts[i2].x, botPts[i2].y);
-      ctx.lineTo(botPts[i1].x, botPts[i1].y);
-      ctx.closePath();
-      ctx.fillStyle = sideColors[s];
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(0,0,0,0.14)';
-      ctx.lineWidth = 0.8;
-      ctx.stroke();
-    }
-
-    // Top Hex Surface
-    ctx.beginPath();
-    topPts.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
-    ctx.closePath();
-    const topGrad = ctx.createLinearGradient(cx - HEX_SIZE, cy - elev - lift - 40, cx + HEX_SIZE, cy - elev - lift + 40);
-    topGrad.addColorStop(0, isl.topColor);
-    topGrad.addColorStop(1, isl.topAlt);
-    ctx.fillStyle = topGrad;
-    ctx.fill();
-
-    // Inner bevel highlight
-    ctx.strokeStyle = isSel ? '#fde047' : (isHov ? '#ffffff' : 'rgba(255,255,255,0.38)');
-    ctx.lineWidth = isSel ? 3.5 : (isHov ? 2.5 : 1.2);
-    ctx.stroke();
-
-    // Night darkening overlay on surface
-    if (light.nightFactor > 0.05) {
-      ctx.fillStyle = `rgba(9, 21, 38, ${light.nightFactor * 0.48})`;
-      ctx.fill();
-    }
-    if (light.warmTint > 0.02) {
-      ctx.fillStyle = `rgba(251, 146, 60, ${light.warmTint * 0.35})`;
-      ctx.fill();
-    }
-
-    // Subtle center island glowing halo for 01 方舟核心
-    if (isl.id === 'ark-core') {
-      ctx.beginPath();
-      const innerPts = hexCorners(cx, cy - elev - lift, HEX_SIZE * 0.88);
-      innerPts.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
-      ctx.closePath();
-      ctx.strokeStyle = 'rgba(255,255,255,0.45)';
-      ctx.setLineDash([5, 4]);
-      ctx.lineWidth = 1.4;
-      ctx.stroke();
-      ctx.setLineDash([]);
-    }
-
-    // 3D Landmark on Island
-    drawLandmark(isl, cx, cy - elev - lift, light);
-
-    ctx.restore();
-  });
-
-  // 3. Draw Animated Walking Characters
-  walkers.forEach(w => {
-    const a = islandMap[ISLANDS[w.fromIdx].id];
-    const b = islandMap[ISLANDS[w.toIdx].id];
-    const x = lerp(a.wx, b.wx, w.t) + (w.ox || 0);
-    const y = lerp(a.wy - a.elev, b.wy - b.elev, w.t) + (w.oy || 0);
-    drawMiniCharacter(x, y, w, w.id === 'me');
-  });
-
-  // 4. Draw Glowing Animated Synergy Arcs (協作線)
-  if (state.showSynergies) {
-    SYNERGIES.forEach((syn, idx) => {
-      const a = islandMap[syn.from], b = islandMap[syn.to];
-      const involvesSelected = state.selectedId && (syn.from === state.selectedId || syn.to === state.selectedId);
-      const isFocusedSyn = state.activeSynergyId === syn.id;
-      if (state.selectedId && !involvesSelected && !isFocusedSyn) return;
-
-      const x1 = a.wx, y1 = a.wy - a.elev - 12;
-      const x2 = b.wx, y2 = b.wy - b.elev - 12;
-      const mx = (x1 + x2) / 2;
-      const dist = Math.hypot(x2 - x1, y2 - y1);
-      const my = (y1 + y2) / 2 - Math.min(72, 24 + dist * 0.22);
-
-      ctx.save();
-      ctx.beginPath();
-      ctx.moveTo(x1, y1);
-      ctx.quadraticCurveTo(mx, my, x2, y2);
-      const strong = involvesSelected || isFocusedSyn;
-      ctx.strokeStyle = isFocusedSyn ? '#fde047' : (strong ? 'rgba(253, 224, 71, 0.9)' : 'rgba(255, 255, 255, 0.34)');
-      ctx.lineWidth = isFocusedSyn ? 3.2 : (strong ? 2.2 : 1.2);
-      ctx.setLineDash([6, 5]);
-      ctx.lineDashOffset = -state.animTime * 22;
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      // Moving energy particle along Bezier arc
-      const pt = ((state.animTime * 0.42 + idx * 0.17) % 1);
-      const inv = 1 - pt;
-      const px = inv * inv * x1 + 2 * inv * pt * mx + pt * pt * x2;
-      const py = inv * inv * y1 + 2 * inv * pt * my + pt * pt * y2;
-      ctx.beginPath();
-      ctx.arc(px, py, strong ? 3.6 : 2.3, 0, Math.PI * 2);
-      ctx.fillStyle = strong ? '#fef08a' : '#a7f3d0';
-      ctx.fill();
-      ctx.restore();
-    });
-  }
-
-  // 5. Draw Crisp Floating Island Nameplates (名牌)
-  if (state.showLabels) {
-    sortedIslands.forEach(isl => {
-      const active = isIslandHighlighted(isl);
-      const isSel = state.selectedId === isl.id;
-      const isHov = state.hoveredId === isl.id;
-      const bob = Math.sin(state.animTime * 1.45 + isl.bobOffset) * 2.4;
-      const lift = (isSel ? 12 : (isHov ? 7 : 0)) + bob;
-      const lx = isl.wx;
-      const ly = isl.wy + 20 - lift;
-
-      ctx.save();
-      if (!active && !isSel) ctx.globalAlpha = 0.28;
-      ctx.font = 'bold 12px -apple-system, "Noto Sans TC", sans-serif';
-      const txt = `${isl.num} ${isl.short}`;
-      const tw = ctx.measureText(txt).width;
-      const pw = tw + 14, ph = 22;
-
-      ctx.beginPath();
-      ctx.roundRect(lx - pw / 2, ly - ph / 2, pw, ph, 11);
-      ctx.fillStyle = isSel ? '#0f766e' : (light.nightFactor > 0.5 ? 'rgba(15,23,42,0.88)' : 'rgba(255,255,255,0.92)');
-      ctx.fill();
-      ctx.strokeStyle = isSel ? '#fde047' : isl.accent;
-      ctx.lineWidth = isSel ? 1.8 : 1.1;
-      ctx.stroke();
-
-      ctx.fillStyle = isSel ? '#ffffff' : (light.nightFactor > 0.5 ? '#f8fafc' : '#0f172a');
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(txt, lx, ly + 0.5);
-      ctx.restore();
-    });
-  }
-
-  ctx.restore();
-  requestAnimationFrame(render);
-}
-
-// ============================================================================
-// 9. POINTER HIT-TESTING, DRAG, ZOOM & INTERACTION
-// ============================================================================
-function screenToWorld(sx, sy) {
-  const drawerOffset = (state.drawerOpen && W >= 1024) ? -175 : 0;
-  const cx = W / 2 + drawerOffset;
-  const cy = H / 2 - 10;
-  return {
-    x: (sx - cx) / cam.zoom + cam.x,
-    y: (sy - cy) / cam.zoom + cam.y
-  };
-}
-
-function hitTestIsland(sx, sy) {
-  const w = screenToWorld(sx, sy);
-  // Check front-to-back
-  for (let i = sortedIslands.length - 1; i >= 0; i--) {
-    const isl = sortedIslands[i];
-    const dx = w.x - isl.wx;
-    const dy = (w.y - (isl.wy - isl.elev * 0.7)) / ISO_Y;
-    if (Math.hypot(dx, dy) < HEX_SIZE * 0.94) return isl;
-  }
-  return null;
-}
-
-canvas.addEventListener('pointerdown', e => {
-  cam.dragging = true;
-  cam.dragMoved = false;
-  cam.lastX = e.clientX;
-  cam.lastY = e.clientY;
-  canvas.setPointerCapture(e.pointerId);
-});
-
-canvas.addEventListener('pointermove', e => {
-  if (cam.dragging) {
-    const dx = e.clientX - cam.lastX;
-    const dy = e.clientY - cam.lastY;
-    if (Math.hypot(dx, dy) > 3) cam.dragMoved = true;
-    cam.tx -= dx / cam.zoom;
-    cam.ty -= dy / cam.zoom;
-    cam.x = cam.tx;
-    cam.y = cam.ty;
-    cam.lastX = e.clientX;
-    cam.lastY = e.clientY;
-    document.getElementById('hoverTooltip').classList.add('hidden');
-    return;
-  }
-  const hit = hitTestIsland(e.clientX, e.clientY);
-  state.hoveredId = hit ? hit.id : null;
-  canvas.style.cursor = hit ? 'pointer' : 'grab';
-  const tt = document.getElementById('hoverTooltip');
-  if (hit && W >= 640) {
-    document.getElementById('ttNum').textContent = hit.num;
-    document.getElementById('ttTitle').textContent = hit.name;
-    document.getElementById('ttSub').textContent = hit.tagline;
-    document.getElementById('ttMeta').textContent = `${hit.items.length} 個政策細項 · 點擊探索 ↗`;
-    tt.style.left = Math.min(W - 275, e.clientX + 16) + 'px';
-    tt.style.top = Math.min(H - 110, e.clientY + 14) + 'px';
-    tt.classList.remove('hidden');
-  } else {
-    tt.classList.add('hidden');
-  }
-});
-
-canvas.addEventListener('pointerup', e => {
-  if (!cam.dragging) return;
-  cam.dragging = false;
-  if (!cam.dragMoved) {
-    const hit = hitTestIsland(e.clientX, e.clientY);
-    if (hit) {
-      selectIsland(hit.id);
-    } else {
-      state.selectedId = null;
-      state.activeSynergyId = null;
-      renderDrawerContent();
-    }
-  }
-});
-
-canvas.addEventListener('wheel', e => {
-  e.preventDefault();
-  const factor = e.deltaY < 0 ? 1.12 : 0.89;
-  zoomBy(factor);
-}, { passive: false });
-
-function zoomBy(factor) {
-  cam.tzoom = Math.max(0.52, Math.min(2.15, cam.tzoom * factor));
-}
-
-function resetCamera() {
-  state.selectedId = null;
-  state.activeSynergyId = null;
-  state.highlightedIds = null;
-  state.daySpotlight = false;
-  cam.tx = 0;
-  cam.ty = 12;
-  cam.tzoom = W < 640 ? 0.62 : (W < 1024 ? 0.85 : 0.98);
-  renderDayStoryCard();
-  renderDrawerContent();
-}
-
-function focusIsland(id, zoomTarget = 1.32) {
-  const isl = islandMap[id];
-  if (!isl) return;
-  cam.tx = isl.wx;
-  cam.ty = isl.wy - 12;
-  cam.tzoom = W < 640 ? Math.min(1.1, zoomTarget) : zoomTarget;
-}
-
-function selectIsland(id) {
-  state.selectedId = id;
-  state.activeSynergyId = null;
-  state.drawerTab = 'themes';
-  updateDrawerTabUI();
-  toggleDrawer(true);
-  focusIsland(id, 1.32);
-  renderDrawerContent();
-}
-
-// ============================================================================
-// 10. RIGHT DRAWER UI (THE ARK MASTERPLAN + DETAIL VIEW + SYNERGIES)
-// ============================================================================
-function toggleDrawer(force) {
-  state.drawerOpen = typeof force === 'boolean' ? force : !state.drawerOpen;
-  const el = document.getElementById('policyDrawer');
-  const tools = document.getElementById('mapTools');
-  const dock = document.getElementById('bottomDock');
-  if (state.drawerOpen) {
-    el.classList.remove('translate-x-full');
-    if (W >= 1024) {
-      tools.style.right = '404px';
-      dock.style.left = 'calc(50% - 195px)';
-    }
-  } else {
-    el.classList.add('translate-x-full');
-    tools.style.right = '12px';
-    dock.style.left = '50%';
-  }
-}
-
-function setDrawerTab(tab) {
-  state.drawerTab = tab;
-  if (tab === 'synergies') state.selectedId = null;
-  updateDrawerTabUI();
-  renderDrawerContent();
-}
-
-function updateDrawerTabUI() {
-  const t1 = document.getElementById('tabThemes');
-  const t2 = document.getElementById('tabSynergies');
-  if (state.drawerTab === 'themes') {
-    t1.className = 'text-xs font-bold py-1.5 rounded-lg transition pill-active';
-    t2.className = 'text-xs font-bold py-1.5 rounded-lg transition ui-muted';
-  } else {
-    t2.className = 'text-xs font-bold py-1.5 rounded-lg transition pill-active';
-    t1.className = 'text-xs font-bold py-1.5 rounded-lg transition ui-muted';
-  }
-}
-
-function clearSearch() {
-  document.getElementById('searchInput').value = '';
-  renderDrawerContent();
-}
-
-function renderDrawerContent() {
-  const body = document.getElementById('drawerBody');
-  const q = document.getElementById('searchInput').value.trim().toLowerCase();
-  document.getElementById('clearSearchBtn').classList.toggle('hidden', !q);
-
-  // If a specific zone is selected (and not searching), show rich Detail View!
-  if (state.drawerTab === 'themes' && state.selectedId && !q) {
-    const isl = islandMap[state.selectedId];
-    const relSyns = SYNERGIES.filter(s => s.from === isl.id || s.to === isl.id);
-    const circled = ['①','②','③','④','⑤','⑥','⑦','⑧','⑨','⑩'];
-
-    body.innerHTML = `
-      <div class="space-y-3">
-        <button onclick="state.selectedId=null;state.activeSynergyId=null;renderDrawerContent();" class="text-xs font-extrabold ui-accent-emerald hover:underline flex items-center gap-1">← 返回全部 15 大核心主題</button>
-        <div class="rounded-2xl p-3.5 ui-surface space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-mono font-bold px-2 py-0.5 rounded-lg text-white" style="background:${isl.sideL}">${isl.num} 主題區</span>
-            <span class="text-xs px-2 py-0.5 rounded-lg ui-badge-emerald font-bold">${PHASE_META[isl.phase].label}</span>
+        <!-- SANDBOX B: Financial Golden Triangle Simulator -->
+        <div class="sandbox-panel" data-sandbox-panel="finance" role="tabpanel">
+          <p class="sandbox-intro">
+            <strong>財務黃金三角模擬器：</strong>拖動下方三根資金支柱（或點選預設模式），觀察「政府保底預算」、「高自償營運收入」與「企業 ESG 資本」比例改變時，園區的保種穩定度與財務韌性如何變化。
+          </p>
+
+          <div class="fin-presets">
+            <button type="button" class="btn btn-secondary btn-sm" data-fin-preset="traditional">傳統公務植物園（85 / 12 / 3）</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-fin-preset="ot">純商業 OT 委外（5 / 90 / 5）</button>
+            <button type="button" class="btn btn-primary btn-sm" data-fin-preset="ark">★ 田尾方舟黃金三角（30 / 40 / 30）</button>
           </div>
-          <h3 class="text-base font-extrabold leading-snug">${isl.name}</h3>
-          <p class="text-xs ui-muted leading-relaxed">${isl.tagline}</p>
-          <div class="text-xs pt-1.5 border-t ui-border ui-muted">📍 ${isl.location}</div>
-          <div class="flex flex-wrap gap-1 pt-1">
-            ${isl.flora.map(f => `<span class="text-xs font-bold px-2 py-0.5 rounded-md text-white" style="background:${FLORA_META[f].color}">${FLORA_META[f].name}</span>`).join('')}
+
+          <div class="fin-bar-stack" aria-label="三支柱資金比例條">
+            <div class="fin-seg-gov" id="segGov" style="width:30%"></div>
+            <div class="fin-seg-rev" id="segRev" style="width:40%"></div>
+            <div class="fin-seg-esg" id="segEsg" style="width:30%"></div>
           </div>
-        </div>
+          <div class="fin-legend">
+            <span><i class="legend-dot" style="background:#23537a;"></i>安定底座：政府公共預算</span>
+            <span><i class="legend-dot" style="background:#c27d2c;"></i>經營動能：前店後廠與自償營收</span>
+            <span><i class="legend-dot" style="background:#1a5c46;"></i>韌性加持：上市櫃企業 ESG 資本</span>
+          </div>
 
-        <div class="space-y-1.5">
-          <div class="text-xs font-extrabold px-1">計畫細項（共 ${isl.items.length} 項）</div>
-          ${isl.items.map((it, idx) => `
-            <div class="rounded-xl p-2.5 ui-surface text-xs leading-relaxed flex gap-2">
-              <span class="font-extrabold ui-accent-emerald shrink-0">${circled[idx] || (idx+1)}</span>
-              <span class="font-medium">${it}</span>
-            </div>
-          `).join('')}
-        </div>
-
-        <div class="space-y-1.5 pt-1">
-          <div class="text-xs font-extrabold px-1">串聯協作關係（${relSyns.length} 條協作線）</div>
-          ${relSyns.map(s => {
-            const otherId = s.from === isl.id ? s.to : s.from;
-            const other = islandMap[otherId];
-            return `
-              <button onclick="focusSynergy('${s.id}', '${otherId}')" class="w-full text-left rounded-xl p-2.5 ui-btn space-y-1">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-xs font-mono font-extrabold ui-accent-amber">${s.id}｜${s.tag}</span>
-                  <span class="text-xs font-bold ui-accent-emerald">前往 ${other.num} ${other.short} ↗</span>
+          <div class="fin-grid">
+            <div class="slider-group">
+              <div class="slider-box">
+                <div class="slider-label-row">
+                  <label class="slider-name" for="rangeGov">🏛️ 安定底座：政府經常／資本預算</label>
+                  <span class="slider-pct" id="pctGov">30%</span>
                 </div>
-                <div class="text-xs font-extrabold">${s.title}</div>
-                <div class="text-xs ui-muted leading-snug">${s.detail}</div>
-              </button>
-            `;
-          }).join('')}
-        </div>
-      </div>
-    `;
-    return;
-  }
+                <div class="slider-hint">守護核心種子庫與長期保種不斷炊，但不花冤枉錢雇工雜管。</div>
+                <input type="range" id="rangeGov" class="ark-range" min="0" max="100" value="30" />
+              </div>
 
-  // TAB 1: List of 15 Policy Islands
-  if (state.drawerTab === 'themes') {
-    const filtered = ISLANDS.filter(isl => {
-      if (!q) return true;
-      return isl.name.toLowerCase().includes(q) ||
-             isl.tagline.toLowerCase().includes(q) ||
-             isl.location.toLowerCase().includes(q) ||
-             isl.items.some(it => it.toLowerCase().includes(q));
-    });
+              <div class="slider-box">
+                <div class="slider-label-row">
+                  <label class="slider-name" for="rangeRev">💰 經營動能：高自償商業營運</label>
+                  <span class="slider-pct" id="pctRev">40%</span>
+                </div>
+                <div class="slider-hint">親民門票、Showroom 掃碼導購分潤、PVP 權利金、療癒與認證課程。</div>
+                <input type="range" id="rangeRev" class="ark-range" min="0" max="100" value="40" />
+              </div>
 
-    if (!filtered.length) {
-      body.innerHTML = `<div class="text-xs text-center ui-muted py-8 font-medium">找不到符合「${q}」的政策細項，試試搜尋「行政法人」、「ESG」、「OECM」、「品種權」或「降溫」。</div>`;
-      return;
-    }
-
-    body.innerHTML = filtered.map(isl => {
-      const matched = isIslandHighlighted(isl);
-      return `
-        <button onclick="selectIsland('${isl.id}')" class="w-full text-left rounded-xl p-3 ui-btn ${matched ? '' : 'border-dashed opacity-60'} space-y-1.5">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2 min-w-0">
-              <span class="text-xs font-mono font-bold px-1.5 py-0.5 rounded-md text-white shrink-0" style="background:${isl.sideL}">${isl.num}</span>
-              <span class="text-xs font-extrabold truncate">${isl.name}</span>
+              <div class="slider-box">
+                <div class="slider-label-row">
+                  <label class="slider-name" for="rangeEsg">🌍 韌性加持：企業 ESG 冠名與認養</label>
+                  <span class="slider-pct" id="pctEsg">30%</span>
+                </div>
+                <div class="slider-hint">緊扣 115 年證交所 E14/E15 新制＋第 4 條全額抵稅＋OECM 防漂綠憑證。</div>
+                <input type="range" id="rangeEsg" class="ark-range" min="0" max="100" value="30" />
+              </div>
             </div>
-            <span class="text-xs font-mono font-bold ui-accent-emerald shrink-0">${isl.items.length}項 ↗</span>
+
+            <div>
+              <div class="fin-diagnosis">
+                <h3 class="fin-diag-title" id="finDiagTitle"></h3>
+                <p class="fin-diag-body" id="finDiagBody"></p>
+              </div>
+              <div class="fin-meters">
+                <div class="meter-row">
+                  <div class="meter-top"><span>🧬 瀕危原生保種穩定度</span><span class="mono" id="mConsVal"></span></div>
+                  <div class="meter-track"><div class="meter-fill" id="mConsFill"></div></div>
+                </div>
+                <div class="meter-row">
+                  <div class="meter-top"><span>🛡️ 抗政治與預算波動韌性</span><span class="mono" id="mResVal"></span></div>
+                  <div class="meter-track"><div class="meter-fill" id="mResFill"></div></div>
+                </div>
+                <div class="meter-row">
+                  <div class="meter-top"><span>🌱 對在地 300+ 花農實質回饋</span><span class="mono" id="mFarmVal"></span></div>
+                  <div class="meter-track"><div class="meter-fill" id="mFarmFill"></div></div>
+                </div>
+                <div class="meter-row">
+                  <div class="meter-top"><span>⚖️ 財務永續綜合健康指數</span><span class="mono" id="mBalVal"></span></div>
+                  <div class="meter-track"><div class="meter-fill" id="mBalFill"></div></div>
+                </div>
+              </div>
+              <div style="margin-top:14px;font-size:0.8rem;color:var(--ink-muted);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+                <span>➕ 外掛節流盾牌：第 31 條法定免徵房屋／地價／印花稅</span>
+                <button type="button" class="btn btn-secondary btn-sm" data-open-vault="golden-triangle">🔍 查證財務法條</button>
+              </div>
+            </div>
           </div>
-          <p class="text-xs ui-muted line-clamp-2 leading-snug">${isl.tagline}</p>
-          <div class="flex items-center gap-1 flex-wrap">
-            ${isl.flora.map(f => `<span class="text-xs px-1.5 py-0.5 rounded ui-tag-chip font-bold">${f}</span>`).join('')}
-            <span class="text-xs ui-muted ml-auto font-medium">${PHASE_META[isl.phase].label.split(' ')[0]}</span>
+        </div>
+
+        <!-- SANDBOX C: Five-Party Value Flow Network -->
+        <div class="sandbox-panel" data-sandbox-panel="stakeholders" role="tabpanel">
+          <p class="sandbox-intro">
+            <strong>五方共榮價值流：</strong>點擊下方任一角色節點（政府、方舟法人、在地花農、ESG 企業、旅人與大眾），立刻看清每個人「投入什麼 → 換到什麼」，理解為何這不是單方面請客，而是可長可久的自轉飛輪。
+          </p>
+          <div class="stake-layout">
+            <div class="stake-diagram-wrap">
+              <svg id="stakeSvg" class="stake-svg" viewBox="0 0 520 360" role="img" aria-label="田尾方舟五方共榮價值流動互動圖"></svg>
+              <div class="stake-pills-mobile" id="stakePills" aria-label="快速切換角色"></div>
+              <div style="margin-top:10px;font-size:0.76rem;color:var(--ink-muted);">
+                實線＝所選角色對外輸出的價值　｜　虛線＝其他角色回流給它的資源
+              </div>
+            </div>
+            <div class="stake-detail" id="stakeDetail"></div>
           </div>
-        </button>
-      `;
-    }).join('');
-    return;
-  }
-
-  // TAB 2: List of 24 Synergy Lines
-  const filteredSyns = SYNERGIES.filter(s => {
-    if (!q) return true;
-    return s.title.toLowerCase().includes(q) || s.detail.toLowerCase().includes(q) || s.tag.toLowerCase().includes(q);
-  });
-
-  body.innerHTML = filteredSyns.map(s => {
-    const a = islandMap[s.from], b = islandMap[s.to];
-    const active = state.activeSynergyId === s.id;
-    return `
-      <button onclick="previewSynergy('${s.id}')" class="w-full text-left rounded-xl p-3 ui-btn ${active ? '!border-amber-500 ring-2 ring-amber-500/35' : ''} space-y-1">
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-xs font-mono font-extrabold ui-accent-amber">${s.id}｜${s.tag}</span>
-          <span class="text-xs ui-muted font-mono font-bold">${a.num} → ${b.num}</span>
-        </div>
-        <div class="text-xs font-extrabold">${s.title}</div>
-        <div class="text-xs ui-muted leading-snug">${s.detail}</div>
-      </button>
-    `;
-  }).join('');
-}
-
-function previewSynergy(synId) {
-  const s = SYNERGIES.find(x => x.id === synId);
-  if (!s) return;
-  state.showSynergies = true;
-  document.getElementById('btnSynergies').classList.add('pill-active');
-  state.activeSynergyId = synId;
-  state.selectedId = null;
-  const a = islandMap[s.from], b = islandMap[s.to];
-  cam.tx = (a.wx + b.wx) / 2;
-  cam.ty = (a.wy + b.wy) / 2 - 14;
-  cam.tzoom = W < 640 ? 0.9 : 1.25;
-  renderDrawerContent();
-  showToast(`✨ ${s.id}：${a.short} ⇄ ${b.short}`);
-}
-
-function focusSynergy(synId, targetIslandId) {
-  state.showSynergies = true;
-  state.activeSynergyId = synId;
-  selectIsland(targetIslandId);
-}
-
-// ============================================================================
-// 11. BOTTOM DOCK MODES (DAY LIVING BLUEPRINT / TIMELINE / FLORA)
-// ============================================================================
-const DAY_CHAPTERS = [
-  {
-    id: 'dawn', label: '06:00 清晨採收', start: 270, end: 509, jumpMin: 360,
-    scene: 'AI 智慧滴灌與 OECM 友善農田',
-    zones: ['smart-agri', 'oecm-pes', 'wood-cycle', 'seed-vault'],
-    metrics: ['💧 AI 滴灌節水 35%', '🌿 無除草劑里山農田', '♻️ 枝條炭化回饋土壤'],
-    stories: {
-      farmer: { title: '🧑‍🌾 告別「看天吃飯」與紅海焦慮', text: '打開手機確認 AI 環控溫室已完成清晨自動滴灌與 IPM 無農藥監測；巡視合作保種的原生苗圃（風箱樹、欖李），修剪枝條送往 09 木質循環工坊換取生物炭改良土壤。' },
-      traveler: { title: '👨‍👩‍👧 晨光花田深呼吸・里山慢活醒來', text: '住在田尾 26 家合法民宿的旅人清晨醒來，沿著無化學農藥的 OECM 友善花田散步，看見白鷺鷥停棲在生態跳島濕地，體驗都會區找不到的純淨花鄉晨間空氣。' },
-      esg: { title: '🏢 自然資本 24 小時科學監測上線', text: '企業認養的 OECM 保育共生地感測器自動回傳土壤有機碳與生物多樣性數據，作為 115 年證交所 ESG 評鑑 E14／E15 的防漂綠科學憑證。' },
-      researcher: { title: '🔬 國家種子庫恆溫巡檢與組培作業', text: '確認恆溫恆濕種子庫（4°C / 35%RH）穩定運作，檢視透過行政法人採購鬆綁引進的蘭科與蕨類無菌播種組培苗，守護台灣 989 種受脅植物命脈。' }
-    }
-  },
-  {
-    id: 'morning', label: '09:30 開園科研', start: 510, end: 689, jumpMin: 570,
-    scene: '方舟溫室開館與 PVP 技轉授權',
-    zones: ['ark-core', 'admin-corp', 'seed-vault', 'global-alliance'],
-    metrics: ['🏛️ 行政法人高效治理', '🧬 植物數位身分證', '🌐 BGCI 國際連線'],
-    stories: {
-      farmer: { title: '🧑‍🌾 頂級植株進駐國家植物園 Showroom', text: '把自家最精良的蕨類與殼斗科盆栽送進 04 認養展區佈置換展，不花大錢買廣告，直接借鏡荷蘭庫肯霍夫模式，站上向全球買家曝光的國家級舞台。' },
-      traveler: { title: '👨‍👩‍👧 國道 650m 聯外便道順暢入園', text: '下國道經三豐路－中正路新設聯外便道直達智慧停車場，轉乘低碳接駁微巴走進 01 方舟玻璃溫室，掃描每株原生植物的「數位身分證」聽生態故事。' },
-      esg: { title: '🏢 冠名方舟溫室・簽署棲地認養合約', text: '與行政法人專業團隊對接「方舟溫室冠名」與 0.5 公頃以上造林碳匯專案；依自治條例第 4 條捐贈視同對政府捐贈，全額列支費用兼顧抵稅與綠色融資加分。' },
-      researcher: { title: '🔬 跨國種源交換與 PVP 品種權授權', text: '與農業部林試所及英國邱園 (Kew) 連線交流，將完成「園藝化」馴化的耐候台灣原生樹種透過《植物品種權》(PVP) 優先授權田尾苗圃合法量產。' }
-    }
-  },
-  {
-    id: 'noon', label: '12:30 酷暑降溫', start: 690, end: 839, jumpMin: 750,
-    scene: '3-30-300 都市林實測降溫 2–8°C',
-    zones: ['urban-forest', 'ark-core', 'mobility', 'healing-edu'],
-    metrics: ['🌡️ 林蔭降溫 -7.2°C', '🌳 樹冠覆蓋率 30%+', '🚶 6分鐘綠蔭生活圈'],
-    stories: {
-      farmer: { title: '🧑‍🌾 樹蔭下作業免中暑・接全台綠蔭大單', text: '3-30-300 都市林示範區大幅降低花鄉酷暑體感溫度，同時讓田尾成為環境部國土綠蔭「適地適種」種原樞紐，承接全台城鎮台灣欒樹、楓香、樟樹訂單。' },
-      traveler: { title: '👨‍👩‍👧 正午豔陽也能舒服逛花鄉！', text: '打破過去夏天中午公路花園太曬留不住客的痛點！沿著 6 分鐘步行可達的濃密綠蔭廊道吹自然涼風，順路品嚐田尾洋香瓜、蓬萊米與農村廚房在地風味餐。' },
-      esg: { title: '🏢 NbS 氣候調適實景驗證與顧問諮詢', text: '企業永續長實地檢視光達熱區盤點與樹木數位孿生系統，導入田尾方舟的 NbS 自然為本解方，協助自家廠區降溫抗極端降雨（TNFD LEAP 知識變現顧問）。' },
-      researcher: { title: '🔬 極端高溫氣候韌性生理觀測', text: '記錄氣候變遷花園中各台灣原生樹種於正午高溫下的蒸散降溫效益與抗旱數據，建立全台公共工程修剪與適地適種養護 SOP 科學標準。' }
-    }
-  },
-  {
-    id: 'afternoon', label: '15:00 導購療癒', start: 840, end: 1004, jumpMin: 900,
-    scene: 'Showroom 掃碼導購與園藝療癒',
-    zones: ['showroom-ppp', 'healing-edu', 'esg-hub', 'golden-triangle'],
-    metrics: ['📱 掃碼直購田尾苗圃', '💛 感官園藝療癒', '💰 黃金三角自籌進帳'],
-    stories: {
-      farmer: { title: '🧑‍🌾 遊客掃 QR Code 下單・訂單直達後廠！', text: '台北景觀設計買家與遊客在 04 認養展區看中原生植栽造景，現場掃碼直接下單，由認養苗圃出貨、園方僅抽平台分潤費，讓花農賺取高品牌溢價！' },
-      traveler: { title: '👨‍👩‍👧 從免費逛花街升級為深度身心療癒', text: '親子家庭參加多肉組盆、拔蔥食農 DIY 與小小植物學家營隊；銀髮長輩在無障礙「感官花園」體驗高單價園藝療癒處方，停留消費倍增。' },
-      esg: { title: '🏢 企業志工走入農田・見證生態給付', text: '帶領企業志工走訪合作友善苗圃，親眼見證企業代付的「生態服務給付 (PES)」如何讓農民安心保種，並取得官方防漂綠 NPI（淨正面影響）成果報告。' },
-      researcher: { title: '🔬 職人認證學院開課・專業知識變現', text: '於綠色教室教授「原生植物栽培與樹藝認證」，並由受薪志工管理專員依 VIVA 價值審計調度導覽志工，強化財務黃金三角的自籌造血動能。' }
-    }
-  },
-  {
-    id: 'sunset', label: '17:30 夕陽漫遊', start: 1005, end: 1154, jumpMin: 1050,
-    scene: '公路花園 20km 綠廊與青農市集',
-    zones: ['highway-garden', 'mobility', 'talent-volunteer', 'urban-forest'],
-    metrics: ['🚲 20km+ 電輔車綠廊', '👩‍🌾 雀兒喜學徒傳承', '🌸 五村休區全串聯'],
-    stories: {
-      farmer: { title: '🧑‍🌾 青農返鄉接班・老職人手把手傳承', text: '結束田間農務，資深花農化身英國雀兒喜式「園藝學徒制」業師，與返鄉青農交流植感設計、社群行銷與共同接單制度，正面破解花鄉接班斷層。' },
-      traveler: { title: '👨‍👩‍👧 乘著晚風電輔車漫遊 296.6 公頃花鄉', text: '騎乘電輔車沿著 20 公里林蔭自行車道，從植物園串聯打簾、溪畔、田尾、柳鳳、豐田五村 200+ 花店，順訪田尾公學校宿舍古蹟與 OPEN GARDEN 市集。' },
-      esg: { title: '🏢 支持地方創生・擴大社會共榮 (S) 指標', text: '企業團隊參與返鄉青年與社區發展協會主辦的「植感設計生活節」與農村晚宴，同步收穫 ESG 的環境永續 (E) 與農業地方創生 (S) 雙重口碑。' },
-      researcher: { title: '🔬 文化樹木路徑與民族植物夕陽導覽', text: '帶領民眾沿著文化部「百大文化樹木路徑」漫步，講述台灣老樹與田尾半世紀花農文化的民族植物故事，讓科學保育轉化為深層土地認同。' }
-    }
-  },
-  {
-    id: 'night', label: '20:30 夜間光雕', start: 1155, end: 269, jumpMin: 1230,
-    scene: '方舟溫室星光音樂會與民宿留宿',
-    zones: ['ark-core', 'highway-garden', 'golden-triangle', 'seed-vault'],
-    metrics: ['✨ 溫室光雕音樂會', '🏨 停留 2hr→2天1夜', '🛡️ 夜間生物安全哨兵'],
-    stories: {
-      farmer: { title: '🧑‍🌾 夜間經濟把過路客變成過夜客', text: '植物園夜間策展活絡田尾餐飲、26 家合法民宿與全鄉百工百業；在地鄉親更能透過「彰化縣民日」優惠，帶著全家飯後進園區散步享榮譽感。' },
-      traveler: { title: '👨‍👩‍👧 南非式草地音樂會 × 玻璃溫室星光夜', text: '借鏡南非 Kirstenbosch 植物園高自償典範，夜晚在發光的方舟溫室草坪聆聽星光音樂會，夜宿花田民宿，把「快閃買花」昇華成「二日療癒慢旅」！' },
-      esg: { title: '🏢 永續品牌之夜・免稅盈餘全數反哺保育', text: '冠名企業於方舟溫室舉辦年度永續影響力之夜；行政法人憑藉第 31 條法定免稅盾牌與盈餘跨年度留用，將門票與商營盈餘 100% 反哺隔年保種科研。' },
-      researcher: { title: '🔬 24 小時生物安全哨兵與節能環控守護', text: '入夜後溫室自動切換夜間微氣候節能模式，外來入侵種預警與國家種子庫全天候值守，安穩守護台灣原生植物的生命方舟直到天明。' }
-    }
-  }
-];
-
-function getCurrentDayChapter(mins) {
-  const m = ((Math.floor(mins) % 1440) + 1440) % 1440;
-  for (const ch of DAY_CHAPTERS) {
-    if (ch.start <= ch.end) {
-      if (m >= ch.start && m <= ch.end) return ch;
-    } else {
-      if (m >= ch.start || m <= ch.end) return ch;
-    }
-  }
-  return DAY_CHAPTERS[1];
-}
-
-function renderDayChapterBar() {
-  const bar = document.getElementById('dayChapterBar');
-  if (!bar) return;
-  const cur = getCurrentDayChapter(state.timeMinutes);
-  bar.innerHTML = DAY_CHAPTERS.map(ch => `
-    <button onclick="selectDayChapter('${ch.id}')" class="text-xs font-bold px-2 py-1 rounded-lg transition ${cur.id === ch.id ? 'pill-active border border-transparent' : 'ui-btn'}">
-      ${ch.label}
-    </button>
-  `).join('');
-}
-
-function renderDayStoryCard() {
-  const card = document.getElementById('dayStoryCard');
-  const btnStory = document.getElementById('btnDayStory');
-  const btnSpot = document.getElementById('btnDaySpotlight');
-  const show = state.bottomMode === 'day' && state.dayStoryOpen;
-  card.classList.toggle('hidden', !show);
-  if (btnStory) {
-    btnStory.textContent = state.dayStoryOpen ? '📖 實況中' : '📖 實況';
-    btnStory.className = state.dayStoryOpen
-      ? 'pill-active text-xs font-bold px-2 py-1 rounded-lg whitespace-nowrap transition'
-      : 'text-xs font-bold px-2 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white whitespace-nowrap transition';
-  }
-  if (btnSpot) {
-    btnSpot.classList.toggle('pill-active', state.daySpotlight);
-    btnSpot.textContent = state.daySpotlight ? '🎯 連動中' : '🎯 連動';
-  }
-  if (!show) return;
-
-  const ch = getCurrentDayChapter(state.timeMinutes);
-  const st = ch.stories[state.dayRole] || ch.stories.farmer;
-
-  ['farmer', 'traveler', 'esg', 'researcher'].forEach(r => {
-    const b = document.getElementById('dayRole_' + r);
-    if (!b) return;
-    b.className = r === state.dayRole
-      ? 'pill-active text-xs font-bold px-2 py-1 rounded-lg border border-transparent transition'
-      : 'ui-btn text-xs font-bold px-2 py-1 rounded-lg transition';
-  });
-
-  document.getElementById('dayStoryTitle').textContent = `${ch.label}｜${st.title}`;
-  document.getElementById('dayStoryText').textContent = st.text;
-  document.getElementById('dayStoryMetrics').innerHTML = ch.metrics.map(m =>
-    `<span class="text-xs font-bold px-2 py-0.5 rounded-md ui-badge-emerald">${m}</span>`
-  ).join('');
-  document.getElementById('dayStoryZones').innerHTML = ch.zones.map(id => {
-    const isl = islandMap[id];
-    return `<button onclick="selectIsland('${id}')" class="ui-btn text-xs font-bold px-2 py-1 rounded-lg flex items-center gap-1">
-      <span class="w-2 h-2 rounded-full inline-block" style="background:${isl.topColor}"></span>
-      <span>${isl.num} ${isl.short} ↗</span>
-    </button>`;
-  }).join('');
-}
-
-function selectDayChapter(chapterId) {
-  const ch = DAY_CHAPTERS.find(c => c.id === chapterId);
-  if (!ch) return;
-  state.timeMinutes = ch.jumpMin;
-  state.daySpotlight = true;
-  state.dayStoryOpen = true;
-  document.getElementById('timeSlider').value = ch.jumpMin;
-  dismissOnboarding();
-  updateClockUI();
-  renderDayChapterBar();
-  renderDayStoryCard();
-  renderDrawerContent();
-  showToast(`⏰ ${ch.label}：點亮 ${ch.zones.length} 大活躍園區`);
-}
-
-function setDayRole(role) {
-  state.dayRole = role;
-  renderDayStoryCard();
-}
-
-function toggleDaySpotlight(force) {
-  state.daySpotlight = typeof force === 'boolean' ? force : !state.daySpotlight;
-  renderDayStoryCard();
-  renderDrawerContent();
-  if (state.daySpotlight) {
-    const ch = getCurrentDayChapter(state.timeMinutes);
-    showToast(`🎯 已開啟時段連動高亮：${ch.label}`);
-  } else {
-    showToast('🗺️ 已恢復全部 15 大園區顯示');
-  }
-}
-
-function toggleDayStory(force) {
-  state.dayStoryOpen = typeof force === 'boolean' ? force : !state.dayStoryOpen;
-  if (state.dayStoryOpen) {
-    dismissOnboarding();
-    state.daySpotlight = true;
-  }
-  renderDayStoryCard();
-  renderDrawerContent();
-}
-
-function setBottomMode(mode) {
-  state.bottomMode = mode;
-  ['day', 'timeline', 'flora'].forEach(m => {
-    const btn = document.getElementById('mode' + m.charAt(0).toUpperCase() + m.slice(1));
-    const panel = document.getElementById('panel' + m.charAt(0).toUpperCase() + m.slice(1));
-    if (m === mode) {
-      btn.className = 'pill-active text-xs font-bold px-2.5 py-1 rounded-lg border border-transparent transition';
-      panel.classList.remove('hidden');
-    } else {
-      btn.className = 'ui-btn text-xs font-bold px-2.5 py-1 rounded-lg transition';
-      panel.classList.add('hidden');
-    }
-  });
-  renderDayStoryCard();
-  renderDrawerContent();
-}
-
-function onTimeSlider(val) {
-  state.timeMinutes = Number(val);
-  updateClockUI();
-}
-
-function toggleTimePlay() {
-  state.timePlaying = !state.timePlaying;
-  document.getElementById('btnTimePlay').textContent = state.timePlaying ? '❚❚' : '▶';
-  if (state.timePlaying) {
-    state.daySpotlight = true;
-    state.dayStoryOpen = true;
-    dismissOnboarding();
-    renderDayStoryCard();
-  }
-}
-
-function updateClockUI() {
-  const m = Math.floor(state.timeMinutes);
-  const hh = String(Math.floor(m / 60)).padStart(2, '0');
-  const mm = String(m % 60).padStart(2, '0');
-  const light = getLighting(m);
-  const ch = getCurrentDayChapter(m);
-  document.getElementById('clockDisplay').textContent = `${hh}:${mm} ${light.periodName}`;
-  document.getElementById('clockScene').textContent = ch.scene;
-  if (state.lastDayChapterId !== ch.id) {
-    state.lastDayChapterId = ch.id;
-    renderDayChapterBar();
-    renderDayStoryCard();
-    if (state.daySpotlight) renderDrawerContent();
-  }
-}
-
-function setPhaseFilter(p) {
-  state.phaseFilter = p;
-  for (let i = 0; i <= 4; i++) {
-    const el = document.getElementById('phase' + i);
-    el.classList.toggle('pill-active', i === p);
-  }
-  document.getElementById('phaseDesc').textContent = PHASE_META[p].desc;
-  renderDrawerContent();
-}
-
-function toggleFlora(key) {
-  if (key === 'ALL') {
-    state.floraFilter.clear();
-  } else {
-    if (state.floraFilter.has(key)) state.floraFilter.delete(key);
-    else state.floraFilter.add(key);
-  }
-  document.getElementById('floraALL').classList.toggle('pill-active', state.floraFilter.size === 0);
-  ['F', 'L', 'O', 'R', 'A'].forEach(k => {
-    document.getElementById('flora' + k).classList.toggle('pill-active', state.floraFilter.has(k));
-  });
-  if (state.floraFilter.size === 0) {
-    document.getElementById('floraDesc').textContent = '可複選 FLORA 價值字母，查看每個主題園區如何從「賣花木」典範移轉到「永續生態系」。';
-  } else if (state.floraFilter.size === 1) {
-    const only = [...state.floraFilter][0];
-    document.getElementById('floraDesc').textContent = `${FLORA_META[only].full}：${FLORA_META[only].desc}`;
-  } else {
-    const list = [...state.floraFilter].map(k => FLORA_META[k].name).join(' ＋ ');
-    const cnt = ISLANDS.filter(isIslandHighlighted).length;
-    document.getElementById('floraDesc').textContent = `已複選【${list}】，共點亮 ${cnt} 大相關主題區！`;
-  }
-  renderDrawerContent();
-}
-
-// ============================================================================
-// 12. TOP TOOLS (LABELS, SYNERGIES, PAUSE, SNAPSHOT, SOCIAL SHARE)
-// ============================================================================
-function toggleLabels() {
-  state.showLabels = !state.showLabels;
-  document.getElementById('btnLabels').classList.toggle('pill-active', state.showLabels);
-}
-function toggleSynergies() {
-  state.showSynergies = !state.showSynergies;
-  document.getElementById('btnSynergies').classList.toggle('pill-active', state.showSynergies);
-}
-function togglePause() {
-  state.paused = !state.paused;
-  const b = document.getElementById('btnPause');
-  b.textContent = state.paused ? '繼續' : '暫停';
-  b.classList.toggle('pill-active', state.paused);
-}
-
-function takeSnapshot() {
-  const out = document.createElement('canvas');
-  out.width = canvas.width; out.height = canvas.height;
-  const octx = out.getContext('2d');
-  octx.drawImage(canvas, 0, 0);
-  // Watermark banner
-  octx.fillStyle = 'rgba(15, 23, 42, 0.82)';
-  octx.fillRect(24 * DPR, out.height - 62 * DPR, 360 * DPR, 42 * DPR);
-  octx.fillStyle = '#ffffff';
-  octx.font = `bold ${15 * DPR}px sans-serif`;
-  octx.fillText('🌿 田尾方舟-國家植物園計畫 (FLORA)', 38 * DPR, out.height - 36 * DPR);
-  const link = document.createElement('a');
-  link.download = '田尾方舟-國家植物園計畫.png';
-  link.href = out.toDataURL('image/png');
-  link.click();
-  showToast('📸 已匯出《田尾方舟-國家植物園計畫》明信片！');
-}
-
-// --- SOCIAL SHARE (Facebook, Threads, LINE, Copy) ---
-const CANONICAL_PUBLIC_URL = 'https://shujaychang-code.github.io/tianwei-ark-island/';
-const SHORT_SHARE_URL = 'https://is.gd/tianweiark';
-let lastPersonaTitle = '';
-
-function getShareUrl() {
-  return SHORT_SHARE_URL;
-}
-
-function getCanonicalUrl() {
-  const href = window.location.href || '';
-  if (href.startsWith('http://') || href.startsWith('https://')) {
-    return href.split('?')[0].split('#')[0];
-  }
-  return CANONICAL_PUBLIC_URL;
-}
-
-function initShareModal() {
-  const url = getShareUrl();
-  const baseText = lastPersonaTitle
-    ? `🌿 我在《田尾方舟-國家植物園計畫》測出我的專屬角色是「${lastPersonaTitle}」！15 大核心主題 × 88 項具體藍圖 × 24 條跨領域協作線，一起看見花鄉田尾走向國家級植物園的典範移轉！#田尾方舟 #國家植物園`
-    : '🌿 一起探索《田尾方舟-國家植物園計畫》！15 大核心主題 × 88 項具體規劃 × 24 條跨領域協作線，從「賣花木」典範移轉到「以利用帶動保育」的永續花鄉！#田尾方舟 #國家植物園';
-  const input = document.getElementById('shareTextInput');
-  if (input) input.value = baseText;
-  const preview = document.getElementById('shareUrlPreview');
-  if (preview) preview.textContent = url;
-}
-
-function getShareText() {
-  const input = document.getElementById('shareTextInput');
-  return (input && input.value.trim()) ? input.value.trim() : '🌿 一起探索《田尾方舟-國家植物園計畫》！#田尾方舟 #國家植物園';
-}
-
-function shareToFacebook() {
-  const url = getCanonicalUrl();
-  const text = getShareText();
-  const fbUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}&quote=${encodeURIComponent(text)}`;
-  window.open(fbUrl, '_blank', 'noopener,noreferrer,width=640,height=600');
-  showToast('📘 已開啟 Facebook 臉書分享視窗！');
-}
-
-function shareToThreads() {
-  const url = getShareUrl();
-  const text = `${getShareText()}\n${url}`;
-  const threadsUrl = `https://www.threads.net/intent/post?text=${encodeURIComponent(text)}`;
-  window.open(threadsUrl, '_blank', 'noopener,noreferrer,width=640,height=640');
-  showToast('🧵 已開啟 Threads 發文視窗！');
-}
-
-function shareToLine() {
-  const url = getShareUrl();
-  const text = `${getShareText()}\n${url}`;
-  const lineUrl = `https://line.me/R/share?text=${encodeURIComponent(text)}`;
-  window.open(lineUrl, '_blank', 'noopener,noreferrer,width=600,height=560');
-  showToast('💬 已開啟 LINE 分享視窗！');
-}
-
-function copyShareLink() {
-  const full = `${getShareText()}\n${getShareUrl()}`;
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(full).then(() => {
-      showToast('📋 已複製分享文案與網址！');
-    }).catch(() => fallbackCopy(full));
-  } else {
-    fallbackCopy(full);
-  }
-}
-
-function fallbackCopy(str) {
-  const ta = document.createElement('textarea');
-  ta.value = str;
-  ta.style.position = 'fixed';
-  ta.style.opacity = '0';
-  document.body.appendChild(ta);
-  ta.select();
-  try { document.execCommand('copy'); showToast('📋 已複製分享文案與網址！'); }
-  catch { showToast('請直接長按選取上方網址複製'); }
-  document.body.removeChild(ta);
-}
-
-// ============================================================================
-// 13. MODALS: QUIZ, CHARACTER BUILDER, ARK LOG, SHARE, ONBOARDING
-// ============================================================================
-function openModal(id) {
-  const el = document.getElementById(id);
-  el.classList.remove('hidden');
-  el.classList.add('flex');
-  if (id === 'quizModal') startQuiz();
-  if (id === 'charModal') initCharBuilder();
-  if (id === 'logModal') renderLiveLogs();
-  if (id === 'shareModal') initShareModal();
-}
-function closeModal(id) {
-  const el = document.getElementById(id);
-  el.classList.add('hidden');
-  el.classList.remove('flex');
-}
-
-// --- QUIZ ---
-let quizStep = 0, quizScores = {};
-function startQuiz() {
-  quizStep = 0; quizScores = {};
-  renderQuiz();
-}
-function renderQuiz() {
-  const body = document.getElementById('quizBody');
-  if (quizStep < QUIZ_QUESTIONS.length) {
-    const q = QUIZ_QUESTIONS[quizStep];
-    body.innerHTML = `
-      <div class="flex items-center justify-between text-xs ui-muted font-bold">
-        <span>問題 ${quizStep + 1} / ${QUIZ_QUESTIONS.length}</span>
-        <div class="w-36 h-2 rounded-full ui-divider overflow-hidden">
-          <div class="h-full bg-emerald-600 transition-all" style="width:${((quizStep + 1) / QUIZ_QUESTIONS.length) * 100}%"></div>
         </div>
       </div>
-      <div class="text-base font-extrabold leading-relaxed">${q.q}</div>
-      <div class="space-y-2.5">
-        ${q.opts.map(o => `
-          <button onclick="answerQuiz('${o.p}')" class="w-full text-left text-xs sm:text-sm p-3.5 rounded-xl ui-btn leading-snug font-semibold">
-            ${o.text}
-          </button>
-        `).join('')}
-      </div>
-    `;
-  } else {
-    const topKey = Object.entries(quizScores).sort((a, b) => b[1] - a[1])[0]?.[0] || 'nursery';
-    const p = PERSONAS[topKey];
-    lastPersonaTitle = p.title;
-    body.innerHTML = `
-      <div class="text-center space-y-2">
-        <div class="text-4xl">${p.emoji}</div>
-        <div class="text-xs font-mono font-extrabold ui-accent-emerald">你的田尾方舟專屬角色</div>
-        <h3 class="text-lg font-extrabold">${p.title}</h3>
-        <p class="text-xs leading-relaxed text-left ui-surface p-3.5 rounded-xl font-medium">${p.desc}</p>
-      </div>
-      <div class="space-y-1.5">
-        <div class="text-xs font-extrabold">為你推薦優先探索的 4 大核心主題區：</div>
-        <div class="grid grid-cols-2 gap-2">
-          ${p.islands.map(id => {
-            const isl = islandMap[id];
-            return `<button onclick="closeModal('quizModal');selectIsland('${id}')" class="text-left p-2.5 rounded-xl ui-btn text-xs">
-              <div class="font-extrabold ui-accent-emerald">${isl.num} ${isl.short}</div>
-              <div class="ui-muted truncate mt-0.5 font-medium">${isl.name}</div>
-            </button>`;
-          }).join('')}
+    </section>
+
+    <!-- ====================================================================
+         STAGE 4: PLAIN-LANGUAGE GLOSSARY & 4-PHASE ROADMAP
+         ==================================================================== -->
+    <section class="section section--sage" id="stage-glossary">
+      <div class="container">
+        <div class="section-header">
+          <div class="stage-eyebrow">STAGE 04 · 3 秒白話翻譯機 &amp; 落地期程 <span class="stage-time">約 30 秒</span></div>
+          <h2 class="section-title">專有名詞太硬？用一句生活比喻瞬間秒懂</h2>
+          <p class="section-desc">
+            把計畫裡最常被問到的 8 個關鍵詞翻成觀眾聽得懂的人話，並附上 115 年起分四期務實推進的落地時間軸。
+          </p>
+        </div>
+
+        <div class="glossary-grid" id="glossaryGrid"></div>
+
+        <div class="roadmap-wrap">
+          <h3 class="roadmap-title">🗓️ 不是畫大餅：BGCI 國際標準四期落地路線</h3>
+          <div class="roadmap-grid" id="roadmapGrid"></div>
         </div>
       </div>
-      <div class="flex items-center justify-between gap-2 pt-2 flex-wrap">
-        <div class="flex items-center gap-1.5">
-          <button onclick="startQuiz()" class="ui-btn text-xs font-bold px-3 py-2 rounded-xl">重新測驗</button>
-          <button onclick="closeModal('quizModal');openModal('shareModal')" class="ui-btn text-xs font-bold px-3 py-2 rounded-xl">📤 分享結果</button>
+    </section>
+
+    <!-- ====================================================================
+         STAGE 5: KOL ANGLE GENERATOR & CONTENT TOOLKIT
+         ==================================================================== -->
+    <section class="section section--alt" id="stage-kol">
+      <div class="container">
+        <div class="section-header">
+          <div class="stage-eyebrow">STAGE 05 · KOL 專屬切角生成器 <span class="stage-time">立即帶走創作素材</span></div>
+          <h2 class="section-title">選擇你的頻道領域，一鍵產出切角、數據與質疑神回覆</h2>
+          <p class="section-desc">
+            看懂全貌後，想跟你的觀眾、粉絲或讀者聊「田尾方舟」？點選最貼近你受眾的領域，直接帶走精準開場金句、硬核數據、留言區尖銳質疑應對與 60 秒腳本大綱。
+          </p>
         </div>
-        <button onclick="applyPersona('${topKey}')" class="text-xs font-bold px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white shadow-md">✨ 在園區點亮路線並出發</button>
+
+        <div class="kol-selector" id="kolSelector" role="tablist" aria-label="選擇 KOL 頻道類型"></div>
+        <div class="kol-board" id="kolBoard"></div>
       </div>
-    `;
-  }
-}
-function answerQuiz(personaKey) {
-  quizScores[personaKey] = (quizScores[personaKey] || 0) + 1;
-  quizStep++;
-  renderQuiz();
-}
-function applyPersona(key) {
-  const p = PERSONAS[key];
-  lastPersonaTitle = p.title;
-  state.highlightedIds = new Set(p.islands);
-  state.bottomMode = 'day';
-  setBottomMode('day');
-  customCharConfig = { ...customCharConfig, ...p.preset, name: p.preset.role };
-  spawnCustomChar(false);
-  closeModal('quizModal');
-  focusIsland(p.islands[0], 1.15);
-  renderDrawerContent();
-  showToast(`🧭 已點亮【${p.title}】專屬 4 大主題園區！`);
-}
+    </section>
 
-// --- CHARACTER BUILDER ---
-const ROLE_PRESETS = [
-  { role: '在地花農', shirt: '#16a34a', hat: 'straw', item: 'plant' },
-  { role: '返鄉青農', shirt: '#d97706', hat: 'cap', item: 'plant' },
-  { role: '植物研究員', shirt: '#0d9488', hat: 'none', item: 'coffee' },
-  { role: 'ESG代表', shirt: '#0284c7', hat: 'none', item: 'coffee' },
-  { role: '綠蔭旅人', shirt: '#ec4899', hat: 'sunhat', item: 'flower' },
-  { role: '園藝志工', shirt: '#7c3aed', hat: 'cap', item: 'flower' }
-];
-const HATS = [['none','無'],['straw','斗笠'],['cap','遮陽帽'],['sunhat','花帽']];
-const ITEMS = [['none','無'],['plant','原生苗'],['flower','花束'],['coffee','咖啡']];
-const SHIRTS = ['#16a34a','#0d9488','#0284c7','#d97706','#ec4899','#7c3aed','#e11d48','#334155'];
-const HAIRS = ['#18181b','#451a03','#78350f','#64748b','#b45309'];
+    <!-- ====================================================================
+         FACT-CHECK VAULT: ALL 15 THEMES / 88 SUB-ITEMS / 24 SYNERGIES
+         ==================================================================== -->
+    <section class="section" id="stage-vault">
+      <div class="container">
+        <div class="section-header">
+          <div class="stage-eyebrow">FACT-CHECK VAULT · 深潛查證庫</div>
+          <h2 class="section-title">想查證每條法源與細節？15 大主題 × 88 項規劃完整收錄</h2>
+          <p class="section-desc">
+            我們保留了原始藍圖的每一項規劃細節與 24 條跨領域協作關係。無論你要做深度報導、政見檢驗或逐條核對，都可在這裡即時搜尋與展開查證。
+          </p>
+        </div>
 
-function initCharBuilder() {
-  document.getElementById('charName').value = customCharConfig.name;
-  document.getElementById('rolePresets').innerHTML = ROLE_PRESETS.map((r, i) =>
-    `<button onclick="pickRolePreset(${i})" class="text-xs font-bold px-2.5 py-1 rounded-lg ${customCharConfig.role===r.role?'pill-active border':'ui-btn'}">${r.role}</button>`
-  ).join('');
-  document.getElementById('hatPicker').innerHTML = HATS.map(([k, l]) =>
-    `<button onclick="customCharConfig.hat='${k}';initCharBuilder()" class="text-xs font-bold px-2.5 py-1 rounded-lg ${customCharConfig.hat===k?'pill-active border':'ui-btn'}">${l}</button>`
-  ).join('');
-  document.getElementById('itemPicker').innerHTML = ITEMS.map(([k, l]) =>
-    `<button onclick="customCharConfig.item='${k}';initCharBuilder()" class="text-xs font-bold px-2.5 py-1 rounded-lg ${customCharConfig.item===k?'pill-active border':'ui-btn'}">${l}</button>`
-  ).join('');
-  document.getElementById('shirtPicker').innerHTML = SHIRTS.map(c =>
-    `<button onclick="customCharConfig.shirt='${c}';initCharBuilder()" class="w-6 h-6 rounded-full border-2 ${customCharConfig.shirt===c?'border-emerald-500 scale-110 ring-2 ring-emerald-500/40':'border-slate-300'}" style="background:${c}"></button>`
-  ).join('');
-  document.getElementById('hairPicker').innerHTML = HAIRS.map(c =>
-    `<button onclick="customCharConfig.hair='${c}';initCharBuilder()" class="w-6 h-6 rounded-full border-2 ${customCharConfig.hair===c?'border-emerald-500 scale-110 ring-2 ring-emerald-500/40':'border-slate-300'}" style="background:${c}"></button>`
-  ).join('');
-  drawCharPreview();
-}
+        <div class="vault-controls">
+          <div class="vault-search-row">
+            <div class="segmented" role="tablist" aria-label="切換主題或協作關係">
+              <button type="button" class="seg-btn is-active" data-vault-tab="themes">計畫主題 (15 / 88項)</button>
+              <button type="button" class="seg-btn" data-vault-tab="synergies">跨領域協作線 (24條)</button>
+            </div>
+            <div class="vault-search-wrap">
+              <input id="vaultSearchInput" class="vault-search-input" type="search" placeholder="搜尋關鍵字（如：第31條、公墓、PVP、OECM、降溫、650公尺）" />
+              <button type="button" id="vaultClearBtn" class="vault-clear-btn" style="display:none;" aria-label="清除搜尋">✕</button>
+            </div>
+          </div>
 
-function pickRolePreset(i) {
-  const r = ROLE_PRESETS[i];
-  customCharConfig = { ...customCharConfig, ...r };
-  initCharBuilder();
-}
+          <div class="vault-filters" id="vaultFloraBar" aria-label="FLORA 構面篩選">
+            <span style="font-size:0.78rem;font-weight:700;color:var(--ink-muted);margin-right:4px;">FLORA 構面篩選：</span>
+            <button type="button" class="filter-chip is-active" data-flora-chip="ALL">全部</button>
+            <button type="button" class="filter-chip" data-flora-chip="F">F 制度基盤</button>
+            <button type="button" class="filter-chip" data-flora-chip="L">L 保種科研</button>
+            <button type="button" class="filter-chip" data-flora-chip="O">O 綠蔭韌性</button>
+            <button type="button" class="filter-chip" data-flora-chip="R">R 產業升級</button>
+            <button type="button" class="filter-chip" data-flora-chip="A">A 體驗共榮</button>
+          </div>
 
-function randomizeChar() {
-  customCharConfig.shirt = SHIRTS[Math.floor(Math.random() * SHIRTS.length)];
-  customCharConfig.hair = HAIRS[Math.floor(Math.random() * HAIRS.length)];
-  customCharConfig.hat = HATS[Math.floor(Math.random() * HATS.length)][0];
-  customCharConfig.item = ITEMS[Math.floor(Math.random() * ITEMS.length)][0];
-  initCharBuilder();
-}
+          <div style="font-size:0.8rem;color:var(--ink-muted);font-weight:600;" id="vaultCount"></div>
+        </div>
 
-function drawCharPreview() {
-  const pc = document.getElementById('charPreviewCanvas');
-  const pctx = pc.getContext('2d');
-  pctx.clearRect(0, 0, pc.width, pc.height);
-  const w = { ...customCharConfig, name: document.getElementById('charName').value || '探險家' };
-  pctx.save();
-  pctx.translate(64, 108);
-  pctx.scale(2.5, 2.5);
-  // Shadow
-  pctx.beginPath(); pctx.ellipse(0, 2, 5.5, 2.2, 0, 0, Math.PI * 2); pctx.fillStyle = 'rgba(0,0,0,0.18)'; pctx.fill();
-  // Body
-  pctx.beginPath(); pctx.roundRect(-4.5, -13, 9, 12, 3); pctx.fillStyle = w.shirt; pctx.fill();
-  // Head
-  pctx.beginPath(); pctx.arc(0, -18, 6, 0, Math.PI * 2); pctx.fillStyle = '#fde6d2'; pctx.fill();
-  // Eyes & smile
-  pctx.fillStyle = '#18181b';
-  pctx.beginPath(); pctx.arc(-2, -18, 0.8, 0, Math.PI * 2); pctx.arc(2, -18, 0.8, 0, Math.PI * 2); pctx.fill();
-  pctx.beginPath(); pctx.arc(0, -16.2, 1.5, 0.1, Math.PI - 0.1); pctx.strokeStyle = '#9a3412'; pctx.lineWidth = 0.7; pctx.stroke();
-  // Hair
-  pctx.beginPath(); pctx.arc(0, -19.5, 6.2, Math.PI, 0); pctx.fillStyle = w.hair; pctx.fill();
-  // Hat
-  if (w.hat === 'straw') {
-    pctx.beginPath(); pctx.ellipse(0, -22, 9.5, 2.8, 0, 0, Math.PI * 2); pctx.fillStyle = '#facc15'; pctx.fill();
-    pctx.beginPath(); pctx.arc(0, -22.5, 5, Math.PI, 0); pctx.fillStyle = '#eab308'; pctx.fill();
-  } else if (w.hat === 'cap') {
-    pctx.beginPath(); pctx.arc(0, -21, 6, Math.PI, 0); pctx.fillStyle = '#0284c7'; pctx.fill();
-    pctx.fillRect(0, -22, 8, 2);
-  } else if (w.hat === 'sunhat') {
-    pctx.beginPath(); pctx.ellipse(0, -22, 10, 3, 0, 0, Math.PI * 2); pctx.fillStyle = '#f472b6'; pctx.fill();
-  }
-  // Item
-  if (w.item === 'plant' || w.item === 'flower') {
-    pctx.beginPath(); pctx.arc(6.8, -9, 3.2, 0, Math.PI * 2);
-    pctx.fillStyle = w.item === 'flower' ? '#f43f5e' : '#22c55e'; pctx.fill();
-  } else if (w.item === 'coffee') {
-    pctx.fillStyle = '#ffffff'; pctx.fillRect(5.5, -10.5, 3.2, 4.5);
-  }
-  pctx.restore();
-}
+        <div class="vault-list" id="vaultList"></div>
+      </div>
+    </section>
 
-function spawnCustomChar(shouldClose = true) {
-  const nameVal = document.getElementById('charName')?.value?.trim() || customCharConfig.name || '田尾探險家';
-  customCharConfig.name = nameVal;
-  const idx = walkers.findIndex(w => w.id === 'me');
-  const meObj = {
-    id: 'me', name: nameVal, isSpecial: false,
-    fromIdx: 0, toIdx: 10, t: 0.1, speed: 0.15,
-    shirt: customCharConfig.shirt, hair: customCharConfig.hair,
-    hat: customCharConfig.hat, item: customCharConfig.item
-  };
-  if (idx >= 0) walkers[idx] = meObj; else walkers.push(meObj);
-  document.getElementById('walkerCountLabel').textContent = `${walkers.length}人在園區`;
-  if (shouldClose) {
-    closeModal('charModal');
-    focusIsland('ark-core', 1.15);
-    showToast(`☺ 「${nameVal}」已進入田尾方舟園區漫步！`);
-  }
-}
+  </main>
 
-// --- LIVE LOGS ---
-function renderLiveLogs() {
-  document.getElementById('liveLogList').innerHTML = LIVE_LOGS.map(l => `
-    <div class="rounded-xl p-2.5 ui-surface flex items-start gap-2.5">
-      <span class="px-1.5 py-0.5 rounded-md ui-badge-emerald font-bold shrink-0">${l.badge}</span>
-      <div class="min-w-0 flex-1">
-        <div class="leading-snug font-medium">${l.text}</div>
-        <div class="ui-muted mt-0.5">${l.time}</div>
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="serif" style="font-size:1.05rem;font-weight:700;color:#ffffff;">田尾方舟-國家植物園計畫｜FLORA 永續藍圖</div>
+        <div style="opacity:0.8;margin-top:4px;">以利用帶動保育・從「賣花木」典範移轉至國家級永續生態經濟圈</div>
+      </div>
+      <div class="footer-links">
+        <button type="button" class="btn btn-secondary btn-sm" id="btnFooterShare">📤 分享本專題</button>
+        <a href="tianwei-ark-animated.gif" download="田尾方舟-國家植物園計畫動態圖.gif">🎞️ 下載動態圖 (GIF)</a>
+        <a href="legacy-island.html">🗺️ 原版 3D 六角浮島地圖</a>
       </div>
     </div>
-  `).join('');
-}
+  </footer>
 
-// --- ONBOARDING (3 steps) ---
-const OB_STEPS = [
-  {
-    label: 'HELLO, TIANWEI / 01',
-    title: '每塊六角園區，都是一座相連的田尾產業解方',
-    body: '15 座六角主題園區以「01 方舟核心・國家植物園」為心臟，串聯行政法人、前店後廠分區認養、ESG 黃金三角、OECM 生態給付與 3-30-300 都市林。點擊任一園區即可探索 88 項細節。'
-  },
-  {
-    label: 'SYNERGY LINES / 02',
-    title: '24 條發光協作線，看見「以利用帶動保育」如何運轉',
-    body: '跳脫單打獨鬥的傳統框架！點擊任一主題園區或右側「協作關係」分頁，就能看見 PVP 品種權、企業 ESG 資金、OECM 認證與木質生物炭如何跨領域串成永續生態系。'
-  },
-  {
-    label: 'DAY × TIMELINE × FLORA / 03',
-    title: '切換日夜光影、BGCI 四期進程與 FLORA 價值主張',
-    body: '試著拖動底部時間軸感受田尾從清晨澆灌到夜間溫室光雕的 24 小時，或玩玩「🧭 分類帽」、「☺ 角色」並點選「📤 分享」轉發給親友！'
-  }
-];
+  <!-- SHARE MODAL -->
+  <div class="modal-backdrop" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h2 class="modal-title" id="shareModalTitle">分享《田尾方舟-國家植物園計畫》</h2>
+        <button type="button" class="modal-close" data-close-modal="shareModal" aria-label="關閉">✕</button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <label for="shareTextInput" style="display:block;font-size:0.82rem;font-weight:700;color:var(--ink-muted);margin-bottom:6px;">分享推薦文案（可自由修改）</label>
+          <textarea id="shareTextInput" class="share-textarea" rows="4"></textarea>
+        </div>
+        <div class="share-btn-grid">
+          <button type="button" class="btn btn-primary" id="btnShareFb" style="background:#1877F2;">📘 分享到 Facebook</button>
+          <button type="button" class="btn btn-primary" id="btnShareThreads" style="background:#111827;">🧵 分享到 Threads</button>
+          <button type="button" class="btn btn-primary" id="btnShareLine" style="background:#06C755;">💬 分享到 LINE</button>
+          <button type="button" class="btn btn-secondary" id="btnCopyShare">📋 複製文案與網址</button>
+        </div>
+        <a href="tianwei-ark-animated.gif" download="田尾方舟-國家植物園計畫動態圖.gif" class="btn btn-secondary" style="width:100%;">
+          🎞️ 下載動態園區圖 (GIF) 搭配貼文分享
+        </a>
+        <div style="padding:10px 12px;border-radius:10px;background:var(--bg);font-size:0.8rem;">
+          <div style="color:var(--ink-muted);font-weight:700;">分享短網址</div>
+          <div class="mono" style="color:var(--forest-mid);font-weight:700;">https://is.gd/tianweiark</div>
+        </div>
+      </div>
+    </div>
+  </div>
 
-function startOnboarding() {
-  state.obStep = 0;
-  updateOnboardingUI();
-  document.getElementById('onboardingCard').classList.remove('hidden');
-}
-function nextOnboarding() {
-  state.obStep++;
-  if (state.obStep >= OB_STEPS.length) {
-    dismissOnboarding();
-    return;
-  }
-  updateOnboardingUI();
-}
-function dismissOnboarding() {
-  document.getElementById('onboardingCard').classList.add('hidden');
-}
-function updateOnboardingUI() {
-  const s = OB_STEPS[state.obStep];
-  document.getElementById('obStepLabel').textContent = s.label;
-  document.getElementById('obTitle').textContent = s.title;
-  document.getElementById('obBody').textContent = s.body;
-  document.getElementById('obNextBtn').textContent = state.obStep === OB_STEPS.length - 1 ? '開始探索 🌿' : '下一步 →';
-  document.getElementById('obDots').innerHTML = OB_STEPS.map((_, i) =>
-    `<span class="${i===state.obStep?'w-4 bg-emerald-600':'w-1.5 ui-divider'} h-1.5 rounded-full transition-all"></span>`
-  ).join('');
-}
+  <!-- QUICK GLOSSARY MODAL (For inline term links) -->
+  <div class="modal-backdrop" id="glossaryModal" role="dialog" aria-modal="true" aria-labelledby="glossaryModalTitle">
+    <div class="modal-dialog" style="max-width:460px;">
+      <div class="modal-head">
+        <h2 class="modal-title" id="glossaryModalTitle">3 秒白話翻譯</h2>
+        <button type="button" class="modal-close" data-close-modal="glossaryModal" aria-label="關閉">✕</button>
+      </div>
+      <div class="modal-body" id="glossaryModalBody"></div>
+    </div>
+  </div>
 
-function showToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.remove('hidden');
-  clearTimeout(window._toastTimer);
-  window._toastTimer = setTimeout(() => t.classList.add('hidden'), 3200);
-}
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-// ============================================================================
-// 14. RESIZE, THEME SYNC & BOOTSTRAP
-// ============================================================================
-function syncUiTheme() {
-  const probe = document.createElement('div');
-  probe.style.backgroundColor = 'var(--card, #ffffff)';
-  probe.style.display = 'none';
-  document.body.appendChild(probe);
-  const bg = getComputedStyle(probe).backgroundColor;
-  document.body.removeChild(probe);
-  const m = bg.match(/\d+/g);
-  let isDark = false;
-  if (m && m.length >= 3) {
-    const lum = (0.299 * +m[0] + 0.587 * +m[1] + 0.114 * +m[2]) / 255;
-    isDark = lum < 0.5;
-  }
-  document.documentElement.dataset.uiTheme = isDark ? 'dark' : 'light';
-}
-
-function handleResize() {
-  W = window.innerWidth;
-  H = window.innerHeight;
-  DPR = Math.min(window.devicePixelRatio || 1, 2);
-  canvas.width = Math.floor(W * DPR);
-  canvas.height = Math.floor(H * DPR);
-  canvas.style.width = W + 'px';
-  canvas.style.height = H + 'px';
-  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-  toggleDrawer(state.drawerOpen);
-}
-
-window.addEventListener('resize', handleResize);
-window.addEventListener('themechange', syncUiTheme);
-
-syncUiTheme();
-handleResize();
-resetCamera();
-updateClockUI();
-renderDrawerContent();
-document.getElementById('walkerCountLabel').textContent = `${walkers.length}人在園區`;
-requestAnimationFrame(render);
-</script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
