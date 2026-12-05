@@ -200,7 +200,7 @@
 
   <!-- TOP-RIGHT FLOATING VIEW CONTROLS -->
   <div id="mapTools" class="fixed top-3 right-3 z-20 hidden sm:flex items-center gap-1.5 transition-all duration-300">
-    <button onclick="toggleLabels()" id="btnLabels" class="pill-active glass-pill text-xs font-bold px-2.5 py-1.5 rounded-xl transition">名牌</button>
+    <button onclick="toggleLabels()" id="btnLabels" class="pill-active glass-pill text-xs font-bold px-2.5 py-1.5 rounded-xl transition" title="顯示／隱藏各園區主題名稱">主題</button>
     <button onclick="toggleSynergies()" id="btnSynergies" class="pill-active glass-pill text-xs font-bold px-2.5 py-1.5 rounded-xl transition">協作線</button>
     <button onclick="togglePause()" id="btnPause" class="glass-pill text-xs font-bold px-2.5 py-1.5 rounded-xl transition">暫停</button>
     <button onclick="takeSnapshot()" class="glass-pill text-xs font-bold px-2.5 py-1.5 rounded-xl transition" title="匯出田尾方舟藍圖明信片">📸 拍照</button>
@@ -262,7 +262,7 @@
 
     <!-- Mobile Quick Map Toggles inside Drawer Footer -->
     <div class="sm:hidden px-3 py-2 border-t ui-border flex items-center justify-between gap-1.5 shrink-0">
-      <button onclick="toggleLabels()" class="ui-btn text-xs font-bold px-2.5 py-1.5 rounded-lg">名牌開關</button>
+      <button onclick="toggleLabels()" class="ui-btn text-xs font-bold px-2.5 py-1.5 rounded-lg" title="顯示／隱藏各園區主題名稱">主題開關</button>
       <button onclick="toggleSynergies()" class="ui-btn text-xs font-bold px-2.5 py-1.5 rounded-lg">協作線開關</button>
       <button onclick="takeSnapshot()" class="ui-btn text-xs font-bold px-2.5 py-1.5 rounded-lg">📸 拍照</button>
     </div>
