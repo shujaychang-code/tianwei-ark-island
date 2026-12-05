@@ -810,6 +810,27 @@
       closeModal(el.dataset.closeModal);
     }
 
+    if (el.dataset.heroScene) {
+      const scene = el.dataset.heroScene;
+      const stage = document.getElementById('heroStage');
+      if (stage) stage.dataset.scene = scene;
+      document.querySelectorAll('[data-hero-scene]').forEach(btn => {
+        const active = btn.dataset.heroScene === scene;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      const cap = document.getElementById('heroSceneCaption');
+      const mcap = document.getElementById('heroSceneMobileCap');
+      if (scene === 'night') {
+        if (cap) cap.textContent = '星光視角｜南非 Kirstenbosch 式草地音樂會 × 夜宿田尾花海二日慢旅';
+        if (mcap) mcap.textContent = '✨ 星光視角｜發光玻璃巨蛋 × 草地音樂會，把 2 小時快閃變 2 天 1 夜';
+      } else {
+        if (cap) cap.textContent = '晨光視角｜透明巨蛋室內空中步道 × 降溫 2–8°C 綠蔭單車慢旅';
+        if (mcap) mcap.textContent = '☀️ 晨光視角｜點上方「星光音樂會之夜」預覽夜晚發光巨蛋';
+      }
+      return;
+    }
+
     if (el.dataset.mythPick) {
       pickMyth(el.dataset.mythPick, Number(el.dataset.optIdx));
       return;

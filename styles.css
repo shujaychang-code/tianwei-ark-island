@@ -334,93 +334,268 @@ a:hover {
 }
 
 /* ==========================================================================
-   HERO SECTION (Stage 0)
+   HERO SECTION (Stage 0 — Cinematic Full-Bleed Architectural Vision)
    ========================================================================== */
 .hero {
-  padding: 36px 0 48px;
   border-bottom: 1px solid var(--line);
+  background: var(--bg);
 }
 
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 28px;
-  align-items: center;
+.hero-stage {
+  position: relative;
+  background: #0a241b;
+  color: #ffffff;
+  overflow: hidden;
+}
+
+/* Mobile-first: unobstructed architectural showcase above copy */
+.hero-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #081c15;
+}
+
+.hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% center;
+  transition: opacity 0.75s ease, transform 1.2s ease;
+}
+
+.hero-img--day {
+  opacity: 1;
+  transform: scale(1.01);
+}
+
+.hero-img--night {
+  opacity: 0;
+  transform: scale(1.03);
+}
+
+.hero-stage[data-scene="night"] .hero-img--day {
+  opacity: 0;
+  transform: scale(1.03);
+}
+
+.hero-stage[data-scene="night"] .hero-img--night {
+  opacity: 1;
+  transform: scale(1.01);
+}
+
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 36, 27, 0.08) 0%, rgba(10, 36, 27, 0.04) 55%, rgba(10, 36, 27, 0.85) 100%);
+  pointer-events: none;
+}
+
+/* Interactive Day / Starlight Switcher Pill */
+.hero-scene-dock {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.scene-switcher {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(9, 28, 21, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+  gap: 4px;
+}
+
+.scene-btn {
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 999px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
+}
+
+.scene-btn:hover {
+  color: #ffffff;
+}
+
+.scene-btn.is-active {
+  background: #f6f3ec;
+  color: var(--forest);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+}
+
+.scene-caption {
+  display: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: rgba(9, 28, 21, 0.68);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.76rem;
+  color: rgba(246, 243, 236, 0.92);
+  max-width: 440px;
+}
+
+/* Hero Copy Container */
+.hero-content-wrap {
+  position: relative;
+  z-index: 3;
+  padding: 28px 0 34px;
+}
+
+.hero-copy {
+  max-width: 580px;
 }
 
 .hero-kicker {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--forest-mid);
-  margin-bottom: 10px;
+  color: #e6c281;
+  margin-bottom: 12px;
 }
 
 .hero-title {
   font-family: var(--font-serif);
-  font-size: clamp(1.85rem, 3.6vw, 2.65rem);
+  font-size: clamp(1.9rem, 3.8vw, 2.95rem);
   font-weight: 800;
-  line-height: 1.26;
+  line-height: 1.24;
   letter-spacing: -0.01em;
   margin: 0 0 16px;
-  color: var(--forest);
+  color: #ffffff;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.28);
+}
+
+.hero-title-accent {
+  color: #f3d79e;
 }
 
 .hero-lead {
-  font-size: 1.04rem;
-  color: var(--ink-secondary);
+  font-size: 1rem;
+  line-height: 1.75;
+  color: rgba(244, 241, 234, 0.9);
   margin: 0 0 24px;
-  max-width: 58ch;
+  max-width: 50ch;
 }
 
 .hero-cta-row {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 
-.hero-note {
-  font-size: 0.84rem;
-  color: var(--ink-muted);
+.btn-hero-primary {
+  background: #f6f3ec;
+  color: var(--forest);
+  border-color: #f6f3ec;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+}
+
+.btn-hero-primary:hover {
+  background: #ffffff;
+  color: #08291f;
+}
+
+.btn-hero-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.32);
+  backdrop-filter: blur(8px);
+}
+
+.btn-hero-secondary:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.65);
+  color: #ffffff;
+}
+
+.btn-hero-ghost {
+  background: transparent;
+  color: rgba(246, 243, 236, 0.84);
+  border-color: transparent;
+}
+
+.btn-hero-ghost:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.hero-scene-mobile-cap {
+  font-size: 0.8rem;
+  color: #d3e4db;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* Credibility & Scale Band directly beneath the Cinema Hero */
+.hero-authority {
+  padding: 28px 0 40px;
+}
+
+.benchmark-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 14px;
-}
-
-.hero-figure {
-  position: relative;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
+  justify-content: space-between;
+  gap: 10px 20px;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
   background: var(--surface);
   border: 1px solid var(--line);
-  box-shadow: var(--shadow-lg);
+  margin-bottom: 16px;
+  font-size: 0.84rem;
 }
 
-.hero-figure img {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
+.benchmark-label {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--amber);
+  text-transform: uppercase;
+  flex-shrink: 0;
 }
 
-.hero-caption {
-  padding: 12px 16px;
-  background: var(--surface);
-  border-top: 1px solid var(--line);
-  font-size: 0.8rem;
-  color: var(--ink-muted);
+.benchmark-items {
   display: flex;
-  justify-content: space-between;
-  gap: 12px;
   flex-wrap: wrap;
+  gap: 8px 18px;
+  color: var(--ink-secondary);
+  font-weight: 600;
+}
+
+.benchmark-items span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.benchmark-items strong {
+  color: var(--forest);
 }
 
 /* 4 Anchor Metrics Strip */
 .anchor-strip {
-  margin-top: 32px;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 12px;
@@ -430,29 +605,29 @@ a:hover {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
-  padding: 16px 18px;
+  padding: 18px 20px;
   box-shadow: var(--shadow-sm);
 }
 
 .anchor-num {
   font-family: var(--font-serif);
-  font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+  font-size: clamp(1.4rem, 2.4vw, 1.85rem);
   font-weight: 800;
   color: var(--forest);
   line-height: 1.2;
 }
 
 .anchor-label {
-  font-size: 0.86rem;
-  font-weight: 700;
+  font-size: 0.88rem;
+  font-weight: 800;
   color: var(--ink);
-  margin-top: 4px;
+  margin-top: 5px;
 }
 
 .anchor-sub {
-  font-size: 0.78rem;
+  font-size: 0.79rem;
   color: var(--ink-muted);
-  margin-top: 2px;
+  margin-top: 3px;
 }
 
 /* ==========================================================================
@@ -1955,12 +2130,38 @@ input[type="range"].ark-range::-webkit-slider-thumb {
   .nav-links {
     display: flex;
   }
-  .hero {
-    padding: 52px 0 60px;
+  .hero-stage {
+    min-height: clamp(560px, 76vh, 720px);
+    display: flex;
+    align-items: center;
   }
-  .hero-grid {
-    grid-template-columns: 0.96fr 1.08fr;
-    gap: 36px;
+  .hero-media {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+    height: 100%;
+  }
+  .hero-scrim {
+    background:
+      linear-gradient(96deg, rgba(8, 28, 21, 0.90) 0%, rgba(8, 28, 21, 0.74) 38%, rgba(8, 28, 21, 0.24) 64%, rgba(8, 28, 21, 0.08) 100%),
+      linear-gradient(180deg, rgba(8, 28, 21, 0.16) 0%, rgba(8, 28, 21, 0) 35%, rgba(8, 28, 21, 0.45) 100%);
+  }
+  .hero-content-wrap {
+    width: 100%;
+    padding: 64px 0 72px;
+  }
+  .hero-copy {
+    max-width: 560px;
+  }
+  .hero-scene-dock {
+    right: max(24px, calc((100vw - var(--max-w)) / 2 + 20px));
+    bottom: 24px;
+  }
+  .scene-caption {
+    display: block;
+  }
+  .hero-scene-mobile-cap {
+    display: none;
   }
   .gov-trio {
     grid-template-columns: repeat(3, 1fr);
