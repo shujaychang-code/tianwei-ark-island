@@ -2127,9 +2127,28 @@ input[type="range"].ark-range::-webkit-slider-thumb {
 }
 
 @media (min-width: 960px) {
+  .brand {
+    flex-shrink: 0;
+  }
   .nav-links {
     display: flex;
   }
+}
+
+@media (min-width: 960px) and (max-width: 1120px) {
+  .brand-sub {
+    display: none;
+  }
+  .nav-links {
+    gap: 2px;
+  }
+  .nav-link {
+    font-size: 0.78rem;
+    padding: 5px 7px;
+  }
+}
+
+@media (min-width: 960px) {
   .hero-stage {
     min-height: clamp(560px, 76vh, 720px);
     display: flex;

@@ -1,6 +1,7 @@
 # 田尾方舟-國家植物園計畫（KOL 漸進式互動導覽）
 
 > **線上網址**：https://shujaychang-code.github.io/tianwei-ark-island/  
+> **100 問專頁**：https://shujaychang-code.github.io/tianwei-ark-island/faq100.html  
 > **短網址**：https://is.gd/tianweiark
 
 ## 專案定位
@@ -16,13 +17,18 @@
 4. **Stage 04｜3 秒白話翻譯機 & BGCI 四期路線**：用生活比喻解說專有名詞與 115 年起四期落地時程。
 5. **Stage 05｜KOL 切角生成器與彈藥庫**：針對財經商模、ESG 永續、園藝科普、公共政策、旅遊美學、親子療癒 6 大領域，一鍵產出開場金句、精準數據、留言區尖銳質疑神回覆與 60 秒腳本大綱。
 6. **Fact-Check Vault｜深潛查證庫**：完整收錄 15 大核心主題、88 項規劃細項與 24 條跨領域協作線，支援即時關鍵字搜尋與 FLORA 構面篩選。
+7. **《田尾方舟 100 問》（`faq100.html`）**：專為一知半解民眾與社群回覆設計的 8 大分類、100 題白話問答頁，含「先測你懂幾成」隨機 5 題是非小考、同義字搜尋（如公墓／肥貓／圖利／塞車／門票）、網友最尖銳 TOP 10 篩選、單題直達網址（`#Q001`–`#Q100`）與一鍵複製回覆。
 
 ## 檔案結構
 
 - `index.html`：主頁面（語意化 HTML5、SEO / Open Graph 設定）
 - `styles.css`：純 Vanilla CSS 植物誌互動設計系統（響應式桌機／手機版面）
-- `data.js`：單一真實資料層（迷思、沙盒、白話辭典、KOL 彈藥庫、15 主題／88 細項／24 協作線）
-- `app.js`：零相依原生 JavaScript 互動引擎
-- `hero-ark.jpg`：首屏建築生態願景插畫
+- `data.js`：主頁面單一真實資料層（迷思、沙盒、白話辭典、KOL 彈藥庫、15 主題／88 細項／24 協作線）
+- `app.js`：主頁面零相依原生 JavaScript 互動引擎
+- `faq100.html`：《田尾方舟 100 問》獨立問答頁
+- `faq-data.js`：100 問資料層（8 大分類、100 題白話問答、14 題是非測驗題庫）
+- `faq.js`：100 問互動引擎（搜尋高亮、TOP 10 篩選、單題直達深連結、一鍵複製回覆、隨機 5 題小考）
+- `faq.css`：100 問頁面樣式（沿用 `styles.css` 設計 Token）
+- `hero-ark.jpg`、`hero-ark-night.jpg`：首屏透明巨蛋溫室晨光／星光夜景願景示意圖
 - `og-cover.jpg`、`tianwei-ark-animated.gif`：社群分享預覽圖與動態圖
 - `legacy-island.html`：原版 3D 六角浮島地圖備份
