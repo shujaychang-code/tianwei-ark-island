@@ -168,24 +168,26 @@ a:hover {
 .brand-text {
   display: flex;
   flex-direction: column;
-  line-height: 1.2;
+  line-height: 1.16;
+  gap: 1px;
   min-width: 0;
 }
 
 .brand-title {
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: 1rem;
-  letter-spacing: 0.02em;
+  font-size: 1.04rem;
+  letter-spacing: 0.04em;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .brand-sub {
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
+  font-family: var(--font-serif);
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
   color: var(--forest-mid);
   white-space: nowrap;
   overflow: hidden;
@@ -205,10 +207,11 @@ a:hover {
     border-radius: 9px;
   }
   .brand-title {
-    font-size: 0.96rem;
+    font-size: 0.98rem;
   }
   .brand-sub {
-    font-size: 0.68rem;
+    font-size: 0.82rem;
+    letter-spacing: 0.03em;
   }
   .nav-actions {
     gap: 6px;
