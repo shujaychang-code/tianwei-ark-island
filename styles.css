@@ -2287,10 +2287,20 @@ input[type="range"].ark-range::-webkit-slider-thumb {
    FOOTER
    ========================================================================== */
 .site-footer {
-  padding: 32px 0 84px;
+  padding: 24px 0 68px;
   background: var(--forest);
   color: #e6efe9;
   font-size: 0.86rem;
+}
+
+.site-footer--compact {
+  padding: 12px 0 52px;
+}
+
+@media (min-width: 720px) {
+  .site-footer--compact {
+    padding: 14px 0;
+  }
 }
 
 .footer-inner {
