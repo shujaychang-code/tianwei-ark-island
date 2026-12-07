@@ -254,8 +254,8 @@
     }
   }
 
-  /* ---------------- Quiz ---------------- */
-  var quiz = { picks: [], idx: 0, answers: [] };
+  /* ---------------- Quiz (non-repeating shuffled deck) ---------------- */
+  var quiz = { deck: [], picks: [], idx: 0, answers: [], lastRefs: [] };
   var quizBody = $('faqQuizBody');
   var quizDots = $('faqQuizDots');
 
@@ -269,7 +269,17 @@
   }
 
   function startQuiz() {
-    quiz.picks = shuffle(DATA.quiz).slice(0, QUIZ_LEN);
+    if (quiz.deck.length < QUIZ_LEN) {
+      var prev = quiz.lastRefs;
+      var inDeck = {};
+      quiz.deck.forEach(function (q) { inDeck[q.ref] = true; });
+      var pool = shuffle(DATA.quiz).filter(function (q) { return !inDeck[q.ref]; });
+      var fresh = pool.filter(function (q) { return prev.indexOf(q.ref) === -1; });
+      var recent = pool.filter(function (q) { return prev.indexOf(q.ref) !== -1; });
+      quiz.deck = quiz.deck.concat(fresh).concat(recent);
+    }
+    quiz.picks = quiz.deck.splice(0, QUIZ_LEN);
+    quiz.lastRefs = quiz.picks.map(function (q) { return q.ref; });
     quiz.idx = 0;
     quiz.answers = [];
     renderQuiz();
@@ -335,13 +345,17 @@
       return '<li><span>' + (quiz.answers[i] ? '✅' : '❌') + '</span><span>' + esc(q.st) +
         '（' + (q.ans ? '對' : '錯') + '）</span><a href="#' + q.ref + '">' + q.ref + ' ↓</a></li>';
     }).join('');
+    var rem = quiz.deck.length;
+    var nextLabel = rem >= QUIZ_LEN
+      ? '🔄 再測 5 題（還有 ' + rem + ' 題未測）'
+      : '🔄 ' + DATA.quiz.length + ' 題全破！重新洗牌再測 5 題';
     quizBody.innerHTML =
       '<div class="faq-quiz-card faq-quiz-result">' +
         '<div class="faq-quiz-score">' + score + '<small> / ' + QUIZ_LEN + '</small></div>' +
         '<p class="faq-quiz-comment">你懂了約 ' + pct + '%　' + comment + '</p>' +
         '<ul class="faq-quiz-review">' + review + '</ul>' +
         '<div class="faq-quiz-foot" style="justify-content:center">' +
-          '<button type="button" class="btn btn-primary btn-sm" data-quiz-restart>🔄 再測 5 題</button>' +
+          '<button type="button" class="btn btn-primary btn-sm" data-quiz-restart>' + nextLabel + '</button>' +
           '<button type="button" class="btn btn-secondary btn-sm" data-quiz-share>📤 分享測驗給朋友</button>' +
         '</div>' +
       '</div>';

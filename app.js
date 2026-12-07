@@ -88,7 +88,7 @@
   const FAQ = window.FAQ_DATA || null;
   const FAQ_PAGE_URL = 'https://shujaychang-code.github.io/tianwei-ark-island/faq100.html';
   const faqById = FAQ ? Object.fromEntries(FAQ.items.map(i => [i.id, i])) : {};
-  const homeQuiz = { picks: [], idx: 0, answers: [] };
+  const homeQuiz = { deck: [], picks: [], idx: 0, answers: [], lastRefs: [] };
   const openHubFaqIds = new Set();
 
   function escHtml(str) {
@@ -110,7 +110,16 @@
 
   function startHomeQuiz() {
     if (!FAQ || !document.getElementById('homeQuizBody')) return;
-    homeQuiz.picks = shuffleArr(FAQ.quiz).slice(0, 5);
+    if (homeQuiz.deck.length < 5) {
+      const prev = new Set(homeQuiz.lastRefs);
+      const inDeck = new Set(homeQuiz.deck.map(q => q.ref));
+      const pool = shuffleArr(FAQ.quiz).filter(q => !inDeck.has(q.ref));
+      const fresh = pool.filter(q => !prev.has(q.ref));
+      const recent = pool.filter(q => prev.has(q.ref));
+      homeQuiz.deck = homeQuiz.deck.concat(fresh, recent);
+    }
+    homeQuiz.picks = homeQuiz.deck.splice(0, 5);
+    homeQuiz.lastRefs = homeQuiz.picks.map(q => q.ref);
     homeQuiz.idx = 0;
     homeQuiz.answers = [];
     renderHomeQuiz();
@@ -143,12 +152,17 @@
           : pct >= 60
           ? '🌿 懂了大半！看看下方尖銳 TOP 10 或進完整 100 問補齊細節。'
           : '🌱 很多人都跟你一樣一知半解——下面尖銳 TOP 10 與完整 100 問就是為你準備的。';
+      const rem = homeQuiz.deck.length;
+      const nextLabel =
+        rem >= 5
+          ? `🔄 再測 5 題（還有 ${rem} 題未測）`
+          : `🔄 ${FAQ.quiz.length} 題全破！重新洗牌再測 5 題`;
       body.innerHTML = `
         <div class="hub-quiz-card hub-quiz-result">
           <div class="hub-quiz-score">${score}<small> / 5</small></div>
           <p style="font-weight:700;margin:8px 0 14px;">你懂了約 ${pct}%　${msg}</p>
           <div class="hub-quiz-foot" style="justify-content:center;">
-            <button type="button" class="btn btn-primary btn-sm" data-home-quiz-restart>🔄 再測 5 題</button>
+            <button type="button" class="btn btn-primary btn-sm" data-home-quiz-restart>${nextLabel}</button>
             <a href="faq100.html" class="btn btn-secondary btn-sm">前往完整 100 問 →</a>
           </div>
         </div>
