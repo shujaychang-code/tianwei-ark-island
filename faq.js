@@ -147,7 +147,7 @@
         '<p class="faq-answer">' + highlight(it.a) + '</p>' +
         '<p class="faq-basis"><b>依據：</b>' + highlight(it.b) + '</p>' +
         '<div class="faq-actions">' +
-          '<a class="btn btn-ghost btn-sm" href="index.html#stage-vault">深入研究 88 項細項 ↗</a>' +
+          '<a class="btn btn-ghost btn-sm" href="index.html#stage-vault">深度解讀 88 項細項 ↗</a>' +
         '</div>' +
       '</div>' +
     '</article>';
