@@ -1177,11 +1177,17 @@
   // Floating back-to-top pill
   const homeFloatingNav = document.getElementById('homeFloatingNav');
   const homeBackTop = document.getElementById('homeBackTop');
+  const siteFooter = document.querySelector('.site-footer');
   if (homeFloatingNav) {
     const syncHomeFloatingNav = () => {
       homeFloatingNav.classList.toggle('is-visible', window.scrollY > 360);
+      if (siteFooter) {
+        const overlap = Math.max(0, window.innerHeight - siteFooter.getBoundingClientRect().top);
+        homeFloatingNav.style.setProperty('--footer-lift', overlap > 0 ? `${Math.ceil(overlap)}px` : '0px');
+      }
     };
     window.addEventListener('scroll', syncHomeFloatingNav, { passive: true });
+    window.addEventListener('resize', syncHomeFloatingNav, { passive: true });
     syncHomeFloatingNav();
   }
   if (homeBackTop) {
