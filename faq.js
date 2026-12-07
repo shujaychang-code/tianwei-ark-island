@@ -94,13 +94,6 @@
     }
   }
 
-  function replyText(it) {
-    return '【田尾方舟 100 問｜' + it.id + '】' + it.q + '\n' +
-      '👉 ' + it.s + '\n' +
-      it.a + '\n' +
-      '（依據：' + it.b + '）\n' +
-      '🔗 ' + PAGE_URL + '#' + it.id;
-  }
 
   /* ---------------- Filtering ---------------- */
   function matches(it) {
@@ -154,8 +147,6 @@
         '<p class="faq-answer">' + highlight(it.a) + '</p>' +
         '<p class="faq-basis"><b>依據：</b>' + highlight(it.b) + '</p>' +
         '<div class="faq-actions">' +
-          '<button type="button" class="btn btn-primary btn-sm" data-faq-copy="' + it.id + '">📋 一鍵複製回覆</button>' +
-          '<button type="button" class="btn btn-secondary btn-sm" data-faq-link="' + it.id + '">🔗 複製單題連結</button>' +
           '<a class="btn btn-ghost btn-sm" href="index.html#stage-vault">查證 88 項細項 ↗</a>' +
         '</div>' +
       '</div>' +
@@ -387,7 +378,7 @@
   });
 
   document.addEventListener('click', function (e) {
-    var t = e.target.closest('[data-faq-cat],[data-faq-toggle],[data-faq-copy],[data-faq-link],[data-faq-reset],[data-faq-expand],[data-quiz-answer],[data-quiz-next],[data-quiz-restart],[data-quiz-share],[data-faq-share],#faqTopToggle,#faqSearchClear,#faqBackTop,a[href^="#Q"]');
+    var t = e.target.closest('[data-faq-cat],[data-faq-toggle],[data-faq-reset],[data-faq-expand],[data-quiz-answer],[data-quiz-next],[data-quiz-restart],[data-quiz-share],[data-faq-share],#faqTopToggle,#faqSearchClear,#faqBackTop,a[href^="#Q"]');
     if (!t) return;
 
     if (t.matches('a[href^="#Q"]')) {
@@ -434,14 +425,6 @@
       var willOpen = !state.open[tid];
       setOpen(tid, willOpen);
       if (willOpen) history.replaceState(null, '', '#' + tid);
-      return;
-    }
-    if (t.hasAttribute('data-faq-copy')) {
-      copyText(replyText(itemMap[t.getAttribute('data-faq-copy')]), '📋 已複製回覆，可直接貼到留言或 LINE');
-      return;
-    }
-    if (t.hasAttribute('data-faq-link')) {
-      copyText(PAGE_URL + '#' + t.getAttribute('data-faq-link'), '🔗 已複製單題直達連結');
       return;
     }
     if (t.hasAttribute('data-quiz-answer')) {

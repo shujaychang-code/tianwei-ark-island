@@ -246,8 +246,7 @@
               <p class="hub-faq-ans">${escHtml(it.a)}</p>
               <p class="hub-faq-basis"><strong>依據：</strong>${escHtml(it.b)}</p>
               <div class="hub-faq-actions">
-                <button type="button" class="btn btn-primary btn-sm" data-hub-faq-copy="${it.id}">📋 一鍵複製回覆</button>
-                <a href="faq100.html#${it.id}" class="btn btn-secondary btn-sm">🔗 單題直達 ↗</a>
+                <a href="faq100.html#${it.id}" class="btn btn-secondary btn-sm">在 100 問中查看 ↗</a>
               </div>
             </div>
           </article>
@@ -986,15 +985,6 @@
       else openHubFaqIds.add(id);
       markMilestone('myth');
       renderHomeFaqHub();
-      return;
-    }
-
-    if (el.dataset.hubFaqCopy) {
-      const it = faqById[el.dataset.hubFaqCopy];
-      if (it) {
-        const text = `【田尾方舟 100 問｜${it.id}】${it.q}\n👉 ${it.s}\n${it.a}\n（依據：${it.b}）\n🔗 ${FAQ_PAGE_URL}#${it.id}`;
-        copyText(text, '📋 已複製回覆，可直接貼到留言或 LINE');
-      }
       return;
     }
 
