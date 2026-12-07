@@ -45,13 +45,11 @@
       </a>
 
       <nav class="nav-links" aria-label="章節導覽">
-        <a class="nav-link" href="#stage-myths">01 破迷思</a>
-        <a class="nav-link" href="#stage-compare">02 看痛點</a>
-        <a class="nav-link" href="#stage-sandboxes">03 玩機制</a>
-        <a class="nav-link" href="#stage-glossary">04 白話辭典</a>
-        <a class="nav-link" href="#stage-kol">05 KOL 彈藥庫</a>
-        <a class="nav-link" href="#stage-vault">查證庫 (88項)</a>
-        <a class="nav-link" href="faq100.html">❓100 問</a>
+        <a class="nav-link" href="#stage-faq-hub">01 100 問精華</a>
+        <a class="nav-link" href="#stage-sandboxes">02 互動模擬器</a>
+        <a class="nav-link" href="#stage-kol">03 創作素材</a>
+        <a class="nav-link" href="#stage-vault">04 查證庫 (88項)</a>
+        <a class="nav-link" href="faq100.html">❓ 完整 100 問</a>
       </nav>
 
       <div class="nav-actions">
@@ -105,9 +103,8 @@
                 走進透明巨蛋，仰望 989 種台灣原生植物的百年森林與空中步道；步出溫室，在降溫 8°C 的林蔭花道吹風慢騎、夜宿花海聽一場星光草地音樂會——這不只是一座植物園，而是讓世界重新看見台灣的綠色名片。
               </p>
               <div class="hero-cta-row">
-                <a href="#stage-myths" class="btn btn-hero-primary">3 分鐘看懂如何實現 ↓</a>
-                <a href="#stage-kol" class="btn btn-hero-secondary">KOL 切角彈藥庫</a>
-                <a href="faq100.html" class="btn btn-hero-ghost">一知半解？看 100 問 ↗</a>
+                <a href="faq100.html" class="btn btn-hero-primary">一知半解？看 100 問 →</a>
+                <a href="#stage-sandboxes" class="btn btn-hero-secondary">玩互動模擬器 ↓</a>
               </div>
               <div class="hero-scene-mobile-cap" id="heroSceneMobileCap">
                 ☀️ 晨光視角｜點上方「星夜」預覽夜晚發光巨蛋
@@ -157,78 +154,80 @@
     </section>
 
     <!-- ====================================================================
-         STAGE 1: 4 MYTH-BUSTER CARDS (Predict-Observe-Explain)
+         STAGE 1: 100 問精華入口 (5-Question Quiz + Sharpest TOP 10 + Full 100 Entry)
          ==================================================================== -->
-    <section class="section" id="stage-myths">
+    <section class="section" id="stage-faq-hub">
       <div class="container">
         <div class="section-header">
-          <div class="stage-eyebrow">STAGE 01 · 破除刻板印象 <span class="stage-time">約 30 秒</span></div>
-          <h2 class="section-title">先別急著看政策！猜猜這 4 個最多人質疑的問題</h2>
+          <div class="stage-eyebrow">STAGE 01 · 100 問精華入口 <span class="stage-time">最直接看懂計畫</span></div>
+          <h2 class="section-title">先測你懂幾成，或直接看網友最尖銳 10 問</h2>
           <p class="section-desc">
-            公墓旁邊誰敢去？會不會變 2002 花博翻版？會不會搶花農生意？點選你的直覺答案，立刻翻開計畫背後的真實設計。
+            公墓旁邊誰敢去？錢從哪裡來？會不會變蚊子館、肥貓單位、搶花農生意？這裡精選《田尾方舟 100 問》最常被質疑的核心問題，每題先給一句白話結論。
           </p>
         </div>
 
-        <div class="myth-progress">
-          <strong id="mythCount">已揭曉 0 / 4 個關鍵真相</strong>
-          <button type="button" class="btn btn-secondary btn-sm" id="btnRevealAllMyths">一次展開全部 4 題真相</button>
-          <a href="faq100.html#top10" class="btn btn-ghost btn-sm">還有疑問？看網友最尖銳 TOP 10 ↗</a>
-        </div>
-
-        <div class="myth-grid" id="mythGrid"></div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         STAGE 2: BEFORE VS AFTER PARADIGM SHIFT
-         ==================================================================== -->
-    <section class="section section--alt" id="stage-compare">
-      <div class="container">
-        <div class="section-header">
-          <div class="stage-eyebrow">STAGE 02 · 看懂為何非做不可 <span class="stage-time">約 45 秒</span></div>
-          <h2 class="section-title">為什麼台灣與田尾現在需要「田尾方舟」？</h2>
-          <p class="section-desc">
-            田尾早有全台最強的 1,002 公頃花卉聚落，卻面臨紅海削價、夏天太曬與缺工危機。切換下方開關，直觀對比「維持現況」與「導入方舟後」的四大翻轉。
-          </p>
-        </div>
-
-        <div class="compare-toolbar">
-          <div class="segmented" role="group" aria-label="切換現況與解方">
-            <button type="button" class="seg-btn is-active" data-compare-global="before" data-mode="before">🔴 先看現況痛點（沒做會怎樣）</button>
-            <button type="button" class="seg-btn" data-compare-global="after" data-mode="after">🟢 切換田尾方舟解方（做了變怎樣）</button>
+        <!-- Compact 5-question Quiz powered by faq-data.js -->
+        <div class="hub-quiz" id="homeQuizBox">
+          <div class="hub-quiz-head">
+            <div>
+              <h3 class="hub-quiz-title">✏️ 先測你懂幾成？（隨機 5 題是非題）</h3>
+              <p class="hub-quiz-sub">答完立刻看一句白話真相，點題號直達完整說明與依據。</p>
+            </div>
+            <div class="hub-quiz-dots" id="homeQuizDots" aria-hidden="true"></div>
           </div>
-          <span style="font-size:0.82rem;color:var(--ink-muted);">提示：也可單獨翻轉任一張卡片做對照</span>
+          <div id="homeQuizBody" aria-live="polite"></div>
         </div>
 
-        <div class="compare-grid" id="compareGrid"></div>
+        <!-- Sharpest TOP 10 Accordion Preview -->
+        <div class="hub-top-head">
+          <div>
+            <h3 class="hub-top-title">🔥 網友最尖銳 TOP 10 精選</h3>
+            <p class="hub-top-sub">點開任一題看白話結論與依據，也可一鍵複製回覆貼到留言區或 LINE。</p>
+          </div>
+          <a href="faq100.html#top10" class="btn btn-secondary btn-sm">在 100 問專頁開啟 TOP 10 ↗</a>
+        </div>
+        <div class="hub-top-grid" id="homeTop10Grid"></div>
+
+        <!-- 8-Category Gateway Banner to full faq100.html -->
+        <div class="hub-banner">
+          <div class="hub-banner-copy">
+            <div class="hub-banner-kicker">完整 8 大分類 × 100 題白話問答</div>
+            <h3 class="hub-banner-title">想查門票、交通、環評、生物炭、OECM 或縣民優惠？</h3>
+            <div class="hub-cat-pills" id="homeFaqCats" aria-label="100 問 8 大分類"></div>
+          </div>
+          <div class="hub-banner-cta">
+            <a href="faq100.html" class="btn btn-primary">進入完整《田尾方舟 100 問》→</a>
+            <span class="hub-banner-note">支援關鍵字搜尋・單題直達網址・一鍵複製回覆</span>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         STAGE 3: THREE INTERACTIVE MECHANISM SANDBOXES
+         STAGE 2: INTERACTIVE MECHANISM SANDBOXES + BEFORE/AFTER + 4-PHASE ROADMAP
          ==================================================================== -->
-    <section class="section" id="stage-sandboxes">
+    <section class="section section--alt" id="stage-sandboxes">
       <div class="container">
         <div class="section-header">
-          <div class="stage-eyebrow">STAGE 03 · 親手玩懂三大運作引擎 <span class="stage-time">約 90 秒</span></div>
+          <div class="stage-eyebrow">STAGE 02 · 互動模擬與落地規劃 <span class="stage-time">動手驗證機制</span></div>
           <h2 class="section-title">說這麼好聽，制度、錢和利益真的跑得通嗎？</h2>
           <p class="section-desc">
-            不要只聽願景口號——親自操作下面三個互動沙盒，從<strong>治理體制</strong>、<strong>財務結構</strong>到<strong>五方利益流動</strong>，親眼驗證這套模型如何運作。
+            不要只聽願景口號——親自操作下面三個互動模擬器，再對照現況痛點與四期落地路線，眼見為憑驗證這套模型如何運轉。
           </p>
         </div>
 
         <!-- 3 Sandbox Switcher Tabs -->
         <div class="sandbox-tabs" role="tablist" aria-label="三大互動引擎切換">
           <button type="button" class="sandbox-tab is-active" role="tab" aria-selected="true" data-sandbox-tab="gov">
-            <span class="sandbox-tab-kicker">引擎 A · 體制對決</span>
+            <span class="sandbox-tab-kicker">模擬器 A · 體制對決</span>
             <span class="sandbox-tab-title">🏛️ 公務 vs. OT vs. 行政法人</span>
           </button>
           <button type="button" class="sandbox-tab" role="tab" aria-selected="false" data-sandbox-tab="finance">
-            <span class="sandbox-tab-kicker">引擎 B · 財務試算</span>
+            <span class="sandbox-tab-kicker">模擬器 B · 財務試算</span>
             <span class="sandbox-tab-title">💰 財務黃金三角模擬器</span>
           </button>
           <button type="button" class="sandbox-tab" role="tab" aria-selected="false" data-sandbox-tab="stakeholders">
-            <span class="sandbox-tab-kicker">引擎 C · 利益流動</span>
+            <span class="sandbox-tab-kicker">模擬器 C · 利益流動</span>
             <span class="sandbox-tab-title">🔄 五方共榮價值互動圖</span>
           </button>
         </div>
@@ -342,24 +341,24 @@
             <div class="stake-detail" id="stakeDetail"></div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- ====================================================================
-         STAGE 4: PLAIN-LANGUAGE GLOSSARY & 4-PHASE ROADMAP
-         ==================================================================== -->
-    <section class="section section--sage" id="stage-glossary">
-      <div class="container">
-        <div class="section-header">
-          <div class="stage-eyebrow">STAGE 04 · 3 秒白話翻譯機 &amp; 落地期程 <span class="stage-time">約 30 秒</span></div>
-          <h2 class="section-title">專有名詞太硬？用一句生活比喻瞬間秒懂</h2>
-          <p class="section-desc">
-            把計畫裡最常被問到的 8 個關鍵詞翻成觀眾聽得懂的人話，並附上 115 年起分四期務實推進的落地時間軸。
-          </p>
+        <!-- Sub-block B: Before vs. After Paradigm Shift -->
+        <div class="stage-subblock" id="stage-compare">
+          <div class="stage-subblock-head">
+            <h3 class="stage-subblock-title">🔄 為什麼非做不可？切換對比「維持現況」與「導入方舟後」</h3>
+            <p class="stage-subblock-desc">田尾早有全台最強的 1,002 公頃花卉聚落，卻面臨紅海削價、夏天太曬與缺工危機。點開關一次看懂四大翻轉：</p>
+          </div>
+          <div class="compare-toolbar">
+            <div class="segmented" role="group" aria-label="切換現況與解方">
+              <button type="button" class="seg-btn is-active" data-compare-global="before" data-mode="before">🔴 先看現況痛點（沒做會怎樣）</button>
+              <button type="button" class="seg-btn" data-compare-global="after" data-mode="after">🟢 切換田尾方舟解方（做了變怎樣）</button>
+            </div>
+            <span style="font-size:0.82rem;color:var(--ink-muted);">提示：也可單獨翻轉任一張卡片做對照</span>
+          </div>
+          <div class="compare-grid" id="compareGrid"></div>
         </div>
 
-        <div class="glossary-grid" id="glossaryGrid"></div>
-
+        <!-- Sub-block C: BGCI 4-Phase Roadmap -->
         <div class="roadmap-wrap">
           <h3 class="roadmap-title">🗓️ 不是畫大餅：BGCI 國際標準四期落地路線</h3>
           <div class="roadmap-grid" id="roadmapGrid"></div>
@@ -368,33 +367,33 @@
     </section>
 
     <!-- ====================================================================
-         STAGE 5: KOL ANGLE GENERATOR & CONTENT TOOLKIT
+         STAGE 3: MEDIA & CREATOR CONTENT TOOLKIT (Plain-language rename)
          ==================================================================== -->
-    <section class="section section--alt" id="stage-kol">
+    <section class="section section--sage" id="stage-kol">
       <div class="container">
         <div class="section-header">
-          <div class="stage-eyebrow">STAGE 05 · KOL 專屬切角生成器 <span class="stage-time">立即帶走創作素材</span></div>
-          <h2 class="section-title">選擇你的頻道領域，一鍵產出切角、數據與質疑神回覆</h2>
+          <div class="stage-eyebrow">STAGE 03 · 發文與報導素材包 <span class="stage-time">一鍵複製帶走</span></div>
+          <h2 class="section-title">想跟朋友、粉絲或讀者介紹田尾方舟？現成素材直接用</h2>
           <p class="section-desc">
-            看懂全貌後，想跟你的觀眾、粉絲或讀者聊「田尾方舟」？點選最貼近你受眾的領域，直接帶走精準開場金句、硬核數據、留言區尖銳質疑應對與 60 秒腳本大綱。
+            挑一個最貼近你受眾的主題，立刻帶走吸睛開場白、精準數據卡、留言區常見質疑回覆與 60 秒短影音／貼文腳本大綱。
           </p>
         </div>
 
-        <div class="kol-selector" id="kolSelector" role="tablist" aria-label="選擇 KOL 頻道類型"></div>
+        <div class="kol-selector" id="kolSelector" role="tablist" aria-label="選擇發文或報導主題"></div>
         <div class="kol-board" id="kolBoard"></div>
       </div>
     </section>
 
     <!-- ====================================================================
-         FACT-CHECK VAULT: ALL 15 THEMES / 88 SUB-ITEMS / 24 SYNERGIES
+         STAGE 4: FACT-CHECK VAULT (ALL 15 THEMES / 88 SUB-ITEMS / 24 SYNERGIES)
          ==================================================================== -->
     <section class="section" id="stage-vault">
       <div class="container">
         <div class="section-header">
-          <div class="stage-eyebrow">FACT-CHECK VAULT · 深潛查證庫</div>
+          <div class="stage-eyebrow">STAGE 04 · 深潛查證庫</div>
           <h2 class="section-title">想查證每條法源與細節？15 大主題 × 88 項規劃完整收錄</h2>
           <p class="section-desc">
-            我們保留了原始藍圖的每一項規劃細節與 24 條跨領域協作關係。無論你要做深度報導、政見檢驗或逐條核對，都可在這裡即時搜尋與展開查證。
+            完整保留藍圖的每一項規劃細節與 24 條跨領域協作關係。無論你要做深度報導、政見檢驗或逐條核對，都可在這裡即時搜尋與展開查證。
           </p>
         </div>
 
@@ -489,6 +488,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="data.js"></script>
+  <script src="faq-data.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

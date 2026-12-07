@@ -68,7 +68,7 @@
     appState.milestones.add(key);
     updateProgressUI();
     if (prevSize < 6 && appState.milestones.size === 6) {
-      showToast('🎉 已完成 100% 核心概念解鎖！現在可以直接帶走 KOL 創作彈藥');
+      showToast('🎉 已完成 100% 核心概念解鎖！現在可以直接帶走發文與報導素材');
     }
   }
 
@@ -83,72 +83,180 @@
   }
 
   // ========================================================================
-  // STAGE 1: MYTH BUSTER CARDS
+  // STAGE 1: 100 問精華入口 (Quiz + TOP 10 Accordion + 8-Category Gateway)
   // ========================================================================
+  const FAQ = window.FAQ_DATA || null;
+  const FAQ_PAGE_URL = 'https://shujaychang-code.github.io/tianwei-ark-island/faq100.html';
+  const faqById = FAQ ? Object.fromEntries(FAQ.items.map(i => [i.id, i])) : {};
+  const homeQuiz = { picks: [], idx: 0, answers: [] };
+  const openHubFaqIds = new Set();
+
+  function escHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function shuffleArr(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function startHomeQuiz() {
+    if (!FAQ || !document.getElementById('homeQuizBody')) return;
+    homeQuiz.picks = shuffleArr(FAQ.quiz).slice(0, 5);
+    homeQuiz.idx = 0;
+    homeQuiz.answers = [];
+    renderHomeQuiz();
+  }
+
+  function renderHomeQuizDots() {
+    const dots = document.getElementById('homeQuizDots');
+    if (!dots) return;
+    let html = '';
+    for (let i = 0; i < 5; i++) {
+      let cls = 'hub-quiz-dot';
+      if (i < homeQuiz.answers.length) cls += homeQuiz.answers[i] ? ' is-right' : ' is-wrong';
+      else if (i === homeQuiz.idx) cls += ' is-current';
+      html += `<span class="${cls}"></span>`;
+    }
+    dots.innerHTML = html;
+  }
+
+  function renderHomeQuiz() {
+    const body = document.getElementById('homeQuizBody');
+    if (!body || !FAQ) return;
+    renderHomeQuizDots();
+
+    if (homeQuiz.idx >= 5) {
+      const score = homeQuiz.answers.filter(Boolean).length;
+      const pct = Math.round((score / 5) * 100);
+      const msg =
+        pct === 100
+          ? '🌳 方舟達人！你已經可以幫朋友解惑了。'
+          : pct >= 60
+          ? '🌿 懂了大半！看看下方尖銳 TOP 10 或進完整 100 問補齊細節。'
+          : '🌱 很多人都跟你一樣一知半解——下面尖銳 TOP 10 與完整 100 問就是為你準備的。';
+      body.innerHTML = `
+        <div class="hub-quiz-card hub-quiz-result">
+          <div class="hub-quiz-score">${score}<small> / 5</small></div>
+          <p style="font-weight:700;margin:8px 0 14px;">你懂了約 ${pct}%　${msg}</p>
+          <div class="hub-quiz-foot" style="justify-content:center;">
+            <button type="button" class="btn btn-primary btn-sm" data-home-quiz-restart>🔄 再測 5 題</button>
+            <a href="faq100.html" class="btn btn-secondary btn-sm">前往完整 100 問 →</a>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    const q = homeQuiz.picks[homeQuiz.idx];
+    body.innerHTML = `
+      <div class="hub-quiz-card">
+        <div class="hub-quiz-step">第 ${homeQuiz.idx + 1} / 5 題｜是對還是錯？</div>
+        <p class="hub-quiz-st">「${escHtml(q.st)}」</p>
+        <div class="hub-quiz-actions">
+          <button type="button" class="hub-quiz-btn" data-home-quiz-ans="true">⭕ 對</button>
+          <button type="button" class="hub-quiz-btn" data-home-quiz-ans="false">❌ 錯</button>
+        </div>
+        <div id="homeQuizFeedback"></div>
+      </div>
+    `;
+  }
+
+  function answerHomeQuiz(val) {
+    if (!FAQ || homeQuiz.answers.length > homeQuiz.idx) return;
+    const q = homeQuiz.picks[homeQuiz.idx];
+    const right = val === q.ans;
+    homeQuiz.answers.push(right);
+    markMilestone('myth');
+
+    const body = document.getElementById('homeQuizBody');
+    if (body) {
+      body.querySelectorAll('[data-home-quiz-ans]').forEach(btn => {
+        btn.disabled = true;
+        if ((btn.dataset.homeQuizAns === 'true') === val) btn.classList.add('is-picked');
+      });
+    }
+
+    const ref = faqById[q.ref];
+    const fb = document.getElementById('homeQuizFeedback');
+    const last = homeQuiz.idx === 4;
+    if (fb) {
+      fb.innerHTML = `
+        <div class="hub-quiz-fb ${right ? 'is-right' : 'is-wrong'}">
+          <p class="hub-quiz-verdict">${right ? '✅ 答對了！' : '🤔 差一點！'}正確答案是「${q.ans ? '對' : '錯'}」</p>
+          ${ref ? `<p>${escHtml(ref.s)}</p>` : ''}
+          <div class="hub-quiz-foot">
+            <button type="button" class="btn btn-primary btn-sm" data-home-quiz-next>${last ? '看我的成績 →' : '下一題 →'}</button>
+            ${ref ? `<a class="btn btn-ghost btn-sm" href="faq100.html#${ref.id}">看完整解答 ${ref.id} ↗</a>` : ''}
+          </div>
+        </div>
+      `;
+    }
+    renderHomeQuizDots();
+  }
+
+  const HUB_CHEV =
+    '<svg class="hub-faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+
+  function renderHomeFaqHub() {
+    if (!FAQ) return;
+    const grid = document.getElementById('homeTop10Grid');
+    if (grid) {
+      const topItems = FAQ.items.filter(it => it.top);
+      const renderItem = it => {
+        const open = openHubFaqIds.has(it.id);
+        return `
+          <article class="hub-faq-item ${open ? 'is-open' : ''}">
+            <button type="button" class="hub-faq-q" data-hub-faq-toggle="${it.id}" aria-expanded="${open}">
+              <span class="hub-faq-id">${it.id}</span>
+              <span class="hub-faq-qtext">${escHtml(it.q)}</span>
+              ${HUB_CHEV}
+            </button>
+            <div class="hub-faq-body">
+              <p class="hub-faq-short"><span class="hub-faq-badge">白話</span><span>${escHtml(it.s)}</span></p>
+              <p class="hub-faq-ans">${escHtml(it.a)}</p>
+              <p class="hub-faq-basis"><strong>依據：</strong>${escHtml(it.b)}</p>
+              <div class="hub-faq-actions">
+                <button type="button" class="btn btn-primary btn-sm" data-hub-faq-copy="${it.id}">📋 一鍵複製回覆</button>
+                <a href="faq100.html#${it.id}" class="btn btn-secondary btn-sm">🔗 單題直達 ↗</a>
+              </div>
+            </div>
+          </article>
+        `;
+      };
+      const half = Math.ceil(topItems.length / 2);
+      grid.innerHTML =
+        `<div class="hub-top-col">${topItems.slice(0, half).map(renderItem).join('')}</div>` +
+        `<div class="hub-top-col">${topItems.slice(half).map(renderItem).join('')}</div>`;
+    }
+
+    const catsEl = document.getElementById('homeFaqCats');
+    if (catsEl && !catsEl.dataset.rendered) {
+      catsEl.innerHTML = FAQ.categories
+        .map(c => {
+          const n = FAQ.items.filter(it => it.cat === c.id).length;
+          return `<a class="hub-cat-pill" href="faq100.html#cat-${c.id}">${c.icon} ${escHtml(c.name)}<span>${n}</span></a>`;
+        })
+        .join('');
+      catsEl.dataset.rendered = '1';
+    }
+  }
+
   function renderMyths() {
     const grid = document.getElementById('mythGrid');
-    const countEl = document.getElementById('mythCount');
     if (!grid) return;
-
+    const countEl = document.getElementById('mythCount');
     if (countEl) {
       countEl.textContent = `已揭曉 ${appState.revealedMyths.size} / ${D.myths.length} 個關鍵真相`;
     }
-
-    grid.innerHTML = D.myths.map(m => {
-      const revealed = appState.revealedMyths.has(m.id);
-      const pickedIdx = appState.pickedMythOpt[m.id];
-
-      return `
-        <article class="myth-card ${revealed ? 'is-revealed' : ''}" id="card_${m.id}">
-          <div class="myth-num">${m.num}</div>
-          <h3 class="myth-q">${m.question}</h3>
-          <div class="myth-opts">
-            ${m.options.map((opt, idx) => {
-              let cls = 'myth-opt-btn';
-              let icon = idx === 0 ? 'A.' : 'B.';
-              if (revealed) {
-                if (opt.isCorrect) {
-                  cls += ' is-picked-right';
-                  icon = '✓';
-                } else if (pickedIdx === idx) {
-                  cls += ' is-picked-wrong';
-                  icon = '✕';
-                }
-              }
-              return `
-                <button type="button" class="${cls}" data-myth-pick="${m.id}" data-opt-idx="${idx}">
-                  <span class="mono" style="flex-shrink:0;font-weight:800;">${icon}</span>
-                  <span>${opt.label}</span>
-                </button>
-              `;
-            }).join('')}
-          </div>
-          <div class="myth-reveal" aria-live="polite">
-            <span class="myth-verdict">${m.verdict}</span>
-            <h4 class="myth-truth-title">${m.truthTitle}</h4>
-            <p class="myth-truth-body">${m.truthBody}</p>
-            <div class="myth-footer">
-              <span class="myth-fact-tag">${m.keyFact}</span>
-              <button type="button" class="btn btn-secondary btn-sm" data-open-vault="${m.vaultId}">🔍 查證對應細項</button>
-            </div>
-          </div>
-        </article>
-      `;
-    }).join('');
-  }
-
-  function pickMyth(mythId, optIdx) {
-    appState.pickedMythOpt[mythId] = optIdx;
-    appState.revealedMyths.add(mythId);
-    markMilestone('myth');
-    renderMyths();
-  }
-
-  function revealAllMyths() {
-    D.myths.forEach(m => appState.revealedMyths.add(m.id));
-    markMilestone('myth');
-    renderMyths();
-    showToast('已展開全部 4 個關鍵迷思真相');
   }
 
   // ========================================================================
@@ -530,7 +638,7 @@
     board.innerHTML = `
       <div class="kol-board-head">
         <div>
-          <div class="mono" style="font-size:0.74rem;font-weight:700;color:var(--amber);margin-bottom:4px;">KOL CONTENT BRIEF｜${track.label}</div>
+          <div class="mono" style="font-size:0.74rem;font-weight:700;color:var(--amber);margin-bottom:4px;">MEDIA &amp; CREATOR BRIEF｜${track.label}</div>
           <h3 class="kol-board-title">${track.title}</h3>
           <p class="kol-board-sub">${track.sub}</p>
         </div>
@@ -542,7 +650,7 @@
 
       <div class="kol-two-col">
         <div>
-          <div class="kol-block-label">🎯 3 個高停留開場切角（點擊複製）</div>
+          <div class="kol-block-label">🎯 3 句吸睛開場白（點擊複製）</div>
           <div class="hook-list">
             ${track.hooks.map((h, i) => `
               <div class="hook-item">
@@ -831,13 +939,37 @@
       return;
     }
 
-    if (el.dataset.mythPick) {
-      pickMyth(el.dataset.mythPick, Number(el.dataset.optIdx));
+    if (el.dataset.homeQuizAns !== undefined) {
+      answerHomeQuiz(el.dataset.homeQuizAns === 'true');
       return;
     }
 
-    if (el.id === 'btnRevealAllMyths') {
-      revealAllMyths();
+    if (el.hasAttribute('data-home-quiz-next')) {
+      homeQuiz.idx++;
+      renderHomeQuiz();
+      return;
+    }
+
+    if (el.hasAttribute('data-home-quiz-restart')) {
+      startHomeQuiz();
+      return;
+    }
+
+    if (el.dataset.hubFaqToggle) {
+      const id = el.dataset.hubFaqToggle;
+      if (openHubFaqIds.has(id)) openHubFaqIds.delete(id);
+      else openHubFaqIds.add(id);
+      markMilestone('myth');
+      renderHomeFaqHub();
+      return;
+    }
+
+    if (el.dataset.hubFaqCopy) {
+      const it = faqById[el.dataset.hubFaqCopy];
+      if (it) {
+        const text = `【田尾方舟 100 問｜${it.id}】${it.q}\n👉 ${it.s}\n${it.a}\n（依據：${it.b}）\n🔗 ${FAQ_PAGE_URL}#${it.id}`;
+        copyText(text, '📋 已複製回覆，可直接貼到留言或 LINE');
+      }
       return;
     }
 
@@ -886,7 +1018,7 @@
     if (el.dataset.copyHook !== undefined) {
       const track = D.kolTracks.find(t => t.id === appState.activeKolId) || D.kolTracks[0];
       const hookText = track.hooks[Number(el.dataset.copyHook)];
-      if (hookText) copyText(hookText, '已複製開場切角金句！');
+      if (hookText) copyText(hookText, '已複製開場金句！');
       return;
     }
 
@@ -1018,6 +1150,8 @@
   }
 
   // Initial render
+  startHomeQuiz();
+  renderHomeFaqHub();
   renderMyths();
   renderComparisons();
   renderGovSandbox();

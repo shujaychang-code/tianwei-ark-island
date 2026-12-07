@@ -239,6 +239,15 @@
       render();
       var tb = $('faqToolbar');
       if (tb) tb.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto' });
+    } else if (/^#CAT-[A-Z]+$/.test(h)) {
+      var cid = h.slice(5).toLowerCase();
+      if (catMap[cid]) {
+        resetFilters();
+        state.cat = cid;
+        render();
+        var tbCat = $('faqToolbar');
+        if (tbCat) tbCat.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto' });
+      }
     } else if (h === '#QUIZ') {
       var qz = $('faqQuiz');
       if (qz) qz.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto' });
