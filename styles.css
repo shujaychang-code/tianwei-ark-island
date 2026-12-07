@@ -540,20 +540,45 @@ a:hover {
 }
 
 .hero-lead {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  font-size: clamp(1rem, 1.35vw, 1.12rem);
-  font-weight: 500;
-  line-height: 1.55;
-  letter-spacing: 0.04em;
-  color: rgba(244, 241, 234, 0.94);
-  margin: 0 0 24px;
+  gap: 5px;
+  padding: 2px 0 2px 15px;
+  margin: 0 0 26px;
   max-width: 50ch;
+  text-shadow: 0 1px 12px rgba(5, 18, 13, 0.42);
+}
+
+.hero-lead::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 4px;
+  bottom: 4px;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, rgba(243, 215, 158, 0.95) 0%, rgba(243, 215, 158, 0.32) 100%);
 }
 
 .hero-lead-line {
   display: block;
+  font-family: var(--font-sans);
+  font-size: clamp(0.98rem, 1.3vw, 1.08rem);
+  font-weight: 500;
+  line-height: 1.48;
+  letter-spacing: 0.14em;
+  color: rgba(245, 242, 235, 0.88);
+}
+
+.hero-lead-line--climax {
+  margin-top: 3px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.1rem, 1.55vw, 1.26rem);
+  font-weight: 700;
+  line-height: 1.42;
+  letter-spacing: 0.06em;
+  color: #fff8ea;
 }
 
 .hero-cta-row {
