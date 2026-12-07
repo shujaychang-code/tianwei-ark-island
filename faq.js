@@ -1,7 +1,7 @@
 /* ==========================================================================
    田尾方舟 100 問｜互動邏輯（Vanilla JS，零建置）
-   功能：關鍵字搜尋、分類篩選、TOP 10、手風琴、單題直達 (#Q023)、
-         一鍵複製回覆、複製單題連結、隨機 5 題小考
+   功能：關鍵字搜尋、分類篩選、手風琴、單題直達 (#Q023)、
+         隨機 5 題小試身手
    ========================================================================== */
 (function () {
   'use strict';
@@ -20,7 +20,6 @@
   var state = {
     query: '',
     cat: 'all',
-    topOnly: false,
     open: {}
   };
 
@@ -29,7 +28,6 @@
   var catsEl = $('faqCats');
   var searchEl = $('faqSearch');
   var clearEl = $('faqSearchClear');
-  var topEl = $('faqTopToggle');
   var countEl = $('faqResultCount');
   var toastEl = $('toast');
 
@@ -97,7 +95,6 @@
 
   /* ---------------- Filtering ---------------- */
   function matches(it) {
-    if (state.topOnly && !it.top) return false;
     if (state.cat !== 'all' && it.cat !== state.cat) return false;
     var t = terms();
     if (!t.length) return true;
@@ -139,7 +136,7 @@
     return '<article class="faq-item' + (open ? ' is-open' : '') + '" id="' + it.id + '" data-faq-item="' + it.id + '">' +
       '<button type="button" class="faq-q" data-faq-toggle="' + it.id + '" aria-expanded="' + open + '" aria-controls="' + it.id + '-body">' +
         '<span class="faq-qid">' + it.id + '</span>' +
-        '<span class="faq-qtext">' + highlight(it.q) + (it.top ? '<span class="faq-hot">🔥 尖銳 TOP 10</span>' : '') + '</span>' +
+        '<span class="faq-qtext">' + highlight(it.q) + '</span>' +
         CHEVRON +
       '</button>' +
       '<div class="faq-body" id="' + it.id + '-body">' +
@@ -156,7 +153,6 @@
   function renderList() {
     var visible = DATA.items.filter(matches);
     countEl.innerHTML = '顯示 <strong>' + visible.length + '</strong> / ' + DATA.items.length + ' 題' +
-      (state.topOnly ? '｜🔥 TOP 10' : '') +
       (state.query.trim() ? '｜關鍵字「' + esc(state.query.trim()) + '」' : '');
 
     if (!visible.length) {
@@ -179,15 +175,12 @@
   function render() {
     renderCats();
     renderList();
-    topEl.classList.toggle('is-active', state.topOnly);
-    topEl.setAttribute('aria-pressed', String(state.topOnly));
     clearEl.hidden = !state.query;
   }
 
   function resetFilters() {
     state.query = '';
     state.cat = 'all';
-    state.topOnly = false;
     searchEl.value = '';
   }
 
@@ -224,12 +217,6 @@
     var h = (location.hash || '').toUpperCase();
     if (/^#Q\d{3}$/.test(h)) {
       goTo(h.slice(1), smooth);
-    } else if (h === '#TOP10') {
-      resetFilters();
-      state.topOnly = true;
-      render();
-      var tb = $('faqToolbar');
-      if (tb) tb.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto' });
     } else if (/^#CAT-[A-Z]+$/.test(h)) {
       var cid = h.slice(5).toLowerCase();
       if (catMap[cid]) {
@@ -239,7 +226,7 @@
         var tbCat = $('faqToolbar');
         if (tbCat) tbCat.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto' });
       }
-    } else if (h === '#QUIZ') {
+    } else if (h === '#QUIZ' || h === '#TOP10') {
       var qz = $('faqQuiz');
       if (qz) qz.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto' });
     }
@@ -361,7 +348,7 @@
         '<ul class="faq-quiz-review">' + review + '</ul>' +
         '<div class="faq-quiz-foot" style="justify-content:center">' +
           '<button type="button" class="btn btn-primary btn-sm" data-quiz-restart>' + nextLabel + '</button>' +
-          '<button type="button" class="btn btn-secondary btn-sm" data-quiz-share>📤 分享快問快答給朋友</button>' +
+          '<button type="button" class="btn btn-secondary btn-sm" data-quiz-share>📤 分享小試身手給朋友</button>' +
         '</div>' +
       '</div>';
     scrollQuizIntoView();
@@ -378,7 +365,7 @@
   });
 
   document.addEventListener('click', function (e) {
-    var t = e.target.closest('[data-faq-cat],[data-faq-toggle],[data-faq-reset],[data-faq-expand],[data-quiz-answer],[data-quiz-next],[data-quiz-restart],[data-quiz-share],[data-faq-share],#faqTopToggle,#faqSearchClear,#faqBackTop,a[href^="#Q"]');
+    var t = e.target.closest('[data-faq-cat],[data-faq-toggle],[data-faq-reset],[data-faq-expand],[data-quiz-answer],[data-quiz-next],[data-quiz-restart],[data-quiz-share],[data-faq-share],#faqSearchClear,#faqBackTop,a[href^="#Q"]');
     if (!t) return;
 
     if (t.matches('a[href^="#Q"]')) {
@@ -392,11 +379,6 @@
     }
     if (t.hasAttribute('data-faq-cat')) {
       state.cat = t.getAttribute('data-faq-cat');
-      render();
-      return;
-    }
-    if (t.id === 'faqTopToggle') {
-      state.topOnly = !state.topOnly;
       render();
       return;
     }
@@ -442,7 +424,7 @@
     }
     if (t.hasAttribute('data-quiz-share')) {
       var score = quiz.answers.filter(Boolean).length;
-      copyText('我玩了《田尾方舟 100 問》「隨機五題　快問快答」，猜對 ' + score + ' / ' + QUIZ_LEN + ' 題！一起來試試看 👉 ' + PAGE_URL + '#quiz',
+      copyText('我玩了《田尾方舟 100 問》「隨機五題　小試身手」，猜對 ' + score + ' / ' + QUIZ_LEN + ' 題！一起來試試看 👉 ' + PAGE_URL + '#quiz',
         '📤 已複製分享邀請文字');
       return;
     }

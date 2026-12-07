@@ -7,7 +7,7 @@
   <meta name="description" content="公墓怎麼變植物園？錢從哪來？會不會變蚊子館、肥貓單位？花農會不會被搶生意？《田尾方舟100問》用一句白話結論＋完整說明＋依據，8 大分類一次講清楚，支援即時關鍵字搜尋。" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="田尾方舟100問｜國家植物園白話問答" />
-  <meta property="og:description" content="公墓、經費、蚊子館、肥貓、花農、塞車…網友最想問的 100 題，一句白話先講結論，再附完整說明與依據。隨機五題　快問快答！" />
+  <meta property="og:description" content="公墓、經費、蚊子館、肥貓、花農、塞車…網友最想問的 100 題，一句白話先講結論，再附完整說明與依據。隨機五題　小試身手！" />
   <meta property="og:url" content="https://shujaychang-code.github.io/tianwei-ark-island/faq100.html" />
   <meta property="og:image" content="https://shujaychang-code.github.io/tianwei-ark-island/og-cover.jpg?v=5" />
   <meta property="og:image:type" content="image/jpeg" />
@@ -22,8 +22,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=13" />
-  <link rel="stylesheet" href="faq.css?v=8" />
+  <link rel="stylesheet" href="styles.css?v=14" />
+  <link rel="stylesheet" href="faq.css?v=9" />
 </head>
 <body>
 
@@ -47,8 +47,7 @@
 
       <nav class="nav-links" aria-label="頁面導覽">
         <a class="nav-link" href="index.html">← 回互動導覽</a>
-        <a class="nav-link" href="#quiz">快問快答</a>
-        <a class="nav-link" href="#top10">🔥 尖銳 TOP 10</a>
+        <a class="nav-link" href="#quiz">小試身手</a>
         <a class="nav-link" href="index.html#stage-research">深度解讀</a>
       </nav>
 
@@ -69,12 +68,11 @@
         <ul class="faq-hero-stats">
           <li><strong>8</strong>大分類</li>
           <li><strong>100</strong>題白話問答</li>
-          <li><strong>10</strong>題網友最尖銳</li>
-          <li><strong>25</strong>題快問快答</li>
+          <li><strong>35</strong>題小試身手</li>
         </ul>
         <div class="faq-hero-cta">
-          <a href="#quiz" class="btn btn-primary">✏️ 隨機五題　快問快答</a>
-          <a href="#top10" class="btn btn-secondary">🔥 看網友最尖銳 TOP 10</a>
+          <a href="#quiz" class="btn btn-primary">✏️ 隨機五題　小試身手</a>
+          <a href="#faqToolbar" class="btn btn-secondary">🔍 瀏覽完整 100 問 ↓</a>
         </div>
         <p class="faq-disclaimer">ⓘ 本 100 問依計畫草案與規劃文件整理，屬推動階段之規劃方向；票價、預算金額、設計外觀等尚未定案項目皆已註明，實際內容以正式核定為準。</p>
       </div>
@@ -86,7 +84,7 @@
         <div class="faq-quiz" id="faqQuiz">
           <div class="faq-quiz-head">
             <div>
-              <h2 class="faq-quiz-title">隨機五題　快問快答</h2>
+              <h2 class="faq-quiz-title">隨機五題　小試身手</h2>
               <p class="faq-quiz-sub">是非題答完立刻看解答，想深入了解可直接跳到完整說明。</p>
             </div>
             <div class="faq-quiz-dots" id="faqQuizDots" aria-hidden="true"></div>
@@ -98,7 +96,6 @@
 
     <!-- STICKY TOOLBAR -->
     <div class="faq-toolbar" id="faqToolbar">
-      <span id="top10" aria-hidden="true"></span>
       <div class="container">
         <div class="faq-toolbar-row">
           <div class="vault-search-wrap">
@@ -106,7 +103,6 @@
             <input type="search" id="faqSearch" class="vault-search-input faq-search-input" placeholder="🔍 輸入關鍵字，例如：公墓、門票、肥貓、塞車、花農" autocomplete="off" />
             <button type="button" class="vault-clear-btn" id="faqSearchClear" aria-label="清除搜尋" hidden>✕</button>
           </div>
-          <button type="button" class="faq-top-toggle" id="faqTopToggle" aria-pressed="false">🔥 只看尖銳 TOP 10</button>
         </div>
         <div class="faq-cats" id="faqCats" role="toolbar" aria-label="分類篩選"></div>
         <div class="faq-result-line">
@@ -159,7 +155,7 @@
   <button type="button" class="faq-backtop" id="faqBackTop" aria-label="回到頁首">↑</button>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="faq-data.js?v=8"></script>
-  <script src="faq.js?v=13"></script>
+  <script src="faq-data.js?v=9"></script>
+  <script src="faq.js?v=14"></script>
 </body>
 </html>

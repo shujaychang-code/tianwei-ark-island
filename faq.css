@@ -343,27 +343,6 @@
   padding: 11px 36px 11px 14px;
 }
 
-.faq-top-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 10px 14px;
-  border-radius: 10px;
-  border: 1.5px solid #f0cfc7;
-  background: var(--surface-clay);
-  color: var(--clay);
-  font-size: 0.86rem;
-  font-weight: 800;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.faq-top-toggle.is-active {
-  background: var(--clay);
-  border-color: var(--clay);
-  color: #ffffff;
-}
-
 .faq-cats {
   display: flex;
   gap: 6px;
@@ -509,19 +488,6 @@
 
 .faq-qtext { flex: 1; min-width: 0; }
 
-.faq-hot {
-  display: inline-block;
-  margin-left: 6px;
-  font-size: 0.7rem;
-  font-weight: 800;
-  color: var(--clay);
-  background: var(--clay-soft);
-  border-radius: 999px;
-  padding: 1px 8px;
-  vertical-align: 2px;
-  white-space: nowrap;
-}
-
 .faq-chevron {
   flex-shrink: 0;
   width: 22px;
@@ -657,7 +623,6 @@ mark.faq-hl {
   .faq-q { padding: 13px 12px; gap: 10px; font-size: 0.96rem; }
   .faq-body { padding: 0 12px 14px; }
   .faq-toolbar .vault-search-wrap { min-width: 0; flex-basis: 100%; }
-  .faq-top-toggle { flex: 1; justify-content: center; }
   .faq-quiz-review a { margin-left: 0; }
   .faq-quiz-review li { flex-wrap: wrap; }
 }

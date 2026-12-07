@@ -83,13 +83,12 @@
   }
 
   // ========================================================================
-  // STAGE 1: 100 問精華入口 (Quiz + TOP 10 Accordion + 8-Category Gateway)
+  // STAGE 1: 小試身手與 100 問入口 (Quiz + 8-Category Gateway)
   // ========================================================================
   const FAQ = window.FAQ_DATA || null;
   const FAQ_PAGE_URL = 'https://shujaychang-code.github.io/tianwei-ark-island/faq100.html';
   const faqById = FAQ ? Object.fromEntries(FAQ.items.map(i => [i.id, i])) : {};
   const homeQuiz = { deck: [], picks: [], idx: 0, answers: [], lastRefs: [], round: 0 };
-  const openHubFaqIds = new Set();
 
   function escHtml(str) {
     return String(str)
@@ -156,8 +155,8 @@
         pct === 100
           ? '🌳 全部猜對！你對田尾方舟的規劃已經非常熟悉了。'
           : pct >= 60
-          ? '🌿 猜對大半！看看下方尖銳 TOP 10 或進完整 100 問補齊細節。'
-          : '🌱 很多細節沒看過規劃本來就猜不到——下面尖銳 TOP 10 與完整 100 問一次幫你講清楚。';
+          ? '🌿 猜對大半！再多測幾輪或進完整 100 問補齊細節。'
+          : '🌱 很多細節沒看過規劃本來就猜不到——完整 100 問一次幫你講清楚。';
       const rem = homeQuiz.deck.length;
       const nextLabel =
         rem >= 5
@@ -224,39 +223,8 @@
     renderHomeQuizDots();
   }
 
-  const HUB_CHEV =
-    '<svg class="hub-faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
-
   function renderHomeFaqHub() {
     if (!FAQ) return;
-    const grid = document.getElementById('homeTop10Grid');
-    if (grid) {
-      const topItems = FAQ.items.filter(it => it.top);
-      const renderItem = it => {
-        const open = openHubFaqIds.has(it.id);
-        return `
-          <article class="hub-faq-item ${open ? 'is-open' : ''}">
-            <button type="button" class="hub-faq-q" data-hub-faq-toggle="${it.id}" aria-expanded="${open}">
-              <span class="hub-faq-id">${it.id}</span>
-              <span class="hub-faq-qtext">${escHtml(it.q)}</span>
-              ${HUB_CHEV}
-            </button>
-            <div class="hub-faq-body">
-              <p class="hub-faq-short"><span class="hub-faq-badge">白話</span><span>${escHtml(it.s)}</span></p>
-              <p class="hub-faq-ans">${escHtml(it.a)}</p>
-              <p class="hub-faq-basis"><strong>依據：</strong>${escHtml(it.b)}</p>
-              <div class="hub-faq-actions">
-                <a href="faq100.html#${it.id}" class="btn btn-secondary btn-sm">在 100 問中查看 ↗</a>
-              </div>
-            </div>
-          </article>
-        `;
-      };
-      const half = Math.ceil(topItems.length / 2);
-      grid.innerHTML =
-        `<div class="hub-top-col">${topItems.slice(0, half).map(renderItem).join('')}</div>` +
-        `<div class="hub-top-col">${topItems.slice(half).map(renderItem).join('')}</div>`;
-    }
 
     const catsEl = document.getElementById('homeFaqCats');
     if (catsEl && !catsEl.dataset.rendered) {
@@ -1010,15 +978,6 @@
 
     if (el.hasAttribute('data-home-quiz-restart')) {
       startHomeQuiz(true);
-      return;
-    }
-
-    if (el.dataset.hubFaqToggle) {
-      const id = el.dataset.hubFaqToggle;
-      if (openHubFaqIds.has(id)) openHubFaqIds.delete(id);
-      else openHubFaqIds.add(id);
-      markMilestone('myth');
-      renderHomeFaqHub();
       return;
     }
 
