@@ -354,7 +354,7 @@
     var pct = Math.round(score / QUIZ_LEN * 100);
     var comment = pct === 100 ? '🌳 方舟達人！你已經可以幫朋友解惑了。'
       : pct >= 60 ? '🌿 懂了大半！把答錯的題目點開看看就更完整。'
-      : '🌱 很多人都跟你一樣一知半解——下面 100 問就是為你準備的。';
+      : '🌱 剛開始認識田尾方舟也沒關係——下面 100 問一次幫你講清楚。';
     var review = quiz.picks.map(function (q, i) {
       return '<li><span>' + (quiz.answers[i] ? '✅' : '❌') + '</span><span>' + esc(q.st) +
         '（' + (q.ans ? '對' : '錯') + '）</span><a href="#' + q.ref + '">' + q.ref + ' ↓</a></li>';
@@ -464,7 +464,7 @@
       return;
     }
     if (t.hasAttribute('data-faq-share')) {
-      var shareData = { title: '田尾方舟 100 問', text: '一知半解也能秒懂的田尾方舟國家植物園問答', url: PAGE_URL };
+      var shareData = { title: '田尾方舟100問', text: '田尾方舟國家植物園計畫白話問答', url: PAGE_URL };
       if (navigator.share) {
         navigator.share(shareData).catch(function () {});
       } else {

@@ -157,7 +157,7 @@
           ? '🌳 方舟達人！你已經可以幫朋友解惑了。'
           : pct >= 60
           ? '🌿 懂了大半！看看下方尖銳 TOP 10 或進完整 100 問補齊細節。'
-          : '🌱 很多人都跟你一樣一知半解——下面尖銳 TOP 10 與完整 100 問就是為你準備的。';
+          : '🌱 剛開始認識田尾方舟也沒關係——下面尖銳 TOP 10 與完整 100 問一次幫你講清楚。';
       const rem = homeQuiz.deck.length;
       const nextLabel =
         rem >= 5
@@ -262,9 +262,16 @@
     const catsEl = document.getElementById('homeFaqCats');
     if (catsEl && !catsEl.dataset.rendered) {
       catsEl.innerHTML = FAQ.categories
-        .map(c => {
+        .map((c, idx) => {
           const n = FAQ.items.filter(it => it.cat === c.id).length;
-          return `<a class="hub-cat-pill" href="faq100.html#cat-${c.id}">${c.icon} ${escHtml(c.name)}<span>${n}</span></a>`;
+          const num = String(idx + 1).padStart(2, '0');
+          return `<a class="hub-cat-card" href="faq100.html#cat-${c.id}">` +
+            `<div class="hub-cat-top">` +
+              `<span class="hub-cat-icon" aria-hidden="true">${c.icon}</span>` +
+              `<span class="hub-cat-meta"><span class="hub-cat-idx">${num}</span><span class="hub-cat-count">${n} 題 ›</span></span>` +
+            `</div>` +
+            `<div class="hub-cat-name">${escHtml(c.name)}</div>` +
+          `</a>`;
         })
         .join('');
       catsEl.dataset.rendered = '1';
@@ -949,19 +956,10 @@
         btn.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
       const cap = document.getElementById('heroSceneCaption');
-      const mcap = document.getElementById('heroSceneMobileCap');
       if (scene === 'night') {
         if (cap) cap.textContent = '星光視角｜南非 Kirstenbosch 式草地音樂會 × 夜宿田尾花海二日慢旅';
-        if (mcap) {
-          mcap.textContent = '';
-          mcap.hidden = true;
-        }
       } else {
         if (cap) cap.textContent = '晨光視角｜透明巨蛋室內空中步道 × 降溫 2–8°C 綠蔭單車慢旅';
-        if (mcap) {
-          mcap.textContent = '☀️ 晨光視角｜點上方「星夜」預覽夜晚發光巨蛋';
-          mcap.hidden = false;
-        }
       }
       return;
     }
