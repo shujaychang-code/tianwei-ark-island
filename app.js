@@ -665,19 +665,19 @@
     board.innerHTML = `
       <div class="kol-board-head">
         <div>
-          <div class="mono" style="font-size:0.74rem;font-weight:700;color:var(--amber);margin-bottom:4px;">MEDIA &amp; CREATOR BRIEF｜${track.label}</div>
+          <div class="mono" style="font-size:0.74rem;font-weight:700;color:var(--amber);margin-bottom:4px;">TOPIC BRIEF｜${track.label}</div>
           <h3 class="kol-board-title">${track.title}</h3>
           <p class="kol-board-sub">${track.sub}</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-primary btn-sm" id="btnCopyKolScript">📋 複製完整腳本大綱</button>
-          <button type="button" class="btn btn-secondary btn-sm" id="btnShareKolTrack">📤 轉成社群分享文案</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnCopyKolScript">📋 複製專題大綱</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btnShareKolTrack">📤 分享此專題摘要</button>
         </div>
       </div>
 
       <div class="kol-two-col">
         <div>
-          <div class="kol-block-label">🎯 3 句吸睛開場白（點擊複製）</div>
+          <div class="kol-block-label">🎯 核心切入觀點（點擊複製）</div>
           <div class="hook-list">
             ${track.hooks.map((h, i) => `
               <div class="hook-item">
@@ -689,7 +689,7 @@
         </div>
 
         <div>
-          <div class="kol-block-label">📊 可直接引用的精準數據卡</div>
+          <div class="kol-block-label">📊 關鍵佐證數據</div>
           <div class="stat-pack">
             ${track.stats.map(st => `
               <div class="stat-pill">
@@ -702,7 +702,7 @@
       </div>
 
       <div>
-        <div class="kol-block-label">🛡️ 留言區尖銳質疑「神回覆」備忘（附法源與機制依據）</div>
+        <div class="kol-block-label">🛡️ 關鍵質疑與法源回應</div>
         <div class="qa-list">
           ${track.qas.map((qa, idx) => {
             const isOpen = appState.openQaIdx === idx;
@@ -720,7 +720,7 @@
       </div>
 
       <div>
-        <div class="kol-block-label">📝 一鍵套用：貼文／60 秒短影音腳本大綱</div>
+        <div class="kol-block-label">📝 專題論述與簡報大綱</div>
         <div class="script-box">
           <pre class="script-pre">${track.script}</pre>
         </div>
@@ -729,7 +729,7 @@
 
     const copyBtn = document.getElementById('btnCopyKolScript');
     if (copyBtn) {
-      copyBtn.addEventListener('click', () => copyText(track.script, `已複製【${track.label}】完整腳本大綱！`));
+      copyBtn.addEventListener('click', () => copyText(track.script, `已複製【${track.label}】專題論述大綱！`));
     }
     const shareBtn = document.getElementById('btnShareKolTrack');
     if (shareBtn) {
@@ -871,7 +871,39 @@
     }
   }
 
+  function setResearchTab(tabId) {
+    const valid = ['models', 'blueprint', 'briefing'];
+    const targetTab = valid.includes(tabId) ? tabId : 'models';
+    document.querySelectorAll('[data-research-tab]').forEach(btn => {
+      const active = btn.dataset.researchTab === targetTab;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    document.querySelectorAll('[data-research-panel]').forEach(panel => {
+      panel.classList.toggle('is-active', panel.dataset.researchPanel === targetTab);
+    });
+  }
+
+  function syncResearchFromHash(shouldScroll) {
+    const h = window.location.hash;
+    const map = {
+      '#stage-sandboxes': 'models',
+      '#stage-compare': 'models',
+      '#stage-vault': 'blueprint',
+      '#stage-kol': 'briefing'
+    };
+    if (!map[h]) return;
+    setResearchTab(map[h]);
+    if (shouldScroll) {
+      const target = document.getElementById(h === '#stage-compare' ? 'stage-compare' : 'stage-research');
+      if (target) {
+        requestAnimationFrame(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+      }
+    }
+  }
+
   function openVaultTheme(themeId) {
+    setResearchTab('blueprint');
     appState.vaultTab = 'themes';
     appState.vaultFlora.clear();
     appState.vaultQuery = '';
@@ -882,9 +914,11 @@
 
     const target = document.getElementById(`vault_${themeId}`);
     if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      target.style.boxShadow = '0 0 0 3px rgba(26, 92, 70, 0.35)';
-      setTimeout(() => { target.style.boxShadow = ''; }, 1800);
+      requestAnimationFrame(() => {
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        target.style.boxShadow = '0 0 0 3px rgba(26, 92, 70, 0.35)';
+        setTimeout(() => { target.style.boxShadow = ''; }, 1800);
+      });
     }
   }
 
@@ -995,6 +1029,11 @@
 
     if (el.dataset.flipCompare) {
       flipSingleCompare(el.dataset.flipCompare);
+      return;
+    }
+
+    if (el.dataset.researchTab) {
+      setResearchTab(el.dataset.researchTab);
       return;
     }
 
@@ -1164,6 +1203,9 @@
     });
   }
 
+  // Sync Deep Research tab on hash navigation (#stage-sandboxes, #stage-vault, #stage-kol)
+  window.addEventListener('hashchange', () => syncResearchFromHash(true));
+
   // Initial render
   startHomeQuiz();
   renderHomeFaqHub();
@@ -1175,5 +1217,6 @@
   renderGlossaryAndRoadmap();
   renderKolToolkit();
   renderVault();
+  syncResearchFromHash(true);
   updateProgressUI();
 })();
