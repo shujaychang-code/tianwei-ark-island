@@ -2295,16 +2295,17 @@ input[type="range"].ark-range::-webkit-slider-thumb {
 
 .footer-bottom-row {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 8px 16px;
+  gap: 12px;
 }
 
 .footer-title {
-  font-size: 1.05rem;
+  font-size: clamp(0.94rem, 2.8vw, 1.05rem);
   font-weight: 700;
   color: #ffffff;
+  min-width: 0;
 }
 
 .footer-copy {
