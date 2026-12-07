@@ -826,7 +826,7 @@
         if (mcap) mcap.textContent = '✨ 星光視角｜發光玻璃巨蛋 × 草地音樂會，把 2 小時快閃變 2 天 1 夜';
       } else {
         if (cap) cap.textContent = '晨光視角｜透明巨蛋室內空中步道 × 降溫 2–8°C 綠蔭單車慢旅';
-        if (mcap) mcap.textContent = '☀️ 晨光視角｜點上方「星光音樂會之夜」預覽夜晚發光巨蛋';
+        if (mcap) mcap.textContent = '☀️ 晨光視角｜點上方「星夜」預覽夜晚發光巨蛋';
       }
       return;
     }
