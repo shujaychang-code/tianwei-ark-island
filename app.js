@@ -952,10 +952,16 @@
       const mcap = document.getElementById('heroSceneMobileCap');
       if (scene === 'night') {
         if (cap) cap.textContent = '星光視角｜南非 Kirstenbosch 式草地音樂會 × 夜宿田尾花海二日慢旅';
-        if (mcap) mcap.textContent = '✨ 星光視角｜發光玻璃巨蛋 × 草地音樂會，把 2 小時快閃變 2 天 1 夜';
+        if (mcap) {
+          mcap.textContent = '';
+          mcap.hidden = true;
+        }
       } else {
         if (cap) cap.textContent = '晨光視角｜透明巨蛋室內空中步道 × 降溫 2–8°C 綠蔭單車慢旅';
-        if (mcap) mcap.textContent = '☀️ 晨光視角｜點上方「星夜」預覽夜晚發光巨蛋';
+        if (mcap) {
+          mcap.textContent = '☀️ 晨光視角｜點上方「星夜」預覽夜晚發光巨蛋';
+          mcap.hidden = false;
+        }
       }
       return;
     }
