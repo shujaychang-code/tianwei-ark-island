@@ -154,10 +154,10 @@
       const pct = Math.round((score / 5) * 100);
       const msg =
         pct === 100
-          ? '🌳 方舟達人！你已經可以幫朋友解惑了。'
+          ? '🌳 全部猜對！你對田尾方舟的規劃已經非常熟悉了。'
           : pct >= 60
-          ? '🌿 懂了大半！看看下方尖銳 TOP 10 或進完整 100 問補齊細節。'
-          : '🌱 剛開始認識田尾方舟也沒關係——下面尖銳 TOP 10 與完整 100 問一次幫你講清楚。';
+          ? '🌿 猜對大半！看看下方尖銳 TOP 10 或進完整 100 問補齊細節。'
+          : '🌱 很多細節沒看過規劃本來就猜不到——下面尖銳 TOP 10 與完整 100 問一次幫你講清楚。';
       const rem = homeQuiz.deck.length;
       const nextLabel =
         rem >= 5
@@ -166,7 +166,7 @@
       body.innerHTML = `
         <div class="hub-quiz-card hub-quiz-result">
           <div class="hub-quiz-score">${score}<small> / 5</small></div>
-          <p style="font-weight:700;margin:8px 0 14px;">你懂了約 ${pct}%　${msg}</p>
+          <p style="font-weight:700;margin:8px 0 14px;">猜對 ${score} / 5 題　${msg}</p>
           <div class="hub-quiz-foot" style="justify-content:center;">
             <button type="button" class="btn btn-primary btn-sm" data-home-quiz-restart>${nextLabel}</button>
             <a href="faq100.html" class="btn btn-secondary btn-sm">前往完整 100 問 →</a>

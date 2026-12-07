@@ -352,9 +352,9 @@
   function renderQuizResult() {
     var score = quiz.answers.filter(Boolean).length;
     var pct = Math.round(score / QUIZ_LEN * 100);
-    var comment = pct === 100 ? '🌳 方舟達人！你已經可以幫朋友解惑了。'
-      : pct >= 60 ? '🌿 懂了大半！把答錯的題目點開看看就更完整。'
-      : '🌱 剛開始認識田尾方舟也沒關係——下面 100 問一次幫你講清楚。';
+    var comment = pct === 100 ? '🌳 全部猜對！你對田尾方舟的規劃已經非常熟悉了。'
+      : pct >= 60 ? '🌿 猜對大半！把有興趣的題目點開看看就更完整。'
+      : '🌱 很多細節沒看過規劃本來就猜不到——下面 100 問一次幫你講清楚。';
     var review = quiz.picks.map(function (q, i) {
       return '<li><span>' + (quiz.answers[i] ? '✅' : '❌') + '</span><span>' + esc(q.st) +
         '（' + (q.ans ? '對' : '錯') + '）</span><a href="#' + q.ref + '">' + q.ref + ' ↓</a></li>';
@@ -366,11 +366,11 @@
     quizBody.innerHTML =
       '<div class="faq-quiz-card faq-quiz-result">' +
         '<div class="faq-quiz-score">' + score + '<small> / ' + QUIZ_LEN + '</small></div>' +
-        '<p class="faq-quiz-comment">你懂了約 ' + pct + '%　' + comment + '</p>' +
+        '<p class="faq-quiz-comment">猜對 ' + score + ' / ' + QUIZ_LEN + ' 題　' + comment + '</p>' +
         '<ul class="faq-quiz-review">' + review + '</ul>' +
         '<div class="faq-quiz-foot" style="justify-content:center">' +
           '<button type="button" class="btn btn-primary btn-sm" data-quiz-restart>' + nextLabel + '</button>' +
-          '<button type="button" class="btn btn-secondary btn-sm" data-quiz-share>📤 分享測驗給朋友</button>' +
+          '<button type="button" class="btn btn-secondary btn-sm" data-quiz-share>📤 分享快問快答給朋友</button>' +
         '</div>' +
       '</div>';
     scrollQuizIntoView();
@@ -459,8 +459,8 @@
     }
     if (t.hasAttribute('data-quiz-share')) {
       var score = quiz.answers.filter(Boolean).length;
-      copyText('我在《田尾方舟 100 問》小考拿了 ' + score + ' / ' + QUIZ_LEN + '，你懂幾成？來測測看 👉 ' + PAGE_URL + '#quiz',
-        '📤 已複製測驗邀請文字');
+      copyText('我玩了《田尾方舟 100 問》「隨機五題　快問快答」，猜對 ' + score + ' / ' + QUIZ_LEN + ' 題！一起來試試看 👉 ' + PAGE_URL + '#quiz',
+        '📤 已複製分享邀請文字');
       return;
     }
     if (t.hasAttribute('data-faq-share')) {
