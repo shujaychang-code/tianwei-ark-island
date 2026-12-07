@@ -2280,6 +2280,15 @@ input[type="range"].ark-range::-webkit-slider-thumb {
   color: rgba(230, 239, 233, 0.88);
   font-size: 0.86rem;
   letter-spacing: 0.03em;
+  text-align: right;
+}
+
+.footer-inner > .footer-copy {
+  margin-top: 4px;
+  padding-top: 0;
+  border-top: none;
+  align-self: flex-end;
+  white-space: nowrap;
 }
 
 .footer-copy-mark {
@@ -2508,7 +2517,10 @@ input[type="range"].ark-range::-webkit-slider-thumb {
   .footer-inner {
     flex-direction: row;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-end;
+  }
+  .footer-inner > .footer-copy {
+    margin-top: 0;
   }
 }
 
