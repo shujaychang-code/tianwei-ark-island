@@ -2976,43 +2976,50 @@ input[type="range"].ark-range::-webkit-slider-thumb {
    ========================================================================== */
 .floating-nav {
   position: fixed;
-  right: 16px;
-  bottom: max(18px, env(safe-area-inset-bottom, 18px));
+  right: 12px;
+  bottom: max(14px, env(safe-area-inset-bottom, 14px));
   z-index: 55;
   display: inline-flex;
   align-items: center;
-  padding: 4px;
+  padding: 3px;
   border-radius: 999px;
-  background: rgba(15, 61, 46, 0.92);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(242, 217, 168, 0.48);
-  box-shadow: 0 8px 24px rgba(10, 32, 24, 0.28), inset 0 1px 0 rgba(255, 250, 235, 0.16);
+  background: rgba(15, 61, 46, 0.56);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(242, 217, 168, 0.38);
+  box-shadow: 0 4px 14px rgba(10, 32, 24, 0.14), inset 0 1px 0 rgba(255, 250, 235, 0.14);
   opacity: 0;
   transform: translateY(10px);
   pointer-events: none;
-  transition: opacity 0.22s ease, transform 0.22s ease;
+  transition: opacity 0.22s ease, transform 0.22s ease, background-color 0.2s ease;
 }
 
 .floating-nav.is-visible {
-  opacity: 1;
+  opacity: 0.76;
   transform: translateY(0);
   pointer-events: auto;
+}
+
+.floating-nav.is-visible:hover,
+.floating-nav.is-visible:focus-within,
+.floating-nav.is-visible:active {
+  opacity: 1;
+  background: rgba(15, 61, 46, 0.88);
 }
 
 .floating-nav-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  min-height: 36px;
-  padding: 6px 13px;
+  gap: 4px;
+  min-height: 32px;
+  padding: 5px 11px;
   border: none;
   border-radius: 999px;
   background: transparent;
   color: #fbf9f3;
   font-family: var(--font-sans);
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.02em;
   line-height: 1;
@@ -3041,22 +3048,22 @@ input[type="range"].ark-range::-webkit-slider-thumb {
 }
 
 .floating-nav-icon {
-  font-size: 0.92rem;
+  font-size: 0.86rem;
   font-weight: 800;
   line-height: 1;
 }
 
 .floating-nav-divider {
   width: 1px;
-  height: 18px;
-  background: rgba(242, 217, 168, 0.3);
+  height: 14px;
+  background: rgba(242, 217, 168, 0.34);
   flex-shrink: 0;
 }
 
 @media (min-width: 860px) {
   .floating-nav {
-    right: 24px;
-    bottom: 24px;
+    right: 22px;
+    bottom: 22px;
   }
 }
 
