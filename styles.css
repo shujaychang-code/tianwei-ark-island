@@ -2322,15 +2322,17 @@ input[type="range"].ark-range::-webkit-slider-thumb {
   display: flex;
   flex-wrap: nowrap;
   align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
+  justify-content: center;
+  gap: 0.75em;
+  text-align: center;
 }
 
 .footer-title {
-  font-size: clamp(0.94rem, 2.8vw, 1.05rem);
+  font-size: clamp(0.92rem, 2.8vw, 1.05rem);
   font-weight: 700;
   color: #ffffff;
   min-width: 0;
+  white-space: nowrap;
 }
 
 .footer-copy {
@@ -2345,7 +2347,6 @@ input[type="range"].ark-range::-webkit-slider-thumb {
 
 .footer-copy--inline {
   margin-top: 0;
-  margin-left: auto;
   padding-top: 0;
   border-top: none;
   flex: 0 0 auto;
