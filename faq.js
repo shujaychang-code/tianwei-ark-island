@@ -440,16 +440,21 @@
 
   window.addEventListener('hashchange', function () { handleHash(true); });
 
-  var backTop = $('faqBackTop');
-  window.addEventListener('scroll', function () {
-    if (backTop) backTop.classList.toggle('is-visible', window.scrollY > 900);
-  }, { passive: true });
+  var floatingNav = $('faqFloatingNav');
+  function syncFloatingNav() {
+    if (floatingNav) floatingNav.classList.toggle('is-visible', window.scrollY > 280);
+  }
+  window.addEventListener('scroll', syncFloatingNav, { passive: true });
 
   /* ---------------- Init ---------------- */
   render();
   startQuiz();
+  syncFloatingNav();
   if (location.hash) {
     // Wait for fonts/layout so the scroll target is accurate
-    setTimeout(function () { handleHash(false); }, 60);
+    setTimeout(function () {
+      handleHash(false);
+      syncFloatingNav();
+    }, 60);
   }
 })();

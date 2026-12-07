@@ -260,6 +260,13 @@ a:hover {
   flex-shrink: 0;
 }
 
+.nav-home-mobile {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+}
+
 .progress-chip {
   display: inline-flex;
   align-items: center;
@@ -2468,6 +2475,9 @@ input[type="range"].ark-range::-webkit-slider-thumb {
   .nav-links {
     display: flex;
   }
+  .nav-home-mobile {
+    display: none;
+  }
 }
 
 @media (min-width: 960px) and (max-width: 1180px) {
@@ -2954,4 +2964,101 @@ input[type="range"].ark-range::-webkit-slider-thumb {
     text-align: right;
   }
 }
+
+/* ==========================================================================
+   FLOATING QUICK-RETURN PILL (Back to Top / Back to Home)
+   ========================================================================== */
+.floating-nav {
+  position: fixed;
+  right: 16px;
+  bottom: max(18px, env(safe-area-inset-bottom, 18px));
+  z-index: 55;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(15, 61, 46, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(242, 217, 168, 0.48);
+  box-shadow: 0 8px 24px rgba(10, 32, 24, 0.28), inset 0 1px 0 rgba(255, 250, 235, 0.16);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.floating-nav.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.floating-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 6px 13px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: #fbf9f3;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, transform 0.14s ease;
+}
+
+.floating-nav-btn:hover {
+  background: rgba(242, 217, 168, 0.18);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.floating-nav-btn:active {
+  transform: scale(0.97);
+}
+
+.floating-nav-btn--home {
+  color: #f6dfb2;
+}
+
+.floating-nav-btn--home:hover {
+  color: #fff6df;
+}
+
+.floating-nav-icon {
+  font-size: 0.92rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.floating-nav-divider {
+  width: 1px;
+  height: 18px;
+  background: rgba(242, 217, 168, 0.3);
+  flex-shrink: 0;
+}
+
+@media (min-width: 860px) {
+  .floating-nav {
+    right: 24px;
+    bottom: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-nav {
+    transition: opacity 0.15s ease;
+    transform: none;
+  }
+}
+
 

@@ -1174,6 +1174,22 @@
     }
   });
 
+  // Floating back-to-top pill
+  const homeFloatingNav = document.getElementById('homeFloatingNav');
+  const homeBackTop = document.getElementById('homeBackTop');
+  if (homeFloatingNav) {
+    const syncHomeFloatingNav = () => {
+      homeFloatingNav.classList.toggle('is-visible', window.scrollY > 360);
+    };
+    window.addEventListener('scroll', syncHomeFloatingNav, { passive: true });
+    syncHomeFloatingNav();
+  }
+  if (homeBackTop) {
+    homeBackTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
   // Initial render
   startHomeQuiz();
   renderHomeFaqHub();

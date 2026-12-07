@@ -22,15 +22,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=19" />
-  <link rel="stylesheet" href="faq.css?v=9" />
+  <link rel="stylesheet" href="styles.css?v=20" />
+  <link rel="stylesheet" href="faq.css?v=10" />
 </head>
 <body>
 
   <!-- STICKY TOP NAVIGATION -->
   <header class="topbar">
     <div class="container topbar-inner">
-      <a href="index.html" class="brand" aria-label="回到田尾方舟互動導覽首頁">
+      <a href="index.html" class="brand" aria-label="回到田尾方舟首頁">
         <div class="brand-mark" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/>
@@ -40,18 +40,19 @@
           </svg>
         </div>
         <div class="brand-text">
-          <span class="brand-title">田尾方舟 100 問</span>
-          <span class="brand-sub">國家植物園計畫・白話問答</span>
+          <span class="brand-title">田尾方舟100問</span>
+          <span class="brand-sub">國家植物園</span>
         </div>
       </a>
 
       <nav class="nav-links" aria-label="頁面導覽">
-        <a class="nav-link" href="index.html">← 回互動導覽</a>
+        <a class="nav-link" href="index.html">← 回首頁</a>
         <a class="nav-link" href="#quiz">小試身手</a>
         <a class="nav-link" href="index.html#stage-sandboxes">深度解讀體制與財務</a>
       </nav>
 
       <div class="nav-actions">
+        <a href="index.html" class="btn btn-secondary btn-sm nav-home-mobile" aria-label="回到首頁">← 首頁</a>
         <button type="button" class="btn btn-primary btn-sm" data-faq-share>📤 分享</button>
       </div>
     </div>
@@ -151,10 +152,20 @@
     </div>
   </footer>
 
-  <button type="button" class="faq-backtop" id="faqBackTop" aria-label="回到頁首">↑</button>
+  <div class="floating-nav floating-nav--dual" id="faqFloatingNav" aria-label="快速導覽">
+    <a href="index.html" class="floating-nav-btn floating-nav-btn--home" aria-label="回到首頁">
+      <span class="floating-nav-icon" aria-hidden="true">←</span>
+      <span>回首頁</span>
+    </a>
+    <span class="floating-nav-divider" aria-hidden="true"></span>
+    <button type="button" class="floating-nav-btn" id="faqBackTop" aria-label="回到頁首">
+      <span class="floating-nav-icon" aria-hidden="true">↑</span>
+      <span>頂端</span>
+    </button>
+  </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="faq-data.js?v=12"></script>
-  <script src="faq.js?v=14"></script>
+  <script src="faq.js?v=15"></script>
 </body>
 </html>

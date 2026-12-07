@@ -593,27 +593,6 @@ mark.faq-hl {
 
 .faq-cta-band p { margin: 0; font-size: 0.88rem; color: var(--ink-secondary); }
 
-/* Back-to-top */
-.faq-backtop {
-  position: fixed;
-  right: 16px;
-  bottom: 20px;
-  z-index: 50;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 1px solid var(--line-strong);
-  background: var(--surface);
-  box-shadow: var(--shadow-md);
-  font-size: 1.1rem;
-  cursor: pointer;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s ease;
-}
-
-.faq-backtop.is-visible { opacity: 1; pointer-events: auto; }
-
 /* ---------- Responsive ---------- */
 @media (max-width: 600px) {
   .faq-hero { padding: 40px 0 32px; }
