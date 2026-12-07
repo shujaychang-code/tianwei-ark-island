@@ -255,7 +255,7 @@
   }
 
   /* ---------------- Quiz (non-repeating shuffled deck) ---------------- */
-  var quiz = { deck: [], picks: [], idx: 0, answers: [], lastRefs: [] };
+  var quiz = { deck: [], picks: [], idx: 0, answers: [], lastRefs: [], round: 0 };
   var quizBody = $('faqQuizBody');
   var quizDots = $('faqQuizDots');
 
@@ -268,7 +268,15 @@
     return a;
   }
 
-  function startQuiz() {
+  function scrollQuizIntoView() {
+    var box = $('faqQuiz');
+    if (!box) return;
+    requestAnimationFrame(function () {
+      box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+
+  function startQuiz(shouldScroll) {
     if (quiz.deck.length < QUIZ_LEN) {
       var prev = quiz.lastRefs;
       var inDeck = {};
@@ -280,9 +288,14 @@
     }
     quiz.picks = quiz.deck.splice(0, QUIZ_LEN);
     quiz.lastRefs = quiz.picks.map(function (q) { return q.ref; });
+    quiz.round++;
     quiz.idx = 0;
     quiz.answers = [];
     renderQuiz();
+    if (shouldScroll) {
+      scrollQuizIntoView();
+      showToast('✨ 已進入第 ' + quiz.round + ' 輪全新 5 題！');
+    }
   }
 
   function renderDots() {
@@ -300,9 +313,10 @@
     renderDots();
     if (quiz.idx >= QUIZ_LEN) return renderQuizResult();
     var q = quiz.picks[quiz.idx];
+    var roundTag = quiz.round > 1 ? '第 ' + quiz.round + ' 輪・' : '';
     quizBody.innerHTML =
       '<div class="faq-quiz-card">' +
-        '<div class="faq-quiz-step">第 ' + (quiz.idx + 1) + ' / ' + QUIZ_LEN + ' 題｜是對還是錯？</div>' +
+        '<div class="faq-quiz-step">' + roundTag + '第 ' + (quiz.idx + 1) + ' / ' + QUIZ_LEN + ' 題｜是對還是錯？</div>' +
         '<p class="faq-quiz-statement">「' + esc(q.st) + '」</p>' +
         '<div class="faq-quiz-actions">' +
           '<button type="button" class="faq-quiz-btn" data-quiz-answer="true">⭕ 對</button>' +
@@ -359,6 +373,7 @@
           '<button type="button" class="btn btn-secondary btn-sm" data-quiz-share>📤 分享測驗給朋友</button>' +
         '</div>' +
       '</div>';
+    scrollQuizIntoView();
   }
 
   /* ---------------- Events ---------------- */
@@ -439,7 +454,7 @@
       return;
     }
     if (t.hasAttribute('data-quiz-restart')) {
-      startQuiz();
+      startQuiz(true);
       return;
     }
     if (t.hasAttribute('data-quiz-share')) {

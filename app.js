@@ -88,7 +88,7 @@
   const FAQ = window.FAQ_DATA || null;
   const FAQ_PAGE_URL = 'https://shujaychang-code.github.io/tianwei-ark-island/faq100.html';
   const faqById = FAQ ? Object.fromEntries(FAQ.items.map(i => [i.id, i])) : {};
-  const homeQuiz = { deck: [], picks: [], idx: 0, answers: [], lastRefs: [] };
+  const homeQuiz = { deck: [], picks: [], idx: 0, answers: [], lastRefs: [], round: 0 };
   const openHubFaqIds = new Set();
 
   function escHtml(str) {
@@ -108,7 +108,7 @@
     return a;
   }
 
-  function startHomeQuiz() {
+  function startHomeQuiz(shouldScroll) {
     if (!FAQ || !document.getElementById('homeQuizBody')) return;
     if (homeQuiz.deck.length < 5) {
       const prev = new Set(homeQuiz.lastRefs);
@@ -120,9 +120,15 @@
     }
     homeQuiz.picks = homeQuiz.deck.splice(0, 5);
     homeQuiz.lastRefs = homeQuiz.picks.map(q => q.ref);
+    homeQuiz.round++;
     homeQuiz.idx = 0;
     homeQuiz.answers = [];
     renderHomeQuiz();
+    if (shouldScroll) {
+      const box = document.getElementById('homeQuizBox');
+      if (box) requestAnimationFrame(() => box.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+      showToast(`✨ 已進入第 ${homeQuiz.round} 輪全新 5 題！`);
+    }
   }
 
   function renderHomeQuizDots() {
@@ -171,9 +177,10 @@
     }
 
     const q = homeQuiz.picks[homeQuiz.idx];
+    const roundTag = homeQuiz.round > 1 ? `第 ${homeQuiz.round} 輪・` : '';
     body.innerHTML = `
       <div class="hub-quiz-card">
-        <div class="hub-quiz-step">第 ${homeQuiz.idx + 1} / 5 題｜是對還是錯？</div>
+        <div class="hub-quiz-step">${roundTag}第 ${homeQuiz.idx + 1} / 5 題｜是對還是錯？</div>
         <p class="hub-quiz-st">「${escHtml(q.st)}」</p>
         <div class="hub-quiz-actions">
           <button type="button" class="hub-quiz-btn" data-home-quiz-ans="true">⭕ 對</button>
@@ -965,7 +972,7 @@
     }
 
     if (el.hasAttribute('data-home-quiz-restart')) {
-      startHomeQuiz();
+      startHomeQuiz(true);
       return;
     }
 

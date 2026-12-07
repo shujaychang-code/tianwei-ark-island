@@ -2263,6 +2263,7 @@ input[type="range"].ark-range::-webkit-slider-thumb {
   padding: 20px;
   box-shadow: var(--shadow-sm);
   margin-bottom: 32px;
+  scroll-margin-top: calc(var(--nav-h) + 16px);
 }
 
 .hub-quiz-head {
