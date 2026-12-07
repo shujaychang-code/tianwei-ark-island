@@ -540,17 +540,20 @@ a:hover {
 }
 
 .hero-lead {
-  font-size: clamp(0.98rem, 1.3vw, 1.1rem);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: clamp(1rem, 1.35vw, 1.12rem);
   font-weight: 500;
-  line-height: 1.68;
-  letter-spacing: 0.03em;
+  line-height: 1.55;
+  letter-spacing: 0.04em;
   color: rgba(244, 241, 234, 0.94);
   margin: 0 0 24px;
   max-width: 50ch;
 }
 
-.hero-lead-clause {
-  display: inline-block;
+.hero-lead-line {
+  display: block;
 }
 
 .hero-cta-row {
