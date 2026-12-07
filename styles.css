@@ -2145,6 +2145,23 @@ input[type="range"].ark-range::-webkit-slider-thumb {
   color: #ffffff;
 }
 
+.footer-copy {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(230, 239, 233, 0.88);
+  font-size: 0.86rem;
+  letter-spacing: 0.03em;
+}
+
+.footer-copy-mark {
+  display: inline-block;
+  font-size: 1.28em;
+  line-height: 1;
+  vertical-align: -0.07em;
+  margin-right: 0.08em;
+}
+
 /* ==========================================================================
    MODAL & POPOVER & TOAST
    ========================================================================== */
