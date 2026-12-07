@@ -184,7 +184,9 @@ a:hover {
 
 .brand-sub {
   font-size: 0.72rem;
-  color: var(--ink-muted);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--forest-mid);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -192,36 +194,36 @@ a:hover {
 
 @media (max-width: 480px) {
   .topbar-inner {
-    gap: 6px;
+    gap: 8px;
   }
   .brand {
-    gap: 7px;
+    gap: 8px;
   }
   .brand-mark {
-    width: 30px;
-    height: 30px;
-    border-radius: 8px;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
   }
   .brand-title {
-    font-size: 0.88rem;
+    font-size: 0.96rem;
   }
   .brand-sub {
-    display: none;
+    font-size: 0.68rem;
   }
   .nav-actions {
     gap: 6px;
   }
   .progress-chip {
-    padding: 4px 8px;
-    font-size: 0.72rem;
+    padding: 4px 9px;
+    font-size: 0.74rem;
     gap: 4px;
   }
   .progress-chip-bar {
     display: none;
   }
   .topbar .btn-sm {
-    padding: 6px 9px;
-    font-size: 0.75rem;
+    padding: 6px 10px;
+    font-size: 0.78rem;
   }
 }
 
@@ -2178,20 +2180,14 @@ input[type="range"].ark-range::-webkit-slider-thumb {
     gap: 8px;
   }
   .brand-title {
-    font-size: 0.92rem;
-  }
-  .brand-sub {
-    display: none;
-  }
-  .progress-chip-bar {
-    display: none;
+    font-size: 0.96rem;
   }
   .nav-links {
-    gap: 1px;
+    gap: 2px;
   }
   .nav-link {
-    font-size: 0.76rem;
-    padding: 5px 6px;
+    font-size: 0.78rem;
+    padding: 5px 7px;
   }
 }
 
