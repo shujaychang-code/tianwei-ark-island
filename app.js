@@ -235,7 +235,7 @@
           return `<a class="hub-cat-card" href="faq100.html#cat-${c.id}">` +
             `<div class="hub-cat-top">` +
               `<span class="hub-cat-icon" aria-hidden="true">${c.icon}</span>` +
-              `<span class="hub-cat-meta"><span class="hub-cat-idx">${num}</span><span class="hub-cat-count">${n} 題 ›</span></span>` +
+              `<span class="hub-cat-meta"><span class="hub-cat-idx">${num}</span><span class="hub-cat-count"><span class="hub-cat-num">${n}</span>題<span class="hub-cat-arrow" aria-hidden="true">›</span></span></span>` +
             `</div>` +
             `<div class="hub-cat-name">${escHtml(c.name)}</div>` +
           `</a>`;
