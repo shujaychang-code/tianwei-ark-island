@@ -557,6 +557,29 @@ a:hover {
   white-space: nowrap;
 }
 
+.hero-cta-row .btn:nth-child(3) {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 380px) {
+  .hero-cta-row .btn {
+    padding: 11px 8px;
+    font-size: 0.86rem;
+  }
+}
+
+@media (min-width: 600px) {
+  .hero-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: none;
+  }
+  .hero-cta-row .btn {
+    width: auto;
+    padding: 12px 18px;
+  }
+}
+
 .btn-hero-primary {
   background: #f6f3ec;
   color: var(--forest);

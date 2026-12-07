@@ -1164,6 +1164,15 @@
 
   // Sync Deep Research tab on hash navigation (#stage-sandboxes, #stage-vault, #stage-kol)
   window.addEventListener('hashchange', () => syncResearchFromHash(true));
+  document.addEventListener('click', e => {
+    const link = e.target.closest('a[href^="#stage-"]');
+    if (!link) return;
+    const href = link.getAttribute('href');
+    if (['#stage-sandboxes', '#stage-compare', '#stage-vault', '#stage-kol'].includes(href) && window.location.hash === href) {
+      e.preventDefault();
+      syncResearchFromHash(true);
+    }
+  });
 
   // Initial render
   startHomeQuiz();
