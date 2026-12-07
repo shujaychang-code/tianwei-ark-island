@@ -495,7 +495,7 @@ a:hover {
 .hero-content-wrap {
   position: relative;
   z-index: 3;
-  padding: 28px 0 34px;
+  padding: 10px 0 26px;
 }
 
 .hero-copy {
@@ -513,7 +513,7 @@ a:hover {
   letter-spacing: 0.09em;
   line-height: 1.2;
   color: #edd29a;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
 }
 
 .hero-kicker::before {
@@ -530,7 +530,7 @@ a:hover {
   font-weight: 800;
   line-height: 1.24;
   letter-spacing: -0.01em;
-  margin: 0 0 16px;
+  margin: 0 0 14px;
   color: #ffffff;
   text-shadow: 0 2px 18px rgba(0, 0, 0, 0.28);
 }
@@ -544,9 +544,11 @@ a:hover {
   flex-direction: column;
   gap: 5px;
   padding: 0;
-  margin: 0 0 26px;
+  margin: 0 0 22px;
   max-width: 50ch;
-  text-shadow: 0 2px 14px rgba(4, 18, 13, 0.45);
+  background: transparent;
+  border: none;
+  box-shadow: none;
 }
 
 .hero-lead-line {
@@ -583,13 +585,7 @@ a:hover {
 
 .hero-lead-gold {
   font-weight: 800;
-  color: #f6dca5;
-  background: linear-gradient(180deg, #fff3d4 0%, #f3cf85 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  text-shadow: none;
-  filter: drop-shadow(0 2px 12px rgba(243, 207, 133, 0.28));
+  color: #f3d79e;
 }
 
 .hero-cta-row {
@@ -2545,7 +2541,7 @@ input[type="range"].ark-range::-webkit-slider-thumb {
 
 @media (min-width: 960px) {
   .hero-stage {
-    min-height: clamp(560px, 76vh, 720px);
+    min-height: clamp(500px, 68vh, 650px);
     display: flex;
     align-items: center;
   }
@@ -2562,7 +2558,7 @@ input[type="range"].ark-range::-webkit-slider-thumb {
   }
   .hero-content-wrap {
     width: 100%;
-    padding: 64px 0 72px;
+    padding: 36px 0 52px;
   }
   .hero-copy {
     max-width: 560px;
