@@ -899,7 +899,7 @@
     if (ta) {
       ta.value =
         customText ||
-        '田尾值得擁有一座世界級的國家植物園\n\n讓保育扎根\n讓產業開花\n開創台灣的植物園經濟';
+        '田尾值得擁有世界級的國家植物園\n\n讓保育扎根\n讓產業開花\n開創台灣的植物園經濟';
     }
     if (modal) modal.classList.add('is-open');
   }

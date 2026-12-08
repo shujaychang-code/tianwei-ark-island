@@ -501,6 +501,7 @@ a:hover {
   line-height: 1.2;
   color: #edd29a;
   margin-bottom: 8px;
+  padding-left: clamp(22px, 7.5vw, 34px);
 }
 
 .hero-kicker::before {
@@ -518,6 +519,7 @@ a:hover {
   line-height: 1.24;
   letter-spacing: -0.01em;
   margin: 0 0 14px;
+  padding-left: clamp(22px, 7.5vw, 34px);
   color: #ffffff;
   text-shadow: 0 2px 18px rgba(0, 0, 0, 0.28);
 }
@@ -530,7 +532,7 @@ a:hover {
   display: flex;
   flex-direction: column;
   gap: 7px;
-  padding: 0;
+  padding: 0 0 0 clamp(22px, 7.5vw, 34px);
   margin: 0 0 38px;
   max-width: 50ch;
   background: transparent;
@@ -2534,8 +2536,8 @@ input[type="range"].ark-range::-webkit-slider-thumb {
     display: grid;
     grid-template-columns:
       minmax(24px, 1fr)
-      minmax(356px, 416px)
-      minmax(0, 764px)
+      minmax(380px, 444px)
+      minmax(0, 740px)
       minmax(24px, 1fr);
     align-items: center;
     padding: 36px 0 42px;
@@ -2547,7 +2549,7 @@ input[type="range"].ark-range::-webkit-slider-thumb {
     grid-column: 2;
     grid-row: 1;
     width: 100%;
-    padding: 0 32px 0 0;
+    padding: 0 28px 0 36px;
   }
   .hero-content-wrap > .container {
     padding: 0;
@@ -2555,6 +2557,11 @@ input[type="range"].ark-range::-webkit-slider-thumb {
   }
   .hero-copy {
     max-width: none;
+  }
+  .hero-kicker,
+  .hero-title,
+  .hero-lead {
+    padding-left: 0;
   }
   .hero-title {
     font-size: clamp(2rem, 2.6vw, 2.48rem);
