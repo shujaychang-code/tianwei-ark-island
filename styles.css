@@ -428,7 +428,7 @@ a:hover {
 .hero-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(10, 36, 27, 0.08) 0%, rgba(10, 36, 27, 0.04) 55%, rgba(10, 36, 27, 0.85) 100%);
+  background: linear-gradient(180deg, rgba(10, 36, 27, 0.06) 0%, rgba(10, 36, 27, 0) 68%, rgba(10, 36, 27, 0.48) 100%);
   pointer-events: none;
 }
 
@@ -495,7 +495,7 @@ a:hover {
 .hero-content-wrap {
   position: relative;
   z-index: 3;
-  padding: 10px 0 26px;
+  padding: 4px 0 24px;
 }
 
 .hero-copy {
@@ -544,7 +544,7 @@ a:hover {
   flex-direction: column;
   gap: 7px;
   padding: 0;
-  margin: 0 0 24px;
+  margin: 0 0 38px;
   max-width: 50ch;
   background: transparent;
   border: none;
@@ -2564,6 +2564,9 @@ input[type="range"].ark-range::-webkit-slider-thumb {
   }
   .hero-copy {
     max-width: 560px;
+  }
+  .hero-lead {
+    margin-bottom: 24px;
   }
   .hero-scene-dock {
     right: max(24px, calc((100vw - var(--max-w)) / 2 + 20px));
