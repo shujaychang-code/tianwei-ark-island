@@ -570,18 +570,6 @@ a:hover {
   flex-shrink: 0;
 }
 
-.hero-lead-line--vision {
-  margin-top: 3px;
-  font-size: clamp(1.03rem, 1.44vw, 1.16rem);
-  font-weight: 500;
-  letter-spacing: 0.09em;
-  color: #f8f2e4;
-}
-
-.hero-lead-icon--vision {
-  color: #f3d79e;
-}
-
 .hero-cta-row {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
