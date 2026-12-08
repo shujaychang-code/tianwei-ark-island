@@ -956,12 +956,6 @@
         btn.classList.toggle('is-active', active);
         btn.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
-      const cap = document.getElementById('heroSceneCaption');
-      if (scene === 'night') {
-        if (cap) cap.textContent = '星光視角｜南非 Kirstenbosch 式草地音樂會 × 夜宿田尾花海二日慢旅';
-      } else {
-        if (cap) cap.textContent = '晨光視角｜透明巨蛋室內空中步道 × 降溫 2–8°C 綠蔭單車慢旅';
-      }
       return;
     }
 
