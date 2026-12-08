@@ -401,7 +401,7 @@ a:hover {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 62% center;
+  object-position: 60% center;
   transition: opacity 0.75s ease, transform 1.2s ease;
 }
 
