@@ -2530,34 +2530,82 @@ input[type="range"].ark-range::-webkit-slider-thumb {
 
 @media (min-width: 960px) {
   .hero-stage {
-    min-height: clamp(500px, 68vh, 650px);
-    display: flex;
+    min-height: 0;
+    display: grid;
+    grid-template-columns:
+      minmax(24px, 1fr)
+      minmax(356px, 416px)
+      minmax(0, 764px)
+      minmax(24px, 1fr);
     align-items: center;
-  }
-  .hero-media {
-    position: absolute;
-    inset: 0;
-    aspect-ratio: auto;
-    height: 100%;
-  }
-  .hero-scrim {
+    padding: 36px 0 42px;
     background:
-      linear-gradient(96deg, rgba(8, 28, 21, 0.90) 0%, rgba(8, 28, 21, 0.74) 38%, rgba(8, 28, 21, 0.24) 64%, rgba(8, 28, 21, 0.08) 100%),
-      linear-gradient(180deg, rgba(8, 28, 21, 0.16) 0%, rgba(8, 28, 21, 0) 35%, rgba(8, 28, 21, 0.45) 100%);
+      radial-gradient(circle at 74% 48%, rgba(243, 215, 158, 0.09) 0%, transparent 56%),
+      linear-gradient(155deg, #0d3225 0%, #092219 100%);
   }
   .hero-content-wrap {
+    grid-column: 2;
+    grid-row: 1;
     width: 100%;
-    padding: 36px 0 52px;
+    padding: 0 32px 0 0;
+  }
+  .hero-content-wrap > .container {
+    padding: 0;
+    max-width: none;
   }
   .hero-copy {
-    max-width: 560px;
+    max-width: none;
+  }
+  .hero-title {
+    font-size: clamp(2rem, 2.6vw, 2.48rem);
+    line-height: 1.25;
   }
   .hero-lead {
-    margin-bottom: 24px;
+    margin-bottom: 26px;
+  }
+  .hero-cta-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    max-width: 370px;
+    margin-bottom: 0;
+  }
+  .hero-cta-row .btn {
+    width: 100%;
+    padding: 11px 12px;
+    font-size: 0.9rem;
+  }
+  .hero-media {
+    grid-column: 3;
+    grid-row: 1;
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1376 / 768;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(243, 215, 158, 0.28);
+    box-shadow: 0 22px 54px rgba(3, 14, 10, 0.44);
+  }
+  .hero-img {
+    object-fit: cover;
+    object-position: center center;
+  }
+  .hero-img--day,
+  .hero-stage[data-scene="night"] .hero-img--night {
+    transform: scale(1);
+  }
+  .hero-img--night,
+  .hero-stage[data-scene="night"] .hero-img--day {
+    transform: scale(1.015);
+  }
+  .hero-scrim {
+    background: linear-gradient(180deg, rgba(8, 28, 21, 0) 78%, rgba(8, 28, 21, 0.22) 100%);
   }
   .hero-scene-dock {
-    right: max(24px, calc((100vw - var(--max-w)) / 2 + 20px));
-    bottom: 24px;
+    right: 16px;
+    bottom: 16px;
   }
   .hero-scene-mobile-cap {
     display: none;
