@@ -637,10 +637,6 @@
           <h3 class="kol-board-title">${track.title}</h3>
           <p class="kol-board-sub">${track.sub}</p>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-primary btn-sm" id="btnCopyKolScript">📋 複製專題大綱</button>
-          <button type="button" class="btn btn-secondary btn-sm" id="btnShareKolTrack">📤 分享此專題摘要</button>
-        </div>
       </div>
 
       <div class="kol-two-col">
@@ -694,17 +690,6 @@
         </div>
       </div>
     `;
-
-    const copyBtn = document.getElementById('btnCopyKolScript');
-    if (copyBtn) {
-      copyBtn.addEventListener('click', () => copyText(track.script, `已複製【${track.label}】專題論述大綱！`));
-    }
-    const shareBtn = document.getElementById('btnShareKolTrack');
-    if (shareBtn) {
-      shareBtn.addEventListener('click', () => {
-        openShareModal(`🌿 【${track.label}視角】${track.hooks[0]}\n\n用 3 分鐘互動拆解彰化「田尾方舟-國家植物園計畫」的制度與商模設計！#田尾方舟 #國家植物園`);
-      });
-    }
   }
 
   // ========================================================================
