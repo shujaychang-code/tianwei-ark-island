@@ -68,7 +68,7 @@
     appState.milestones.add(key);
     updateProgressUI();
     if (prevSize < 6 && appState.milestones.size === 6) {
-      showToast('🎉 已完成 100% 核心概念解鎖！現在可以直接帶走發文與報導素材');
+      showToast('🎉 已完成 100% 核心概念解鎖！感謝您完整了解田尾方舟計畫');
     }
   }
 
@@ -641,12 +641,11 @@
 
       <div class="kol-two-col">
         <div>
-          <div class="kol-block-label">🎯 核心切入觀點（點擊複製）</div>
+          <div class="kol-block-label">🎯 核心切入觀點</div>
           <div class="hook-list">
-            ${track.hooks.map((h, i) => `
+            ${track.hooks.map(h => `
               <div class="hook-item">
                 <span>${h}</span>
-                <button type="button" class="btn btn-secondary btn-sm" style="flex-shrink:0;" data-copy-hook="${i}">複製</button>
               </div>
             `).join('')}
           </div>
@@ -1004,13 +1003,6 @@
       appState.openQaIdx = 0;
       markMilestone('kol');
       renderKolToolkit();
-      return;
-    }
-
-    if (el.dataset.copyHook !== undefined) {
-      const track = D.kolTracks.find(t => t.id === appState.activeKolId) || D.kolTracks[0];
-      const hookText = track.hooks[Number(el.dataset.copyHook)];
-      if (hookText) copyText(hookText, '已複製開場金句！');
       return;
     }
 
